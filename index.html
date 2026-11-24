@@ -69,11 +69,17 @@ dialog ol{padding-left:20px;line-height:1.6}#qr svg{background:#fff;border-radiu
 
 <dialog id="dcfg"><h2>Publicação</h2>
 <p id="cfglocal" class="small ok" hidden></p>
-<p class="small">Para publicar daqui (PC ou celular), o site precisa de uma chave do GitHub da conta dona do site. A chave fica guardada só neste aparelho e não aparece mais depois de salva.</p>
+<p class="small">Para publicar daqui (PC ou celular), o site precisa de uma chave do GitHub com permissão de escrita no site: a da conta dona do site ou a de uma conta que ela convidou. A chave fica guardada só neste aparelho e não aparece mais depois de salva.</p>
+<p class="small"><b>Conta dona do site:</b></p>
 <ol class="small"><li>Entre em <b>github.com</b> com a conta do site e abra <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
 <li>Nome: <b>visualizador-3d</b>. Validade: até 1 ano. <b>Repository access → Only select repositories →</b> <span id="reponame"></span>.</li>
-<li><b>Permissions → Repository permissions → Contents: Read and write</b>. Gere e copie a chave.</li><li>Cole abaixo e toque em Salvar.</li></ol>
-<div class="row"><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off" style="flex:1"><button id="savetok" class="pri">Salvar</button></div>
+<li><b>Permissions → Repository permissions → Contents: Read and write</b>. Gere e copie a chave.</li></ol>
+<p class="small"><b>Conta convidada</b> (o dono do site convidou a sua conta e você aceitou o convite):</p>
+<ol class="small"><li>Entre em <b>github.com</b> com a sua conta e abra <b>Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)</b>.</li>
+<li>Nome: <b>HTML 3D</b>. Validade: 90 dias. Marque <b>só public_repo</b>. A chave <i>fine-grained</i> de conta convidada não serve: ela só enxerga os repositórios da própria conta.</li>
+<li>Gere e copie a chave (começa com <b>ghp_</b>).</li></ol>
+<p class="small">Cole abaixo e toque em Salvar.</p>
+<div class="row"><input id="tok" type="password" placeholder="github_pat_… ou ghp_…" autocomplete="off" style="flex:1"><button id="savetok" class="pri">Salvar</button></div>
 <p id="tokst" class="small muted"></p>
 <div class="row"><button id="deltok" class="bad">Apagar chave deste aparelho</button><button id="closecfg">Fechar</button></div></dialog>
 

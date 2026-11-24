@@ -104,12 +104,12 @@ async function modoEnvio(prog) {
   if (LOCAL) { prog && prog('Conferindo como este PC publica…'); if ((await estadoGit()) === 'ok') return 'pc' }
   return TOK ? 'chave' : null;
 }
-function pedirChave() { $('#cfg').click(); estadoChave(LOCAL ? 'Este PC não tem o login do GitHub do site. Cole a chave do site abaixo uma vez: ela fica guardada neste PC e a publicação vai por ela.' : 'Para publicar, cole a chave do site.') }
+function pedirChave() { $('#cfg').click(); estadoChave(LOCAL ? 'Este PC não publica pelo login do GitHub (gh). Cole a chave abaixo uma vez: ela fica guardada neste PC e a publicação vai por ela.' : 'Para publicar, cole a chave do GitHub.') }
 function estadoChave(msg) { $('#tokst').textContent = msg || (LOCAL ? (TOK ? 'Chave do site guardada neste PC ✓ (usada quando o PC não tem o login do GitHub).' : 'Sem chave guardada neste PC.') : TOK ? 'Chave configurada neste aparelho ✓' : 'Sem chave: dá para converter e baixar, mas não publicar.') }
 async function textoLocal() {
   if (!LOCAL) return; const g = await estadoGit(); $('#cfglocal').hidden = false;
   $('#cfglocal').textContent = g === 'ok' ? 'Neste PC a publicação vai pelo login do GitHub já feito aqui (gh), sem chave.'
-    : 'Este PC não tem o login do GitHub do site (' + g + '). A publicação vai pela chave do site, como no celular: cole uma vez e ela fica guardada neste PC.';
+    : 'Este PC não publica pelo login do GitHub (' + g + '). A publicação vai pela chave, como no celular: cole uma vez e ela fica guardada neste PC.';
 }
 textoLocal();
 $('#cfg').onclick = () => { $('#tok').value = ''; estadoChave(); textoLocal(); $('#dcfg').showModal() };
