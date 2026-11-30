@@ -768,26 +768,6 @@
   "dataTexto": "05/11/2026, 09:45:45"
  },
  {
-  "slug": "arembepe-conves-principal-estrutura-acessorios",
-  "projeto": "AREMBEPE",
-  "sub": "conves principal estrutura acessorios",
-  "arquivo": "m/arembepe-conves-principal-estrutura-acessorios.html",
-  "disciplinas": [
-   {
-    "label": "Estrutura",
-    "n": 387
-   },
-   {
-    "label": "Acessórios",
-    "n": 810
-   }
-  ],
-  "pecas": 1197,
-  "bytes": 12484218,
-  "data": "2026-11-06T12:13:39.731397-03:00",
-  "dataTexto": "06/11/2026, 12:13:39"
- },
- {
   "slug": "arembepe-conves-castelo-estrutura-acessorios",
   "projeto": "AREMBEPE",
   "sub": "conves castelo estrutura acessorios",
@@ -958,5 +938,25 @@
   "bytes": 13566386,
   "data": "2026-11-30T16:07:00.630935-03:00",
   "dataTexto": "30/11/2026, 16:07:00"
+ },
+ {
+  "slug": "arembepe-conves-principal-estrutura-acessorios",
+  "projeto": "AREMBEPE",
+  "sub": "conves principal estrutura acessorios",
+  "arquivo": "m/arembepe-conves-principal-estrutura-acessorios.html",
+  "disciplinas": [
+   {
+    "label": "Estrutura",
+    "n": 391
+   },
+   {
+    "label": "Acessórios",
+    "n": 733
+   }
+  ],
+  "pecas": 1124,
+  "bytes": 13972170,
+  "data": "2026-11-30T16:07:08.060587-03:00",
+  "dataTexto": "30/11/2026, 16:07:08"
  }
 ]
