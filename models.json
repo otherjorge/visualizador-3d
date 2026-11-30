@@ -958,21 +958,5 @@
   "bytes": 3959132,
   "data": "2026-11-30T12:20:03.457001-03:00",
   "dataTexto": "30/11/2026, 12:20:03"
- },
- {
-  "slug": "jacuipe-casa-e-terreno-r02",
-  "projeto": "JACUIPE",
-  "sub": "casa e terreno R02",
-  "arquivo": "m/jacuipe-casa-e-terreno-r02.html",
-  "disciplinas": [
-   {
-    "label": "Casa e terreno",
-    "n": 1
-   }
-  ],
-  "pecas": 1,
-  "bytes": 13498757,
-  "data": "2026-11-30T14:48:24.233118-03:00",
-  "dataTexto": "30/11/2026, 14:48:24"
  }
 ]
