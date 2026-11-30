@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Escada CN038 - acabamento do degrau</title>
+<!-- 31/10: conceito do detalhe DET_ACABAMENTO_DEGRAU_ESCADA_CN038 em 3D (escada do trunk CV.PRINCIPAL -> CASTELO, medidas do 3D 17/10) -->
+<style>
+  :root { --azul: #005BAB; }
+  html, body { margin: 0; height: 100%; background: #eef1f5; font-family: Arial, Helvetica, sans-serif; overflow: hidden; }
+  #c { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; touch-action: none; }
+  #topo { position: fixed; top: 0; left: 0; right: 0; background: var(--azul); color: #fff; padding: 8px 12px; font-size: 14px; font-weight: bold; z-index: 3; }
+  #topo small { font-weight: normal; opacity: .85; display: block; font-size: 11px; }
+  #botoes { position: fixed; top: 52px; left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 3; }
+  #botoes button { border: 1px solid var(--azul); background: #fff; color: var(--azul); border-radius: 16px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+  #botoes button.on { background: var(--azul); color: #fff; }
+  #info { position: fixed; left: 8px; right: 8px; bottom: 8px; background: rgba(255,255,255,.95); border-radius: 8px; padding: 8px 10px; font-size: 12px; z-index: 3; box-shadow: 0 1px 4px rgba(0,0,0,.2); max-height: 38vh; overflow: auto; }
+  #info b { color: var(--azul); }
+  #peca { font-size: 13px; margin-bottom: 6px; min-height: 16px; }
+  #leg { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 3px 10px; }
+  #leg span { display: flex; align-items: center; gap: 6px; }
+  #leg i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid #999; flex: none; }
+  #bal { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; pointer-events: none; z-index: 2; }
+  .b { position: fixed; z-index: 2; display: flex; align-items: center; gap: 4px; background: #fff; border: 1.5px solid var(--azul); border-radius: 12px;
+       padding: 2px 7px 2px 2px; font-size: 11px; line-height: 1.15; color: #1d2733; max-width: 150px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.25); transform: translate(-50%, -50%); }
+  .b i { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--azul); color: #fff; font-style: normal; font-weight: bold; text-align: center; line-height: 18px; font-size: 11px; }
+  .semB .b, .semB #bal { display: none; }
+  #ocultar { float: right; border: none; background: none; color: var(--azul); font-size: 12px; cursor: pointer; }
+  .fechado #leg { display: none; }
+  #mat { position: fixed; inset: 92px 8px 8px; background: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.3); z-index: 5; overflow: auto; padding: 10px 12px; font-size: 12px; display: none; }
+  #mat.on { display: block; }
+  #mat h3 { margin: 0 0 4px; color: var(--azul); font-size: 15px; }
+  #mat p { margin: 4px 0 8px; color: #445; }
+  #mat table { border-collapse: collapse; width: 100%; }
+  #mat th { background: var(--azul); color: #fff; text-align: left; padding: 5px 6px; font-size: 11px; }
+  #mat td { border-bottom: 1px solid #dde3ea; padding: 5px 6px; vertical-align: top; }
+  #mat td:nth-child(2) { white-space: nowrap; font-weight: bold; color: #003B73; }
+  #mat .fecha { float: right; border: 1px solid var(--azul); background: #fff; color: var(--azul); border-radius: 14px; padding: 4px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px">Este arquivo precisa de JavaScript. No iPhone, a pré-visualização do WhatsApp/E-mail/Arquivos não roda: abra no Chrome (Android/PC) ou por link no Safari.</p></noscript>
+<canvas id="c"></canvas>
+<svg id="bal"></svg>
+<div id="topo">Escada CN038 — acabamento do degrau (conceito)<small>Toque e arraste = girar · pinça = zoom · 2 dedos = mover · toque numa peça = nome</small></div>
+<div id="botoes">
+  <button data-v="geral">Vista geral</button>
+  <button data-v="frente">Subindo</button>
+  <button data-v="lado">De lado</button>
+  <button data-v="bico">Bico (det. A)</button>
+  <button data-v="lateral">Lateral (corte B)</button>
+  <button id="bExp">Separar camadas</button>
+  <button id="bFor">Forração</button>
+  <button id="bCorte">Corte no meio</button>
+  <button id="bBal" class="on">Balões</button>
+  <button id="bLuz">Luz apagada</button>
+  <button id="bMat">Lista de materiais</button>
+</div>
+<div id="mat">
+  <button class="fecha" id="fMat">fechar</button>
+  <h3>Lista de materiais — acabamento de 1 escada</h3>
+  <p>Escada típica de 11 degraus, espelho fechado, 680 mm entre almas, espelho 213 e avanço 172 mm (AI tipo 02).</p>
+  <table>
+    <tr><th>Material</th><th>Qtd.</th><th>Especificação</th></tr>
+    <tr><td>1 — Piso vinílico Gerflor Streamo Karavel NG Walnut 0265, 2,5 mm</td><td>4,4 m²</td><td>Pisada 1,37 + espelho 1,46 + lateral 0,62 + topo da aba 0,38 = 3,8 m², + 15 % de perda (MC piso e contrapiso R01)</td></tr>
+    <tr><td>2 — Cola Mapei Ultrabond Eco MS 4LVT</td><td>≈ 1,5 kg</td><td>≈ 0,35 kg/m² — estimativa, conferir o consumo na ficha do fabricante</td></tr>
+    <tr><td>3 — Barra inox AISI 304 antiderrapante L 50 × 40 × 2</td><td>12 un.</td><td>675 mm (alma a alma), dobrada ≈ 74°, frisos no topo, com tampas — 1 por bocal (11 degraus + patamar)</td></tr>
+    <tr><td>4 — Rebite pop inox A2 Ø 4,0 × 12</td><td>55 un.</td><td>4 por barra (48) + reserva</td></tr>
+    <tr><td>5 — Selante PU, cor do piso</td><td>2 tubos</td><td>≈ 8,5 m de cordão nos cantos pisada × lateral</td></tr>
+    <tr><td>6 — Spot LED Ø 30 embutido no banzo</td><td>12 un.</td><td>6 por banzo, degrau sim, degrau não, 60 mm acima da pisada — modelo, driver e cabo conforme a elétrica</td></tr>
+    <tr><td>7 — Perfil de base da forração</td><td>2 × 3,3 m</td><td>Um por lado, apoiado na aba do U</td></tr>
+    <tr><td>Preparo e montagem</td><td>—</td><td>Lixa P80, álcool isopropílico (desengraxe), broca Ø 4,1 (rebite), serra-copo do spot, soprador térmico (dobra na quina da aba), rolo de pressão</td></tr>
+  </table>
+  <p><b>Outra escada:</b> ≈ 0,35 m² de vinílico por degrau (sem perda), 1 barra inox por bocal e 1 par de spots a cada 2 degraus.</p>
+</div>
+<div id="info">
+  <button id="ocultar">ocultar legenda</button>
+  <div id="peca"><b>Base: escada de espelho fechado (AI tipo 02 do 3D).</b> Toque numa peça ou num balão.</div>
+  <div id="leg"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  if (!window.THREE) { document.getElementById('peca').innerHTML = '<b>Sem internet:</b> o 3D precisa baixar a biblioteca na primeira abertura.'; return; }
+  // escada de ESPELHO FECHADO tomada como exemplo (Jorge 31/10): ESCADA_INCLINADA_AI_TIPO_02 do 3D (medir_escada_ai.py) —
+  // chapa 6,35 dobrada (pisada + espelho inclinado, bico avança 62), avanço 172,4, espelho 212,6, banzo U 8" (alma p/ dentro, abas 57 p/ fora), vão 680
+  var AV = 172.4, ESP = 212.6, RK = 62, CH = 6.35, L = 680, VIN = 2.5, FT = 48, FF = 38, FE = 2;
+  var INC = ESP / AV, TH = Math.atan(INC), BZT = 6, BZH = 323, ALMA = 6, ABU = 57, ABE = 8, N = 6, SPS = 110, SPZ = 60, W0 = L / 2;
+  var top = function (s) { return BZT + s * INC; };
+  var LR = Math.hypot(RK, ESP), DN = [RK / LR, -ESP / LR], NR = [-ESP / LR, -RK / LR];   // descendo o espelho; normal p/ fora do espelho
+  function face(k, z) { return AV * k + AV + RK - RK * (z - ESP * k) / ESP; }             // s da face de fora do espelho k (abaixo do bico k+1) na altura z
+  function mais(p, v, f) { return [p[0] + v[0] * f, p[1] + v[1] * f]; }
+
+  var cv = document.getElementById('c');
+  var ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); ren.localClippingEnabled = true;
+  ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  var cena = new THREE.Scene(); cena.background = new THREE.Color(0xeef1f5);
+  var cam = new THREE.PerspectiveCamera(40, 1, 5, 20000);
+  var ctl = new THREE.OrbitControls(cam, cv); ctl.enableDamping = true; 
+  var amb = new THREE.HemisphereLight(0xffffff, 0x888888, 0.85); cena.add(amb);
+  var sol = new THREE.DirectionalLight(0xffffff, 0.6); sol.position.set(-800, 2500, 1200); cena.add(sol);
+
+  // textura de madeira (réguas no sentido da subida)
+  function madeira() {
+    var c = document.createElement('canvas'); c.width = 512; c.height = 512; var g = c.getContext('2d');
+    var tons = ['#7a4a2a', '#8a5532', '#6e4226', '#93603a', '#80502e'];
+    for (var i = 0; i < 4; i++) {
+      g.fillStyle = tons[i % tons.length]; g.fillRect(0, i * 128, 512, 128);
+      for (var k = 0; k < 40; k++) { g.strokeStyle = 'rgba(40,20,10,' + (0.08 + Math.random() * 0.12) + ')'; g.lineWidth = 1 + Math.random() * 2;
+        var y = i * 128 + Math.random() * 128; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(170, y + 6 - Math.random() * 12, 340, y + 6 - Math.random() * 12, 512, y); g.stroke(); }
+      g.fillStyle = 'rgba(30,15,5,.6)'; g.fillRect(0, i * 128, 512, 2);
+    }
+    var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+  }
+  var texM = madeira();
+  var M = {
+    aco: new THREE.MeshStandardMaterial({ color: 0x9aa3ad, metalness: 0.3, roughness: 0.6 }),
+    espelho: new THREE.MeshStandardMaterial({ color: 0xc04fc0, metalness: 0.2, roughness: 0.6 }),
+    vin: new THREE.MeshStandardMaterial({ map: texM, roughness: 0.7 }),
+    inox: new THREE.MeshStandardMaterial({ color: 0xe6eaef, metalness: 0.35, roughness: 0.3 }),
+    friso: new THREE.MeshStandardMaterial({ color: 0x6b7178, roughness: 0.9 }),
+    sel: new THREE.MeshStandardMaterial({ color: 0x5a3820, roughness: 0.9 }),
+    forr: new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.9, transparent: true, opacity: 0.92 }),
+    perfil: new THREE.MeshStandardMaterial({ color: 0xb0b6bc, metalness: 0.6, roughness: 0.4 }),
+    spot: new THREE.MeshStandardMaterial({ color: 0x9fd0ff, emissive: 0x2f7dff, emissiveIntensity: 0.6 }),
+    piso: new THREE.MeshStandardMaterial({ color: 0xb9bec4, roughness: 0.9 })
+  };
+  var NOMES = {
+    aco: 'Degrau existente — chapa 6,35 dobrada: pisada + ESPELHO FECHADO inclinado (bico avança 62)',
+    banzo: 'Banzo existente — perfil U 8" (alma do lado do degrau, abas de 57 para fora)',
+    vin: '1 — Piso vinílico Gerflor Streamo Karavel NG Walnut 0265, 2,5 mm (pisada)',
+    vinesp: '1 — Vinílico no espelho inclinado (do vinílico da pisada até a barra inox)',
+    vinlat: '1 — Vinílico na lateral: alma do U, recortado em "dente" seguindo pisada e espelho',
+    vinaba: '1 — Vinílico no topo da aba do U (dobrado a quente na quina)',
+    inox: '3 — Barra inox AISI 304 antiderrapante em L 50 x 40 x 2 dobrada a ~74° (ângulo do bico), de banzo a banzo, com tampa',
+    friso: '3 — Frisos antiderrapantes da barra inox',
+    sel: '5 — Selante PU no canto pisada x lateral (cor do piso)',
+    spot: '6 — Spot LED Ø30 embutido no banzo, 60 acima da pisada — degrau sim, degrau não, nos dois banzos',
+    perfil: '7 — Perfil de base da forração apoiado na aba do U',
+    forr: 'Forração 25 (existente)',
+    corr: 'Corrimão inox (existente)',
+    piso: 'Piso do convés / patamar'
+  };
+  var LEG = [['vin', '#80502e', '1 Vinílico (pisada, espelho, lateral)'], ['inox', '#dfe4ea', '3 Barra inox antiderrapante'],
+    ['sel', '#5a3820', '5 Selante PU'], ['spot', '#2f7dff', '6 Spot LED no banzo'], ['perfil', '#b0b6bc', '7 Perfil de base da forração'],
+    ['aco', '#9aa3ad', 'Degrau (espelho fechado) e banzo existentes'], ['forr', '#f4f1ea', 'Forração existente']];
+  document.getElementById('leg').innerHTML = LEG.map(function (l) { return '<span><i style="background:' + l[1] + '"></i>' + l[2] + '</span>'; }).join('');
+
+  Object.keys(M).forEach(function (n) { M[n].side = THREE.DoubleSide; });   // no corte enxerga o miolo das chapas
+  var pecas = [], forracao = [], spots = [];
+  function add(geo, mat, chave, pos, exp) {
+    var m = new THREE.Mesh(geo, mat); if (pos) m.position.copy(pos);
+    m.userData = { nome: NOMES[chave] || chave, base: m.position.clone(), exp: exp || new THREE.Vector3() };
+    cena.add(m); pecas.push(m); return m;
+  }
+  function caixa(s0, s1, z0, z1, w0, w1, mat, chave, exp) {
+    return add(new THREE.BoxGeometry(s1 - s0, z1 - z0, w1 - w0), mat, chave, new THREE.Vector3((s0 + s1) / 2, (z0 + z1) / 2, (w0 + w1) / 2 - W0), exp);
+  }
+  function placa(pts, esp, w0, mat, chave, exp) {               // contorno no plano (s, z) extrudado na largura
+    var sh = new THREE.Shape(); sh.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], pts[i][1]);
+    var g = new THREE.ExtrudeGeometry(sh, { depth: esp, bevelEnabled: false });
+    if (mat === M.vin) { g.computeBoundingBox(); var uv = g.attributes.uv; for (var k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) / 600, uv.getY(k) / 600); }
+    return add(g, mat, chave, new THREE.Vector3(0, 0, w0 - W0), exp);
+  }
+  function inclinada(s0, s1, dz, esp, w0, w1, mat, chave, exp) { // chapa na inclinação da escada, topo em top(s) + dz
+    var len = (s1 - s0) / Math.cos(TH);
+    var m = add(new THREE.BoxGeometry(len, esp, w1 - w0), mat, chave, null, exp);
+    m.rotation.z = TH; var sm = (s0 + s1) / 2;
+    m.position.set(sm + Math.sin(TH) * esp / 2, top(sm) + dz - Math.cos(TH) * esp / 2, (w0 + w1) / 2 - W0);
+    m.userData.base = m.position.clone(); return m;
+  }
+  function vinTex(m, ru, rv) { m.material = M.vin.clone(); m.material.map = texM.clone(); m.material.map.needsUpdate = true; m.material.map.repeat.set(ru, rv); }
+
+  var up = new THREE.Vector3(0, 45, 0), fora = new THREE.Vector3(-45, -12, 0), vInox = new THREE.Vector3(-70, 70, 0);
+  var sA = -200, sB = AV * N + 150;
+  // pisos: convés embaixo e patamar em cima
+  caixa(-900, 300, -ESP - 12, -ESP, -ABU - 20, L + ABU + 20, M.piso, 'piso');
+  caixa(AV * N, AV * N + 900, ESP * N - 12, ESP * N, -ABU - 20, L + ABU + 20, M.piso, 'piso');
+  for (var k = -1; k < N; k++) {
+    var s = AV * k, z = ESP * k, zc = ESP * (k + 1);
+    // espelho k (já FECHADO no exemplo): da pisada k (ou piso) até o bico k+1, chapa dobrada junto com a pisada
+    var o1 = [face(k, z - CH), z - CH], o2 = [AV * (k + 1), zc], ni = [-NR[0], -NR[1]];
+    placa([o1, o2, mais(o2, ni, CH), mais(o1, ni, CH)], L, 0, M.aco, 'aco');
+    var z1 = z + (k < 0 ? 0 : VIN), z2 = zc - FF * ESP / LR - 1, p1 = [face(k, z1), z1], p2 = [face(k, z2), z2];
+    placa([p1, p2, mais(p2, NR, VIN), mais(p1, NR, VIN)], L - 2 * VIN, VIN, M.vin, 'vinesp', fora);
+    if (k < 0) continue;
+    caixa(s, face(k, z) + CH, z - CH, z, 0, L, M.aco, 'aco');                                // pisada
+    var vp = caixa(s + FT + 1, face(k, z + VIN) - 0.5, z, z + VIN, VIN, L - VIN, M.vin, 'vin', up); vinTex(vp, 1, 1);
+    caixa(s + FT + 1, face(k, z + VIN) - 0.5, z + VIN, z + VIN + 3, VIN, VIN + 3, M.sel, 'sel', new THREE.Vector3(0, 45, 30));   // selante nos cantos
+    caixa(s + FT + 1, face(k, z + VIN) - 0.5, z + VIN, z + VIN + 3, L - VIN - 3, L - VIN, M.sel, 'sel', new THREE.Vector3(0, 45, -30));
+    if (k % 2 === 0) {                                                                       // spot degrau sim, degrau não, nos dois banzos
+      [[VIN + 2, 60, 1], [L - VIN - 2, L - 60, -1]].forEach(function (ld) {
+        var sp = add(new THREE.CylinderGeometry(15, 15, 4, 24), M.spot.clone(), 'spot', new THREE.Vector3(s + SPS, z + SPZ, ld[0] - W0), new THREE.Vector3(0, 0, 60 * ld[2]));
+        sp.rotation.x = Math.PI / 2; spots.push(sp);
+        var pl = new THREE.PointLight(0x6aa8ff, 0, 700, 2); pl.position.set(s + SPS + 30, z + SPZ, ld[1] - W0); cena.add(pl); sp.userData.luz = pl;
+      });
+    }
+  }
+  for (var b = 0; b <= N; b++) {                                                             // barra inox no bico (L dobrado no ângulo do bico)
+    var O = [AV * b, ESP * b], D = mais(O, DN, FF);
+    placa([[O[0] + FT, O[1] + FE], [O[0] + FT, O[1]], O, D, mais(D, NR, FE), [O[0] + NR[0] * FE - 0.6, O[1] + FE]], L - 2 * VIN, VIN, M.inox, 'inox', vInox);
+    [10, 22, 34].forEach(function (a) { caixa(O[0] + a, O[0] + a + 4, O[1] + FE, O[1] + FE + 0.4, VIN + 6, L - VIN - 6, M.friso, 'friso', vInox); });
+  }
+  // banzos U 8" existentes: alma na face do degrau, abas de 57 para fora
+  var alma = [[sA, top(sA)], [sB, top(sB)], [sB, top(sB) - BZH], [sA, top(sA) - BZH]];
+  placa(alma, ALMA, -ALMA, M.aco, 'banzo'); placa(alma, ALMA, L, M.aco, 'banzo');
+  [[-ABU, 0], [L, L + ABU]].forEach(function (w) {
+    inclinada(sA, sB, 0, ABE, w[0], w[1], M.aco, 'banzo'); inclinada(sA, sB, -BZH + ABE / Math.cos(TH), ABE, w[0], w[1], M.aco, 'banzo');
+  });
+  // vinílico na lateral (alma do U), recortado em dente acompanhando pisada e espelho inclinado
+  var s0 = (-ESP - BZT) / INC, dente = [[s0, -ESP], [face(-1, -ESP), -ESP]];
+  for (var j = 0; j < N; j++) dente.push([AV * j, ESP * j], [face(j, ESP * j), ESP * j]);
+  dente.push([AV * N, ESP * N], [AV * N, top(AV * N)]);
+  [[0, new THREE.Vector3(0, 0, 45)], [L - VIN, new THREE.Vector3(0, 0, -45)]].forEach(function (q) { placa(dente, VIN, q[0], M.vin, 'vinlat', q[1]); });
+  inclinada(s0, AV * N, VIN, VIN, -ABU, 0, M.vin, 'vinaba', up);
+  inclinada(s0, AV * N, VIN, VIN, L, L + ABU, M.vin, 'vinaba', up);
+  // forração (25) com perfil de base apoiado na aba de cima do U
+  [[-70, -45], [L + 45, L + 70]].forEach(function (w) {
+    var pf = inclinada(sA, sB, 14, 14, w[0] - 2, w[1] + 2, M.perfil, 'perfil'); forracao.push(pf);
+    var fs = placa([[sA, top(sA) + 14], [sB, top(sB) + 14], [sB, top(sB) + 1400], [sA, top(sA) + 1400]], 25, w[0], M.forr, 'forr'); forracao.push(fs);
+    var fi = placa([[sA, top(sA) - 12], [sB, top(sB) - 12], [sB, top(sB) - 900], [sA, top(sA) - 900]], 25, w[0], M.forr, 'forr'); forracao.push(fi);
+  });
+  [-21, L + 21].forEach(function (w) {
+    var len = (sB - sA) / Math.cos(TH);
+    var c = add(new THREE.CylinderGeometry(19, 19, len, 20), M.inox, 'corr'); c.rotation.z = TH - Math.PI / 2;
+    var sm = (sA + sB) / 2; c.position.set(sm, sm * INC + 900, w - W0); c.userData.base = c.position.clone(); forracao.push(c);
+  });
+  forracao.forEach(function (m) { m.visible = false; });
+
+  // câmera e vistas
+  var alvo0 = new THREE.Vector3(AV * 2.5, ESP * 2.5, 0);
+  var VIS = {
+    geral: [[-1700, 2300, 2300], alvo0],
+    frente: [[-1500, 600, 0], new THREE.Vector3(AV * 3, ESP * 3, 0)],
+    lado: [[AV * 2.5, ESP * 2.5, 3600], alvo0],
+    perfil: [[AV * 2.5 - 250, ESP * 2.5 + 450, 1300], new THREE.Vector3(AV * 2.5, ESP * 2.5, 0)],
+    bico: [[AV * 2 - 560, ESP * 2 + 90, 330], new THREE.Vector3(AV * 2 + 20, ESP * 2 - 40, 140)],
+    lateral: [[AV * 2 - 200, ESP * 2 + 560, 420], new THREE.Vector3(AV * 2 + 80, ESP * 2 + 60, -290)]
+  };
+  var anim = null;
+  function vista(n) {
+    var v = VIS[n], k = cam.aspect < 1 ? 1.5 : 1;                  // celular em pé: afasta a câmera
+    var p1 = new THREE.Vector3(v[0][0], v[0][1], v[0][2]).sub(v[1]).multiplyScalar(k).add(v[1]);
+    anim = { p0: cam.position.clone(), t0: ctl.target.clone(), p1: p1, t1: v[1].clone(), i: 0 };
+  }
+  cam.position.set(-1700, 2300, 2300); ctl.target.copy(alvo0);
+
+  var expAlvo = 0, expAtual = 0, luzOff = false;
+
+  // balões de indicação presos no 3D: ponto na peça (mm), deslocamento na tela (px), quanto anda no "separar camadas"
+  var v3 = function (x, y, z) { return new THREE.Vector3(x, y, z); };
+  var BAL = [
+    ['1', 'Vinílico na pisada', 'vin', v3(AV * 2 + 150, ESP * 2 + VIN, 60), [-95, -55], up],
+    ['1', 'Vinílico no espelho inclinado', 'vinesp', v3(face(0, ESP * 0.5) - 2, ESP * 0.5, 120), [-95, 20], fora],
+    ['1', 'Vinílico na lateral do U (dente)', 'vinlat', v3(AV * 4 + 150, ESP * 4 + 120, -W0 + VIN), [-90, -70], v3(0, 0, 45)],
+    ['1', 'Vinílico no topo da aba do U', 'vinaba', v3(AV * 6, top(AV * 6) + VIN, -W0 - 30), [-85, -40], up],
+    ['3', 'Barra inox L antiderrapante (dobrada no bico)', 'inox', v3(AV * 3 + 15, ESP * 3 + FE, 160), [95, 55], vInox],
+    ['5', 'Selante PU no canto', 'sel', v3(AV * 1 + 150, ESP + VIN + 3, -W0 + VIN + 1.5), [-95, -10], v3(0, 45, 30)],
+    ['6', 'Spot LED Ø30 nos 2 banzos (degrau sim, degrau não)', 'spot', v3(AV * 4 + SPS, ESP * 4 + SPZ, -W0 + VIN + 4), [-100, -45], v3(0, 0, 60)],
+    ['–', 'Espelho JÁ FECHADO (chapa 6,35 dobrada)', 'aco', v3(face(3, ESP * 3.5) + 3, ESP * 3.5, 500 - W0), [95, -45], v3(0, 0, 0)],
+    ['–', 'Banzo existente U 8"', 'banzo', v3(AV * 2, top(AV * 2) - 160, L + ALMA - W0), [95, 50], v3(0, 0, 0)],
+    ['7', 'Perfil de base da forração', 'perfil', v3(AV * 5, top(AV * 5) + 21, -W0 - 57), [-90, -55], v3(0, 0, 0), 'f'],
+    ['–', 'Forração 25 existente', 'forr', v3(AV * 3, top(AV * 3) + 500, L + 70 - W0), [90, -40], v3(0, 0, 0), 'f']
+  ];
+  var svg = document.getElementById('bal'), NS = 'http://www.w3.org/2000/svg';
+  BAL.forEach(function (b) {
+    b.ln = document.createElementNS(NS, 'line'); b.ln.setAttribute('stroke', '#005BAB'); b.ln.setAttribute('stroke-width', '1.3'); svg.appendChild(b.ln);
+    b.pt = document.createElementNS(NS, 'circle'); b.pt.setAttribute('r', '3'); b.pt.setAttribute('fill', '#005BAB'); svg.appendChild(b.pt);
+    b.el = document.createElement('div'); b.el.className = 'b'; b.el.innerHTML = '<i>' + b[0] + '</i><span>' + b[1] + '</span>'; document.body.appendChild(b.el);
+    b.el.onclick = function () { document.getElementById('peca').innerHTML = '<b>' + NOMES[b[2]] + '</b>'; };
+  });
+  var forOn = false, q = new THREE.Vector3();
+  function baloes() {
+    var w = window.innerWidth, h = window.innerHeight;
+    BAL.forEach(function (b) {
+      q.copy(b[3]).addScaledVector(b[5], expAtual).project(cam);
+      var ok = q.z < 1 && Math.abs(q.x) < 1.05 && Math.abs(q.y) < 1.05 && (b[6] !== 'f' || forOn);
+      b.el.style.display = ok ? '' : 'none'; b.ln.style.display = b.pt.style.display = ok ? '' : 'none'; if (!ok) return;
+      var x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h;
+      var bx = Math.max(78, Math.min(w - 78, x + b[4][0])), by = Math.max(100, Math.min(h - 20, y + b[4][1]));
+      b.el.style.left = bx + 'px'; b.el.style.top = by + 'px';
+      b.pt.setAttribute('cx', x); b.pt.setAttribute('cy', y);
+      b.ln.setAttribute('x1', x); b.ln.setAttribute('y1', y); b.ln.setAttribute('x2', bx); b.ln.setAttribute('y2', by);
+    });
+  }
+  var plCorte = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);   // corta na metade da largura, olhando do lado +z
+  document.getElementById('bCorte').onclick = function () {
+    var on = !this.classList.contains('on'); this.classList.toggle('on', on); ren.clippingPlanes = on ? [plCorte] : []; if (on) vista('perfil');
+  };
+  document.getElementById('bBal').onclick = function () { var off = document.body.classList.toggle('semB'); this.classList.toggle('on', !off); };
+  document.querySelectorAll('#botoes button[data-v]').forEach(function (b) { b.onclick = function () { vista(b.getAttribute('data-v')); }; });
+  document.getElementById('bExp').onclick = function () { expAlvo = expAlvo ? 0 : 1; this.classList.toggle('on', !!expAlvo); };
+  document.getElementById('bFor').onclick = function () { var on = !this.classList.contains('on'); this.classList.toggle('on', on); forracao.forEach(function (m) { m.visible = on; }); forOn = on; };
+  document.getElementById('bLuz').onclick = function () {
+    luzOff = !luzOff; this.classList.toggle('on', luzOff);
+    amb.intensity = luzOff ? 0.12 : 0.85; sol.intensity = luzOff ? 0.05 : 0.6; cena.background.set(luzOff ? 0x1b2330 : 0xeef1f5);
+    spots.forEach(function (s) { s.material.emissiveIntensity = luzOff ? 2.5 : 0.6; s.userData.luz.intensity = luzOff ? 1.6 : 0; });
+  };
+  document.getElementById('bMat').onclick = function () { this.classList.toggle('on', document.getElementById('mat').classList.toggle('on')); };
+  document.getElementById('fMat').onclick = function () { document.getElementById('mat').classList.remove('on'); document.getElementById('bMat').classList.remove('on'); };
+  document.getElementById('ocultar').onclick = function () { var f = document.getElementById('info').classList.toggle('fechado'); this.textContent = f ? 'mostrar legenda' : 'ocultar legenda'; };
+
+  // toque numa peça = nome
+  var ray = new THREE.Raycaster(), p0 = null;
+  cv.addEventListener('pointerdown', function (e) { p0 = [e.clientX, e.clientY]; });
+  cv.addEventListener('pointerup', function (e) {
+    if (!p0 || Math.abs(e.clientX - p0[0]) + Math.abs(e.clientY - p0[1]) > 6) return;
+    var r = cv.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), cam);
+    var hit = ray.intersectObjects(pecas.filter(function (m) { return m.visible; }))[0];
+    document.getElementById('peca').innerHTML = hit ? '<b>' + hit.object.userData.nome + '</b>' : '<b>Toque numa peça</b> para ver o que é.';
+  });
+
+  function tam() { var w = window.innerWidth, h = window.innerHeight; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  window.addEventListener('resize', tam); tam();
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); document.getElementById('peca').innerHTML = '<b>O celular liberou a memória do 3D.</b> Recarregue a página.'; });
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (anim) { anim.i = Math.min(1, anim.i + 0.06); var t = anim.i * anim.i * (3 - 2 * anim.i);
+      cam.position.lerpVectors(anim.p0, anim.p1, t); ctl.target.lerpVectors(anim.t0, anim.t1, t); if (anim.i >= 1) anim = null; }
+    if (Math.abs(expAtual - expAlvo) > 0.001) { expAtual += (expAlvo - expAtual) * 0.12;
+      pecas.forEach(function (m) { m.position.copy(m.userData.base).addScaledVector(m.userData.exp, expAtual); }); }
+    ctl.update(); ren.render(cena, cam); baloes();
+  })();
+})();
+</script>
+</body>
+</html>
