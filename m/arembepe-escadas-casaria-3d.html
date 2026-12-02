@@ -104,7 +104,7 @@ camera.up.set(0, 0, 1); scene.add(camera);
   const pm = new T3.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, .04).texture; pm.dispose();
   scene.environmentRotation && scene.environmentRotation.set(Math.PI / 2, 0, 0);
 })();
-scene.add(new T3.HemisphereLight(0xffffff, 0x9a9488, .35));
+const hemi = new T3.HemisphereLight(0xffffff, 0x9a9488, .35); scene.add(hemi);
 const sol = new T3.DirectionalLight(0xfff6e8, 1.5); scene.add(sol, sol.target);
 sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -.0003; sol.shadow.normalBias = 1.5; sol.shadow.radius = 3;
 const SOLDIR = new T3.Vector3(2600, 1900, 7000).normalize();
@@ -335,6 +335,8 @@ function mostra(k) {
     o.g.spot.traverse(m => { if (m.userData.led) m.material = luz ? M.led : M.ledOff; });
   });
   if (POCO.piso) POCO.piso.visible = $('cPiso').checked;
+  // subindo: poço fechado = luz de dentro (sem sol, que vazava pelos vãos dos degraus e fazia manchas/"dupla face")
+  sol.visible = !anda; hemi.intensity = anda ? 1.0 : .35; luzCam.intensity = anda ? .75 : .3;
   if (POCO.est) POCO.est.visible = !!anda; POCO.ctx.forEach(m => m.visible = !!anda);
   const lista = E.filter(o => sel === 'TODAS' || sel === o.e.cod);
   const b = new T3.Box3(); lista.forEach(o => b.union(o.box)); ajustaSombra(b);
@@ -387,7 +389,7 @@ function poeCam() {
   corteParede();
 }
 // ---------- ▶ subir a escada (olho a 1,60 m, uma escada depois da outra) ----------
-const VEL = 430, PAUSA_INI = .9, VIRA = 1.3;   // VIRA: no alto, para no patamar e olha o piso (s)   // mm/s ao longo da rota do olho (~0,7 s por degrau) e paradas (s)
+const VEL = 430, PAUSA_INI = 1.8, VIRA = 1.3;   // VIRA: no alto, para no patamar e olha o piso (s)   // mm/s ao longo da rota do olho (~0,7 s por degrau) e paradas (s)
 function pontoRota(o, s) {     // ponto da rota a s mm; além do fim segue reto no convés de cima (-X)
   const R = o.rota, A = o.acum;
   if (s >= o.len) return R[R.length - 1].clone().add(new T3.Vector3(-(s - o.len), 0, 0));
@@ -397,7 +399,9 @@ function pontoRota(o, s) {     // ponto da rota a s mm; além do fim segue reto 
 const suave = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 function poseAnda(o, s, tt) {  // olho + cabeça: olha a escada que vem pela frente; no alto (tt s depois de chegar) vira para trás e olha o próximo lance
   const p = pontoRota(o, s), q = pontoRota(o, s + 1000), d = q.clone().sub(p);
-  const f = Math.max(0, Math.min(1, d.z / (d.length() * .75 || 1))), pit = (-12 + 26 * f) * Math.PI / 180;
+  const f = Math.max(0, Math.min(1, d.z / (d.length() * .75 || 1)));
+  // no pé da escada olha para baixo (vê o 1º degrau e o piso) e vai levantando a cabeça ao começar a subir
+  const ini = suave(s / (o.acum[2] + 300)), pit = ((-28 + 16 * ini) * (1 - ini) + (-12 + 26 * f) * ini) * Math.PI / 180;
   const v = suave(((tt || 0) + .4) / 1.2);
   return {p, pit: pit + (-22 * Math.PI / 180 - pit) * v, th: 0};
 }
