@@ -209,12 +209,13 @@ function quadro(){requestAnimationFrame(quadro);
  for(const m of lm)if(selection!==m.userData.id&&m.material.emissive.getHex()!==BRILHO){m.material.emissive.setHex(BRILHO);dirty=true}
  const r=cv.getBoundingClientRect(),rm=main.getBoundingClientRect(),ox=r.left-rm.left,oy=r.top-rm.top,feitos=[],seg=[];
  const on=medOn&&!discOff.has('leitos');if(lines)lines.visible=on;
+ const dentro=(x,w)=>Math.max(ox+3,Math.min(ox+r.width-w-3,x));
  const tela=v=>{const p=v.clone().project(camera);return{x:ox+(p.x+1)/2*r.width,y:oy+(1-p.y)/2*r.height,fora:p.z>1||Math.abs(p.x)>1.1||Math.abs(p.y)>1.1}};
  /* 1º as cotas (presas na linha); se bater em outra, tenta deslocar um pouco, senão esconde (aparece ao aproximar) */
  for(const o of cotas){const s=tela(o.m);
   if(!on||!vis.get(o.L.nome)||s.fora){o.e.style.display='none';continue}
   o.e.style.display='';if(!o.w){o.w=o.e.offsetWidth;o.h=o.e.offsetHeight}
-  let x=s.x-o.w/2,y=s.y-o.h/2;if(o.k.t==='teto'){x=s.x+8}
+  let x=s.x-o.w/2,y=s.y-o.h/2;if(o.k.t==='teto'){x=s.x+8}x=dentro(x,o.w);
   let ok=!bate(x,y,o.w,o.h,feitos);
   for(const dy of[-o.h-2,o.h+2])if(!ok&&!bate(x,s.y-o.h/2+dy,o.w,o.h,feitos)){y=s.y-o.h/2+dy;ok=true}
   if(!ok){o.e.style.display='none';continue}
@@ -224,7 +225,7 @@ function quadro(){requestAnimationFrame(quadro);
   const s=tela(o.v);
   if(!on||!vis.get(o.L.nome)||s.fora){o.e.style.display='none';continue}
   o.e.style.display='';if(!o.w){o.w=o.e.offsetWidth;o.h=o.e.offsetHeight}
-  let x=s.x-o.w/2,y=s.y-o.h-26;
+  let x=dentro(s.x-o.w/2,o.w),y=s.y-o.h-26;
   for(let k=0;k<14;k++){const c=bate(x,y,o.w,o.h,feitos);if(!c)break;y=c.y-o.h-2}
   feitos.push({x,y,w:o.w,h:o.h});o.e.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
   seg.push(`<line x1="${s.x.toFixed(1)}" y1="${s.y.toFixed(1)}" x2="${(x+o.w/2).toFixed(1)}" y2="${(y+o.h).toFixed(1)}" stroke="#ff8a2a" stroke-width="1.2"/><circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="2.6" fill="#ff8a2a"/>`)}
