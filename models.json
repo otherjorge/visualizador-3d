@@ -1014,5 +1014,37 @@
   "bytes": 4949619,
   "data": "2026-12-02T11:18:52.008774-03:00",
   "dataTexto": "02/12/2026, 11:18:52"
+ },
+ {
+  "slug": "arembepe-passadico-leito-be-paralelo-proposta",
+  "projeto": "AREMBEPE",
+  "sub": "passadico leito BE paralelo proposta",
+  "arquivo": "m/arembepe-passadico-leito-be-paralelo-proposta.html",
+  "disciplinas": [
+   {
+    "label": "Leitos do teto e anteparas",
+    "n": 9
+   },
+   {
+    "label": "Estrutura",
+    "n": 36
+   },
+   {
+    "label": "Acessórios",
+    "n": 313
+   },
+   {
+    "label": "Acabamento",
+    "n": 18
+   },
+   {
+    "label": "Isolamento",
+    "n": 1
+   }
+  ],
+  "pecas": 377,
+  "bytes": 4957659,
+  "data": "2026-12-02T11:55:10.381375-03:00",
+  "dataTexto": "02/12/2026, 11:55:10"
  }
 ]
