@@ -166,10 +166,11 @@ const M = {
   fundoSpot: new T3.MeshStandardMaterial({color: 0x15181c, roughness: .6}),
   led: new T3.MeshStandardMaterial({color: 0xbfdcff, emissive: 0x3d8dff, emissiveIntensity: 2.4}),
   ledOff: new T3.MeshStandardMaterial({color: 0xc9d6e4, roughness: .35, metalness: .1}),
-  forr: new T3.MeshStandardMaterial({color: 0xe9e4da, roughness: .9, side: T3.DoubleSide}),
+  // forração e estrutura empurradas para trás na profundidade: onde encostam no banzo da escada (mesmo plano) a escada ganha — sem "dupla face" piscando
+  forr: new T3.MeshStandardMaterial({color: 0xe9e4da, roughness: .9, side: T3.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8}),
   piso: new T3.MeshStandardMaterial({map: TEX, roughness: .6, side: T3.DoubleSide}),
-  est: new T3.MeshStandardMaterial({color: 0xd9dcdf, roughness: .85, side: T3.DoubleSide}),
-  forro: new T3.MeshStandardMaterial({color: 0xf3f1ec, roughness: .9, side: T3.DoubleSide}),
+  est: new T3.MeshStandardMaterial({color: 0xd9dcdf, roughness: .85, side: T3.DoubleSide, polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 16}),
+  forro: new T3.MeshStandardMaterial({color: 0xf3f1ec, roughness: .9, side: T3.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8}),
   facho: new T3.MeshBasicMaterial({map: facho, transparent: true, blending: T3.AdditiveBlending, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4}),
   contato: new T3.MeshBasicMaterial({map: contato, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3})
 };
