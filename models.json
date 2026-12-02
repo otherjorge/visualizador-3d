@@ -998,5 +998,21 @@
   "bytes": 4833120,
   "data": "2026-12-02T10:18:38.894664-03:00",
   "dataTexto": "02/12/2026, 10:18:38"
+ },
+ {
+  "slug": "arembepe-enfermaria-v8-aprovado",
+  "projeto": "Arembepe",
+  "sub": "enfermaria v8 aprovado",
+  "arquivo": "m/arembepe-enfermaria-v8-aprovado.html",
+  "disciplinas": [
+   {
+    "label": "Enfermaria",
+    "n": 5
+   }
+  ],
+  "pecas": 5,
+  "bytes": 1321376,
+  "data": "2026-12-02T10:49:46.363796-03:00",
+  "dataTexto": "02/12/2026, 10:49:46"
  }
 ]
