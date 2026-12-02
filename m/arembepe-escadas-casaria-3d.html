@@ -39,6 +39,10 @@ canvas{display:block;touch-action:none}
 #carga{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#1f4e9c;z-index:5;background:var(--fundo)}
 #fade{position:absolute;inset:0;background:#f6f8fb;opacity:0;pointer-events:none;transition:opacity .35s;z-index:4}
 #parar{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:130px;z-index:4;background:#1f4e9c;color:#fff;border:0;border-radius:20px;padding:8px 18px;font-weight:600;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.linha button#vervideo{background:#fff;color:#1f4e9c;border-color:#1f4e9c;font-weight:600}
+#cxvideo{display:none;position:fixed;inset:0;z-index:20;background:rgba(10,16,28,.94);align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:12px}
+#cxvideo video{max-width:100%;max-height:calc(100% - 60px);border-radius:8px;background:#000}
+#cxvideo button{background:#1f4e9c;color:#fff;border:0;border-radius:20px;padding:9px 22px;font-weight:600;font-size:14px}
 </style>
 </head>
 <body>
@@ -61,7 +65,7 @@ canvas{display:block;touch-action:none}
       <label><input type="checkbox" id="cCot" checked> Cotas</label>
       <label><input type="checkbox" id="cLuz" checked> Spots acesos</label>
     </div>
-    <div class="linha" id="vistas"><button id="subir" type="button">▶ Subir a escada</button></div>
+    <div class="linha" id="vistas"><button id="subir" type="button">▶ Subir a escada</button><button id="vervideo" type="button">🎬 Vídeo do passeio</button></div>
     <div id="rodape"></div>
   </div>
 </div>
@@ -463,6 +467,18 @@ $('subir').onclick = () => {
   andaEm(0); mostra(passo);
 };
 $('parar').onclick = paraAnda;
+// vídeo do passeio gravado (MP4 ao lado deste HTML no link publicado), por cima do 3D; playsinline = toca dentro da página no iPhone
+$('vervideo').onclick = () => {
+  if (anda) paraAnda();
+  let cx = $('cxvideo');
+  if (!cx) {
+    cx = document.createElement('div'); cx.id = 'cxvideo';
+    cx.innerHTML = '<video controls playsinline preload="metadata" src="arembepe-escadas-casaria-passeio.mp4"></video><button type="button">✕ Fechar vídeo</button>';
+    document.body.appendChild(cx);
+    cx.querySelector('button').onclick = () => { const v = cx.querySelector('video'); v.pause(); cx.style.display = 'none'; };
+  }
+  cx.style.display = 'flex'; cx.querySelector('video').play().catch(() => {});
+};
 function passoAnda(agora) {
   // de pé, olho a 1,60 m do piso/degrau; corpo e cabeça amortecidos (sem tranco), a cabeça vira antes do corpo nas curvas
   const a = anda, t = (agora - a.t0) / 1000;
