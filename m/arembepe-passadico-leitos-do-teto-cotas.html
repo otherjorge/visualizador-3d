@@ -138,98 +138,141 @@ function setupMeasure(){
 init().catch(showError);
 </script><style>
 #lbls{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
-.lbl,.cota{position:absolute;left:0;top:0;white-space:nowrap;font:600 11px/1.3 'Segoe UI',sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.5)}
-.lbl{background:rgba(8,18,24,.9);color:#ffe2c4;border:1px solid #ff6a00;border-radius:5px;padding:2px 6px}
-.lbl b{color:#fff;font-weight:700}.lbl i{font-style:normal;color:#ffb070}
-.cota{background:rgba(6,20,34,.92);color:#d6ecff;border:1px solid #4fb3ff;border-radius:4px;padding:0 4px;font-size:11.5px}
-.cota b{color:#fff}.cota.cmp{border-color:#fff;color:#fff}.cota small{font-size:9.5px;color:#9cc9ee;font-weight:600}
-#lgd{position:absolute;right:10px;bottom:10px;z-index:4;max-width:min(380px,70%);background:rgba(8,18,24,.9);border:1px solid #ff6a00;border-radius:6px;padding:5px 8px;color:#e8eef2;font:12px/1.35 'Segoe UI',sans-serif;pointer-events:none}
-#lgd b{color:#ff8a2a}#lgd .az{color:#4fb3ff;font-weight:700}
-@media (max-width:700px){.lbl{font-size:9.5px;padding:1px 4px}.cota{font-size:10px;padding:0 3px}.cota small{font-size:8.5px}
- #lgd{font-size:9.5px;line-height:1.3;left:6px;right:6px;bottom:56px;max-width:none;padding:3px 6px}
+.lbl,.cota{position:absolute;left:0;top:0;white-space:nowrap;font:600 12px/1.3 'Segoe UI',sans-serif}
+.lbl{background:rgba(8,18,24,.92);color:#ffe2c4;border:1px solid #ff6a00;border-radius:5px;padding:2px 6px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.lbl b{color:#fff}.lbl i{font-style:normal;color:#ffb070}
+.cota{background:#fff;color:#0b2033;border:2px solid #2f9bff;border-radius:6px;padding:2px 7px;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.55)}
+.cota b{font-size:14px;color:#000}.cota small{display:block;font-size:11px;color:#3d5568;font-weight:600}
+#lgd{position:absolute;left:10px;bottom:58px;z-index:4;width:300px;background:rgba(8,18,24,.95);border:1px solid #ff6a00;border-radius:8px;color:#e8eef2;font:12.5px/1.4 'Segoe UI',sans-serif}
+#lgd .cab{display:flex;align-items:center;gap:8px;padding:6px 10px;cursor:pointer;user-select:none}
+#lgd .cab b{color:#ff8a2a;font-size:13.5px;flex:1}#lgd .cab span{color:#9fb3c2;font-size:12px}
+#lgd .corpo{padding:0 10px 8px}#lgd.fechado .corpo{display:none}
+#lgd svg{width:100%;height:auto;display:block;background:#0f2130;border-radius:6px;margin-bottom:6px}
+#lgd ul{margin:0;padding-left:16px}#lgd li{margin:2px 0}#lgd .lr{color:#ff8a2a;font-weight:700}#lgd .az{color:#5fb4ff;font-weight:700}
+@media (max-width:700px){.cota{font-size:11.5px;padding:1px 5px}.cota b{font-size:12.5px}.cota small{font-size:10px}.lbl{font-size:10px;padding:1px 4px}
+ #lgd{left:6px;right:6px;width:auto;bottom:56px;font-size:12px}#lgd .corpo{max-height:58vh;overflow:auto}
  .tools-right{flex-wrap:wrap}}
 </style>
 <script>
-/* Camada de COTAS dos leitos do teto do passadiço (Belov, 02/12/2026). Medidas da malha do 3D, em mm.
-   Azul = cota até a ESTRUTURA (alma ao lado, convés acima, convés abaixo); branco = comprimento do trecho. */
+/* COTAS dos leitos do teto do passadiço (Belov, 02/12/2026), feitas para qualquer pessoa entender.
+   Altura (igual em todos os trechos) aparece UMA vez; cada cota diz até onde mede; seta nas duas pontas. Medidas da malha do 3D, mm. */
 (()=>{
 const LEITOS=[{"nome": "C031-LR-02-010-3", "cod": "C031-LR-02-010", "reto": true, "larg": 202.0, "alt": 38.0, "comp": 900.0, "caixa": [202, 900], "piso": 2203, "teto": 85, "forro": 110, "p": [19.4545, -0.9855, 11.0827], "seg": [[19.4545, -1.4355, 11.0767], [19.4545, -0.5355, 11.0767]], "ax": 1, "cotas": [{"t": "teto", "a": [19.4545, -0.9855, 11.0727], "b": [19.4545, -0.9855, 11.158], "v": 85}, {"t": "conves", "a": [19.4545, -0.9855, 11.0347], "b": [19.4545, -0.9855, 8.658], "v": 2377, "zpa": 8.832, "vpa": 2203}, {"t": "comp", "a": [19.4545, -1.4355, 11.0767], "b": [19.4545, -0.5355, 11.0767], "v": 900.0}, {"t": "lat", "a": [19.5557, -0.9855, 11.0537], "b": [19.8, -0.9855, 11.0537], "v": 244, "q": 0}, {"t": "lat", "a": [19.3533, -0.9855, 11.0537], "b": [19.208, -0.9855, 11.0537], "v": 145, "q": 0}]}, {"nome": "C031-CH-03-001-3", "cod": "C031-CH-03-001", "reto": false, "larg": 200, "alt": 38.0, "comp": null, "caixa": [654, 655], "piso": 2203, "teto": 85, "forro": null, "p": [19.5612, -2.4684, 11.0827], "cotas": [{"t": "teto", "a": [19.5612, -2.4684, 11.0727], "b": [19.5612, -2.4684, 11.158], "v": 85}, {"t": "conves", "a": [19.5612, -2.4684, 11.0347], "b": [19.5612, -2.4684, 8.658], "v": 2377, "zpa": 8.832, "vpa": 2203}]}, {"nome": "C031-CH-03-001-4", "cod": "C031-CH-03-001", "reto": false, "larg": 200, "alt": 38.0, "comp": null, "caixa": [655, 654], "piso": 2203, "teto": 85, "forro": null, "p": [19.591, 0.0753, 11.0827], "cotas": [{"t": "teto", "a": [19.591, 0.0753, 11.0727], "b": [19.591, 0.0753, 11.158], "v": 85}, {"t": "conves", "a": [19.591, 0.0753, 11.0347], "b": [19.591, 0.0753, 8.658], "v": 2377, "zpa": 8.832, "vpa": 2203}]}, {"nome": "C031-LR-02-010-8", "cod": "C031-LR-02-010", "reto": true, "larg": 202.0, "alt": 38.0, "comp": 900.0, "caixa": [900, 202], "piso": 2203, "teto": 85, "forro": 110, "p": [20.2686, 0.1858, 11.0827], "seg": [[19.8186, 0.1858, 11.0767], [20.7186, 0.1858, 11.0767]], "ax": 0, "cotas": [{"t": "teto", "a": [20.2686, 0.1858, 11.0727], "b": [20.2686, 0.1858, 11.158], "v": 85}, {"t": "conves", "a": [20.2686, 0.1858, 11.0347], "b": [20.2686, 0.1858, 8.658], "v": 2377, "zpa": 8.832, "vpa": 2203}, {"t": "comp", "a": [19.8186, 0.1858, 11.0767], "b": [20.7186, 0.1858, 11.0767], "v": 900.0}, {"t": "lat", "a": [20.2686, 0.2869, 11.0537], "b": [20.2686, 0.427, 11.0537], "v": 140, "q": 1}, {"t": "lat", "a": [20.2686, 0.0846, 11.0537], "b": [20.2686, -0.427, 11.0537], "v": 512, "q": 1}]}, {"nome": "C031-LR-02-010-10", "cod": "C031-LR-02-010", "reto": true, "larg": 202.0, "alt": 38.0, "comp": 900.0, "caixa": [202, 900], "piso": 2203, "teto": 85, "forro": 110, "p": [21.2544, 0.0135, 11.0827], "seg": [[21.2544, -0.4365, 11.0767], [21.2544, 0.4635, 11.0767]], "ax": 1, "cotas": [{"t": "teto", "a": [21.2544, 0.0135, 11.0727], "b": [21.2544, 0.0135, 11.158], "v": 85}, {"t": "conves", "a": [21.2544, 0.0135, 11.0347], "b": [21.2544, 0.0135, 8.658], "v": 2377, "zpa": 8.832, "vpa": 2203}, {"t": "comp", "a": [21.2544, -0.4365, 11.0767], "b": [21.2544, 0.4635, 11.0767], "v": 900.0}, {"t": "lat", "a": [21.3556, 0.0135, 11.0537], "b": [21.683, 0.0135, 11.0537], "v": 327, "q": 0}, {"t": "lat", "a": [21.1532, 0.0135, 11.0537], "b": [21.0, 0.0135, 11.0537], "v": 153, "q": 0}]}, {"nome": "C031-LR-02-010-4", "cod": "C031-LR-02-010", "reto": true, "larg": 202.0, "alt": 38.0, "comp": 900.0, "caixa": [202, 900], "piso": 2203, "teto": 85, "forro": 110, "p": [19.4545, -1.6087, 11.0827], "seg": [[19.4545, -2.0587, 11.0767], [19.4545, -1.1587, 11.0767]], "ax": 1, "cotas": [{"t": "teto", "a": [19.4545, -1.6087, 11.0727], "b": [19.4545, -1.6087, 11.158], "v": 85}, {"t": "conves", "a": [19.4545, -1.6087, 11.0347], "b": [19.4545, -1.6087, 8.658], "v": 2377, "zpa": 8.832, "vpa": 2203}, {"t": "comp", "a": [19.4545, -2.0587, 11.0767], "b": [19.4545, -1.1587, 11.0767], "v": 900.0}, {"t": "lat", "a": [19.5557, -1.6087, 11.0537], "b": [19.8, -1.6087, 11.0537], "v": 244, "q": 0}, {"t": "lat", "a": [19.3533, -1.6087, 11.0537], "b": [19.208, -1.6087, 11.0537], "v": 145, "q": 0}]}, {"nome": "C031-LR-02-010-5", "cod": "C031-LR-02-010", "reto": true, "larg": 202.0, "alt": 38.0, "comp": 900.0, "caixa": [900, 202], "piso": 2203, "teto": 85, "forro": 110, "p": [20.7032, 0.1822, 11.0827], "seg": [[20.2532, 0.1822, 11.0767], [21.1532, 0.1822, 11.0767]], "ax": 0, "cotas": [{"t": "teto", "a": [20.7032, 0.1822, 11.0727], "b": [20.7032, 0.1822, 11.158], "v": 85}, {"t": "conves", "a": [20.7032, 0.1822, 11.0347], "b": [20.7032, 0.1822, 8.658], "v": 2377, "zpa": 8.832, "vpa": 2203}, {"t": "comp", "a": [20.2532, 0.1822, 11.0767], "b": [21.1532, 0.1822, 11.0767], "v": 900.0}, {"t": "lat", "a": [20.7032, 0.2834, 11.0537], "b": [20.7032, 0.427, 11.0537], "v": 144, "q": 1}, {"t": "lat", "a": [20.7032, 0.081, 11.0537], "b": [20.7032, -0.427, 11.0537], "v": 508, "q": 1}]}];
 const f=n=>n==null?'—':Math.round(n).toLocaleString('pt-BR');
-let medOn=true,ctxTransp=true,lines=null,fitted=false,espera=0,isoOff=false,nAplic=-1,btnMed=null,btnCtx=null;
+const AZ='#2f9bff';
+let medOn=true,nomesOn=false,ctxTransp=true,fitted=false,espera=0,isoOff=false,nAplic=-1,btnMed=null,btnCtx=null,btnNom=null;
 const main=document.querySelector('main'),cv=document.querySelector('#view');
 const caixa=document.createElement('div');caixa.id='lbls';main.append(caixa);
 const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('style','position:absolute;inset:0;width:100%;height:100%;overflow:visible');caixa.append(svg);
-const BRILHO=0x6a2400,AZUL=0x4fb3ff,BRANCO=0xffffff;
-const lgd=document.createElement('div');lgd.id='lgd';main.append(lgd);
-const nR=LEITOS.filter(L=>L.reto).length,nC=LEITOS.length-nR;
-lgd.innerHTML=`<b>Leitos do teto</b>: ${LEITOS.length} trechos (${nR} retos, ${nC} curvas 90°), mm · <span class="az">azul</span> = cota até a estrutura (lado, convés acima e abaixo) · branco = comprimento`;
-/* rótulo do trecho (código + seção) */
+const BRILHO=0x6a2400;
+/* ---- escolha das cotas ---- */
+const retos=LEITOS.filter(L=>L.reto);
+const lats=[];for(const L of retos){const ls=(L.cotas||[]).filter(k=>k.t==='lat');if(!ls.length)continue;
+ const k=ls.reduce((a,b)=>a.v<=b.v?a:b);   // o lado mais perto da viga
+ if(lats.some(o=>o.k.q===k.q&&Math.abs(o.k.a[k.q]-k.a[k.q])<.01&&Math.abs(o.k.v-k.v)<=5))continue;   // trechos em linha: uma cota só
+ lats.push({L,k})}
+const cen=[0,1].map(i=>LEITOS.reduce((s,L)=>s+L.p[i],0)/LEITOS.length),d2=L=>(L.p[0]-cen[0])**2+(L.p[1]-cen[1])**2;
+const donos=new Set(lats.map(o=>o.L)),cand=retos.filter(L=>!donos.has(L)),P=(cand.length?cand:retos).reduce((a,b)=>d2(a)<=d2(b)?a:b);
+const kc=P.cotas.find(k=>k.t==='conves'),kt=P.cotas.find(k=>k.t==='teto');
+const latsV=lats.map(o=>o.k.v),latTxt=latsV.length?(Math.min(...latsV)===Math.max(...latsV)?f(latsV[0]):`${f(Math.min(...latsV))} a ${f(Math.max(...latsV))}`):'—';
+const forro=(retos.find(L=>L.forro!=null)||{}).forro;
+const cotas=[];
+const nova=(L,a,b,html,o)=>{const e=document.createElement('div');e.className='cota';e.innerHTML=html;caixa.append(e);
+ cotas.push({L,a:new THREE.Vector3(...a),b:new THREE.Vector3(...b),e,w:0,h:0,...o})};
+if(kc&&kc.zpa!=null)nova(P,kc.a,[kc.a[0],kc.a[1],kc.zpa],`<b>${f(kc.vpa)} mm</b> do piso até o leito<small>(${f(kc.v)} mm da chapa de aço do piso)</small>`,{fim:16});
+if(kt)nova(P,kt.a,kt.b,`<b>${f(kt.v)} mm</b> até o teto de aço`,{lado:true});
+const zt=kt?kt.b[2]:null;
+for(const o of lats){const b=o.k.b,ax=1-o.k.q,v1=[...b],v2=[...b];v1[ax]-=.3;v2[ax]+=.3;   // viga desenhada paralela ao leito, onde a seta termina
+ nova(o.L,o.k.a,b,`<b>${f(o.k.v)} mm</b> até a viga`,{fim:0,viga:[new THREE.Vector3(...v1),new THREE.Vector3(...v2)]})}
+/* ---- nomes (botão Nomes) ---- */
 const labels=LEITOS.map(L=>{const e=document.createElement('div');e.className='lbl';
- e.innerHTML=L.reto?`<b>${L.cod}</b> · <i>${f(L.larg)}×${f(L.alt)}</i>`:`<b>${L.cod}</b> · curva 90° · <i>${f(L.larg)}×${f(L.alt)}</i>`;
+ e.innerHTML=L.reto?`<b>${L.cod}</b> · ${f(L.comp)} mm · <i>${f(L.larg)}×${f(L.alt)}</i>`:`<b>${L.cod}</b> · curva 90° · <i>${f(L.larg)}×${f(L.alt)}</i>`;
  caixa.append(e);return{L,e,v:new THREE.Vector3(...L.p),w:0,h:0}});
-/* cotas: linha no 3D + número no meio da linha */
-const PRI={comp:0,lat:1,teto:2,conves:3};
-const cotas=[];for(const L of LEITOS)for(const k of(L.cotas||[])){const e=document.createElement('div');e.className='cota'+(k.t==='comp'?' cmp':'');
- e.innerHTML=k.t==='conves'?`<b>${f(k.v)}</b> <small>convés</small>${k.vpa!=null?` · <b>${f(k.vpa)}</b> <small>piso acab.</small>`:''}`
-  :k.t==='teto'?`<b>${f(k.v)}</b> <small>convés acima</small>`:`<b>${f(k.v)}</b>`;
- caixa.append(e);const a=new THREE.Vector3(...k.a),b=new THREE.Vector3(...k.b);
- cotas.push({L,k,e,m:a.clone().add(b).multiplyScalar(.5),w:0,h:0})}
-cotas.sort((x,y)=>PRI[x.k.t]-PRI[y.k.t]);
-function linhas(){const p=[],c=[];const cor=h=>{const o=new THREE.Color(h);return[o.r,o.g,o.b]};
- const seg=(a,b,h)=>{p.push(...a,...b);const k=cor(h);c.push(...k,...k)};
- for(const L of LEITOS)for(const k of(L.cotas||[])){const a=k.a,b=k.b,h=k.t==='comp'?BRANCO:AZUL;seg(a,b,h);
-  const vert=Math.abs(a[2]-b[2])>1e-3&&Math.abs(a[0]-b[0])<1e-3&&Math.abs(a[1]-b[1])<1e-3;
-  const t=vert?(L.reto&&L.ax===0?[0,.06,0]:[.06,0,0]):[0,0,.05];
-  for(const q of[a,b])seg([q[0]-t[0],q[1]-t[1],q[2]-t[2]],[q[0]+t[0],q[1]+t[1],q[2]+t[2]],h);
-  if(k.t==='conves'&&k.zpa!=null){const z=k.zpa,x=a[0],y=a[1];seg([x-t[0]*1.6,y-t[1]*1.6,z],[x+t[0]*1.6,y+t[1]*1.6,z],BRANCO)}}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
- const m=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,depthTest:false,transparent:true,opacity:.95}));m.renderOrder=999;return m}
+/* ---- quadro "Como ler" com corte esquemático ---- */
+const lgd=document.createElement('div');lgd.id='lgd';main.append(lgd);
+const esq=`<svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,sans-serif" font-size="10" fill="#dfe8ee">
+<rect x="8" y="14" width="284" height="6" fill="#8d99a3"/><text x="150" y="10" text-anchor="middle" fill="#b9c4cc">teto de aço</text>
+<rect x="50" y="20" width="7" height="46" fill="#8d99a3"/><rect x="243" y="20" width="7" height="46" fill="#8d99a3"/>
+<text x="53" y="78" text-anchor="middle" fill="#b9c4cc">viga</text><text x="246" y="78" text-anchor="middle" fill="#b9c4cc">viga</text>
+<path d="M118 30 v12 h64 v-12" fill="none" stroke="#ff6a00" stroke-width="3.5"/><text x="150" y="38" text-anchor="middle" fill="#ffb070" font-weight="700">leito</text>
+<g stroke="${AZ}" stroke-width="1.4"><line x1="57" y1="36" x2="118" y2="36"/><line x1="196" y1="20" x2="196" y2="30"/><line x1="182" y1="30" x2="200" y2="30" stroke-dasharray="2 2"/></g>
+<g fill="${AZ}"><path d="M57 36 l7 -3 v6z"/><path d="M118 36 l-7 -3 v6z"/><path d="M196 20 l-3 -7 h6z"/><path d="M196 30 l-3 7 h6z"/></g>
+<text x="87" y="31" text-anchor="middle" fill="#9fd0ff" font-weight="700">${latTxt}</text>
+<text x="202" y="28" fill="#9fd0ff" font-weight="700">${kt?f(kt.v):'—'}</text>
+<line x1="8" y1="58" x2="292" y2="58" stroke="#d8d2c4" stroke-width="1.5" stroke-dasharray="6 4"/><text x="290" y="54" text-anchor="end" fill="#d8d2c4">forro</text>
+${forro!=null?`<text x="150" y="54" text-anchor="middle" fill="#cfc8b8">folga ${f(forro)}</text>`:''}
+<line x1="8" y1="196" x2="292" y2="196" stroke="#e0d6c6" stroke-width="3"/><text x="12" y="191" fill="#e0d6c6">piso pronto</text>
+<rect x="8" y="206" width="284" height="6" fill="#8d99a3"/><text x="12" y="225" fill="#b9c4cc">chapa de aço do piso</text>
+<line x1="182" y1="42" x2="272" y2="42" stroke="${AZ}" stroke-width="1" stroke-dasharray="2 2"/>
+<g stroke="${AZ}" stroke-width="1.4"><line x1="226" y1="42" x2="226" y2="196"/><line x1="266" y1="42" x2="266" y2="206"/></g>
+<g fill="${AZ}"><path d="M226 42 l-3 7 h6z"/><path d="M226 196 l-3 -7 h6z"/><path d="M266 42 l-3 7 h6z"/><path d="M266 206 l-3 -7 h6z"/></g>
+<text x="221" y="118" text-anchor="end" font-size="12" font-weight="700" fill="#fff">${kc?f(kc.vpa):'—'}</text><text x="221" y="131" text-anchor="end" fill="#b9c4cc">do piso</text>
+<text x="271" y="150" font-size="11" font-weight="700" fill="#fff" transform="rotate(-90 271 150)">${kc?f(kc.v):'—'} da chapa</text>
+<text x="292" y="225" text-anchor="end" font-size="8.5" fill="#7f93a3">fora de escala · mm</text></svg>`;
+const fone=matchMedia('(max-width:700px)').matches;
+lgd.className=fone?'fechado':'';
+lgd.innerHTML=`<div class="cab"><b>Como ler as cotas</b><span>${fone?'tocar para abrir':'esconder'}</span></div><div class="corpo">${esq}
+<ul><li><span class="lr">Laranja</span> = leito de cabos no teto (${LEITOS.length} trechos, ${f(P.larg)} × ${f(P.alt)} mm).</li>
+<li>Todos os trechos estão na <b>mesma altura</b>: ${kc?f(kc.vpa):'—'} mm do piso até o fundo do leito.</li>
+<li><span class="az">Azul</span> = distância até a estrutura de aço (teto e vigas). Seta nas duas pontas.</li>
+<li>Botão <b>Nomes</b> mostra o código e o comprimento de cada trecho.</li></ul></div>`;
+const cab=lgd.querySelector('.cab');cab.style.pointerEvents='auto';lgd.style.pointerEvents='auto';
+cab.onclick=()=>{lgd.classList.toggle('fechado');cab.querySelector('span').textContent=lgd.classList.contains('fechado')?(fone?'tocar para abrir':'mostrar'):'esconder'};
+/* ---- visualizador ---- */
 function aplicaCtx(){for(const m of meshList){const u=m.userData;if(u.disc==='leitos'){m.renderOrder=2;if(selection!==u.id)m.material.emissive.setHex(BRILHO);continue}
   const t=m.material;t.transparent=ctxTransp;t.opacity=ctxTransp?.16:1;t.depthWrite=!ctxTransp;t.needsUpdate=true;
   m.raycast=ctxTransp?()=>{}:THREE.Mesh.prototype.raycast}
  nAplic=meshList.length;dirty=true;if(btnCtx)btnCtx.textContent=ctxTransp?'Sólido':'Transparente'}
+function botao(txt,tit,on,fn){const b=document.createElement('button');b.textContent=txt;b.title=tit;if(on)b.className='on';b.onclick=fn;return b}
 function botoes(){const tr=document.querySelector('.tools-right');if(!tr||btnMed)return;
- btnMed=document.createElement('button');btnMed.textContent='Cotas';btnMed.className='on';btnMed.title='Mostrar ou esconder as cotas dos leitos';
- btnMed.onclick=()=>{medOn=!medOn;btnMed.classList.toggle('on',medOn);if(lines)lines.visible=medOn;dirty=true};
- btnCtx=document.createElement('button');btnCtx.title='Estrutura, acessórios e acabamento: transparentes ou sólidos';
- btnCtx.onclick=()=>{ctxTransp=!ctxTransp;aplicaCtx()};
- tr.insertBefore(btnCtx,tr.firstChild);tr.insertBefore(btnMed,tr.firstChild)}
+ btnMed=botao('Cotas','Mostrar ou esconder as cotas',true,()=>{medOn=!medOn;btnMed.classList.toggle('on',medOn)});
+ btnNom=botao('Nomes','Código e comprimento de cada trecho',false,()=>{nomesOn=!nomesOn;btnNom.classList.toggle('on',nomesOn)});
+ btnCtx=botao('Sólido','Estrutura, acessórios e acabamento: transparentes ou sólidos',false,()=>{ctxTransp=!ctxTransp;aplicaCtx()});
+ tr.insertBefore(btnCtx,tr.firstChild);tr.insertBefore(btnNom,tr.firstChild);tr.insertBefore(btnMed,tr.firstChild)}
 function enquadra(){const b=new THREE.Box3();for(const m of meshList)if(m.userData.disc==='leitos')b.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld));
  if(b.isEmpty())return false;b.min.z-=1.2;b.expandByVector(new THREE.Vector3(.15,.15,0));fit(b);return true}
-const bate=(x,y,w,h,F)=>F.find(q=>x<q.x+q.w&&x+w>q.x&&y<q.y+q.h&&y+h>q.y);
+const bate=(x,y,w,h,F)=>F.find(q=>x<q.x+q.w+3&&x+w+3>q.x&&y<q.y+q.h+3&&y+h+3>q.y);
+const n1=v=>v.toFixed(1),seta=(x,y,ux,uy,c)=>`<path d="M${n1(x)} ${n1(y)}L${n1(x-ux*10+uy*4)} ${n1(y-uy*10-ux*4)}L${n1(x-ux*10-uy*4)} ${n1(y-uy*10+ux*4)}Z" fill="${c}" stroke="#06121c" stroke-width=".8"/>`;
+const linha=(x1,y1,x2,y2,c,w)=>`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="#06121c" stroke-width="${w+2.5}" stroke-linecap="round"/><line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
 function quadro(){requestAnimationFrame(quadro);
  if(typeof camera==='undefined'||!camera||!scene)return;
  botoes();
  if(!isoOff&&discs.length){const d=discs.find(d=>d.key==='isolamento');if(d){d.cb.checked=false;discOff.add('isolamento');applyFilters()}isoOff=true}
  if(meshList.length!==nAplic)aplicaCtx();
- if(!lines&&meshList.some(m=>m.userData.disc==='leitos')){lines=linhas();lines.visible=medOn;scene.add(lines);dirty=true}
  /* enquadra nos leitos DEPOIS do enquadramento inicial do visualizador (que usa o navio todo) */
  if(!fitted&&frameBox&&discs.length&&discs.every(d=>d.loaded||discOff.has(d.key))&&isFinite(radius)){if(++espera>3)fitted=enquadra()}
  const lm=meshList.filter(m=>m.userData.disc==='leitos'),vis=new Map(lm.map(m=>[m.userData.name,m.visible]));
  for(const m of lm)if(selection!==m.userData.id&&m.material.emissive.getHex()!==BRILHO){m.material.emissive.setHex(BRILHO);dirty=true}
- const r=cv.getBoundingClientRect(),rm=main.getBoundingClientRect(),ox=r.left-rm.left,oy=r.top-rm.top,feitos=[],seg=[];
- const on=medOn&&!discOff.has('leitos');if(lines)lines.visible=on;
+ const r=cv.getBoundingClientRect(),rm=main.getBoundingClientRect(),ox=r.left-rm.left,oy=r.top-rm.top,feitos=[],g=[];
  const dentro=(x,w)=>Math.max(ox+3,Math.min(ox+r.width-w-3,x));
- const tela=v=>{const p=v.clone().project(camera);return{x:ox+(p.x+1)/2*r.width,y:oy+(1-p.y)/2*r.height,fora:p.z>1||Math.abs(p.x)>1.1||Math.abs(p.y)>1.1}};
- /* 1º as cotas (presas na linha); se bater em outra, tenta deslocar um pouco, senão esconde (aparece ao aproximar) */
- for(const o of cotas){const s=tela(o.m);
-  if(!on||!vis.get(o.L.nome)||s.fora){o.e.style.display='none';continue}
+ const tela=v=>{const p=v.clone().project(camera);return{x:ox+(p.x+1)/2*r.width,y:oy+(1-p.y)/2*r.height,fora:p.z>1||Math.abs(p.x)>1.15||Math.abs(p.y)>1.15}};
+ const on=!discOff.has('leitos');
+ {const q=lgd.getBoundingClientRect();feitos.push({x:q.left-rm.left,y:q.top-rm.top,w:q.width,h:q.height})}   // rótulo não entra embaixo do quadro
+ /* 1º as cotas: linha com seta nas duas pontas + texto no meio */
+ for(const o of cotas){const A=tela(o.a),B=tela(o.b);
+  if(!on||!medOn||!vis.get(o.L.nome)||A.fora||B.fora){o.e.style.display='none';continue}
+  if(o.viga){const V1=tela(o.viga[0]),V2=tela(o.viga[1]);g.push(`<line x1="${n1(V1.x)}" y1="${n1(V1.y)}" x2="${n1(V2.x)}" y2="${n1(V2.y)}" stroke="#06121c" stroke-width="9" stroke-linecap="round"/><line x1="${n1(V1.x)}" y1="${n1(V1.y)}" x2="${n1(V2.x)}" y2="${n1(V2.y)}" stroke="#c4ccd3" stroke-width="6" stroke-linecap="round"/>`)}
+  const dx=B.x-A.x,dy=B.y-A.y,Lp=Math.hypot(dx,dy)||1,ux=dx/Lp,uy=dy/Lp;
+  if(Lp>=30){g.push(linha(A.x,A.y,B.x,B.y,AZ,2),seta(B.x,B.y,ux,uy,AZ),seta(A.x,A.y,-ux,-uy,AZ))}
+  else{g.push(linha(A.x-ux*20,A.y-uy*20,B.x+ux*20,B.y+uy*20,AZ,2),seta(A.x,A.y,ux,uy,AZ),seta(B.x,B.y,-ux,-uy,AZ))}
+  for(const[Q,t]of[[A,5],[B,o.fim??5]])if(t)g.push(linha(Q.x-uy*t,Q.y+ux*t,Q.x+uy*t,Q.y-ux*t,AZ,1.6));
   o.e.style.display='';if(!o.w){o.w=o.e.offsetWidth;o.h=o.e.offsetHeight}
-  let x=s.x-o.w/2,y=s.y-o.h/2;if(o.k.t==='teto'){x=s.x+8}x=dentro(x,o.w);
-  let ok=!bate(x,y,o.w,o.h,feitos);
-  for(const dy of[-o.h-2,o.h+2])if(!ok&&!bate(x,s.y-o.h/2+dy,o.w,o.h,feitos)){y=s.y-o.h/2+dy;ok=true}
+  const mx=(A.x+B.x)/2,my=(A.y+B.y)/2;let x,y;
+  if(o.lado||Lp<30){x=Math.max(A.x,B.x)+14;y=my-o.h/2}else{x=mx-o.w/2;y=my-o.h/2}
+  x=dentro(x,o.w);let ok=!bate(x,y,o.w,o.h,feitos);
+  for(const s of[1,-1,2,-2])if(!ok){const yy=y+s*(o.h*.6+4);if(!bate(x,yy,o.w,o.h,feitos)){y=yy;ok=true}}
   if(!ok){o.e.style.display='none';continue}
   feitos.push({x,y,w:o.w,h:o.h});o.e.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`}
- /* 2º o código de cada trecho, acima do leito, com linha de chamada */
+ /* 2º os nomes (só com o botão Nomes), acima do leito, com linha de chamada */
  for(const o of labels.sort((a,b)=>a.v.distanceToSquared(camera.position)-b.v.distanceToSquared(camera.position))){
   const s=tela(o.v);
-  if(!on||!vis.get(o.L.nome)||s.fora){o.e.style.display='none';continue}
+  if(!on||!nomesOn||!vis.get(o.L.nome)||s.fora){o.e.style.display='none';continue}
   o.e.style.display='';if(!o.w){o.w=o.e.offsetWidth;o.h=o.e.offsetHeight}
   let x=dentro(s.x-o.w/2,o.w),y=s.y-o.h-26;
-  for(let k=0;k<14;k++){const c=bate(x,y,o.w,o.h,feitos);if(!c)break;y=c.y-o.h-2}
+  for(let k=0;k<14;k++){const c=bate(x,y,o.w,o.h,feitos);if(!c)break;y=c.y-o.h-4}
   feitos.push({x,y,w:o.w,h:o.h});o.e.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
-  seg.push(`<line x1="${s.x.toFixed(1)}" y1="${s.y.toFixed(1)}" x2="${(x+o.w/2).toFixed(1)}" y2="${(y+o.h).toFixed(1)}" stroke="#ff8a2a" stroke-width="1.2"/><circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="2.6" fill="#ff8a2a"/>`)}
- const html=seg.join('');if(svg._h!==html){svg.innerHTML=html;svg._h=html}}
+  g.push(`<line x1="${n1(s.x)}" y1="${n1(s.y)}" x2="${n1(x+o.w/2)}" y2="${n1(y+o.h)}" stroke="#ff8a2a" stroke-width="1.2"/><circle cx="${n1(s.x)}" cy="${n1(s.y)}" r="2.6" fill="#ff8a2a"/>`)}
+ const html=g.join('');if(svg._h!==html){svg.innerHTML=html;svg._h=html}}
 requestAnimationFrame(quadro);
 })();
 </script>
