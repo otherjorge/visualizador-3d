@@ -230,7 +230,9 @@ function botoes(){const tr=document.querySelector('.tools-right');if(!tr||btnMed
  btnCtx=botao('Sólido','Estrutura, acessórios e acabamento: transparentes ou sólidos',false,()=>{ctxTransp=!ctxTransp;aplicaCtx()});
  tr.insertBefore(btnCtx,tr.firstChild);tr.insertBefore(btnNom,tr.firstChild);tr.insertBefore(btnMed,tr.firstChild)}
 function enquadra(){const b=new THREE.Box3();for(const m of meshList)if(m.userData.disc==='leitos')b.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld));
- if(b.isEmpty())return false;b.min.z-=1.2;b.expandByVector(new THREE.Vector3(.15,.15,0));fit(b);return true}
+ if(b.isEmpty())return false;b.min.z-=1.2;b.expandByVector(new THREE.Vector3(.15,.15,0));fit(b);
+ if(cv.clientWidth<600){radius*=.7;updateCamera();dirty=true}   // celular em pé: o fit deixa folga demais
+ return true}
 const bate=(x,y,w,h,F)=>F.find(q=>x<q.x+q.w+3&&x+w+3>q.x&&y<q.y+q.h+3&&y+h+3>q.y);
 const n1=v=>v.toFixed(1),seta=(x,y,ux,uy,c)=>`<path d="M${n1(x)} ${n1(y)}L${n1(x-ux*10+uy*4)} ${n1(y-uy*10-ux*4)}L${n1(x-ux*10-uy*4)} ${n1(y-uy*10+ux*4)}Z" fill="${c}" stroke="#06121c" stroke-width=".8"/>`;
 const linha=(x1,y1,x2,y2,c,w)=>`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="#06121c" stroke-width="${w+2.5}" stroke-linecap="round"/><line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
