@@ -307,7 +307,7 @@ function quadro(){requestAnimationFrame(quadro);
   x=dentro(x,o.w);let ok=!bate(x,y,o.w,o.h,feitos);
   for(const s of[1,-1,2,-2])if(!ok){const yy=y+s*(o.h*.6+4);if(!bate(x,yy,o.w,o.h,feitos)){y=yy;ok=true}}
   if(!ok&&(o.lado||Lp<30)){const xe=dentro(Math.min(A.x,B.x)-14-o.w,o.w),x0=x,y0=y;   // lado direito ocupado: tenta à esquerda, depois mais longe (linha de chamada liga)
-   for(const s of[0,1,-1,2,-2,3,-3,4,-4,5,-5])for(const xx of[xe,x0])if(!ok){const yy=y0+s*(o.h*.6+4);if(!bate(xx,yy,o.w,o.h,feitos)){x=xx;y=yy;ok=true}}}
+   for(const s of[0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7,8,-8])for(const xx of[xe,x0])if(!ok){const yy=y0+s*(o.h*.6+4);if(!bate(xx,yy,o.w,o.h,feitos)){x=xx;y=yy;ok=true}}}
   if(!ok){o.e.style.display='none';continue}
   feitos.push({x,y,w:o.w,h:o.h});o.e.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
   {const cx=Math.max(x,Math.min(x+o.w,mx)),cy=Math.max(y,Math.min(y+o.h,my));   // rótulo afastado da seta: linha fina ligando os dois
