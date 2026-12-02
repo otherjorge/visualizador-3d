@@ -38,7 +38,7 @@ canvas{display:block;touch-action:none}
 #painel.fechado>*:not(#min):not(#passos):not(#escs){display:none}
 #carga{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#1f4e9c;z-index:5;background:var(--fundo)}
 #fade{position:absolute;inset:0;background:#f6f8fb;opacity:0;pointer-events:none;transition:opacity .35s;z-index:4}
-#parar{display:none;position:absolute;left:50%;transform:translateX(-50%);top:70px;z-index:4;background:#1f4e9c;color:#fff;border:0;border-radius:20px;padding:8px 18px;font-weight:600;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#parar{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:130px;z-index:4;background:#1f4e9c;color:#fff;border:0;border-radius:20px;padding:8px 18px;font-weight:600;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -380,6 +380,7 @@ function poeCam() {
 }
 // ---------- ▶ subir a escada (olho a 1,60 m, uma escada depois da outra) ----------
 const VEL = 520;   // mm/s
+const XMAX_POCO = 22300 - 180 - O[0];   // parede de ré do poço (mm locais)
 function paraAnda() {
   if (!anda) return;
   const d = new T3.Vector3(); camera.getWorldDirection(d);
@@ -398,15 +399,18 @@ function andaEm(i) {
 $('subir').onclick = () => {
   if (anda) { paraAnda(); return; }
   if (passo < 4) mostra(4);
-  camera.fov = 58; camera.updateProjectionMatrix(); $('parar').style.display = 'block'; $('subir').textContent = '■ Parar';
+  camera.fov = 64; camera.updateProjectionMatrix(); $('parar').style.display = 'block'; $('subir').textContent = '■ Parar';
   if (!$('painel').classList.contains('fechado')) $('min').onclick();
   andaEm(0); mostra(passo);
 };
 $('parar').onclick = paraAnda;
 function passoAnda(agora) {
   const a = anda; a.s = Math.min(a.len, (agora - a.t0) / 1000 * VEL);
-  const u = a.s / a.len, p = a.o.cam.getPointAt(u), ua = u + 1500 / a.len, q = ua <= 1 ? a.o.cam.getPointAt(ua).add(new T3.Vector3(0, 0, -1350)) : a.o.cam.getPointAt(1).add(new T3.Vector3(-(ua - 1) * a.len, 0, -1350 + 1100 * (ua - 1) * a.len / 1500));
-  camera.position.copy(p); const olha = q; camera.lookAt(olha);
+  const u = a.s / a.len, p = a.o.cam.getPointAt(u), ua = u + 1300 / a.len;
+  // câmera um passo ATRÁS e um pouco acima de quem sobe (não colada no degrau), sem sair do poço
+  const pc = p.clone().add(new T3.Vector3(700, 0, 180)); pc.x = Math.min(pc.x, XMAX_POCO);
+  const q = ua <= 1 ? a.o.cam.getPointAt(ua).add(new T3.Vector3(0, 0, -1300)) : a.o.cam.getPointAt(1).add(new T3.Vector3(-(ua - 1) * a.len, 0, -1300 + 900 * Math.min(1, (ua - 1) * a.len / 1300)));
+  camera.position.copy(pc); camera.lookAt(q);
   if (a.s >= a.len) { a.fim = true; setTimeout(() => { if (anda === a) andaEm(a.i + 1); }, 250); }
 }
 // ---------- toque / mouse ----------
