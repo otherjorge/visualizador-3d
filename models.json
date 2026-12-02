@@ -968,14 +968,30 @@
   "dataTexto": "01/12/2026, 09:38:17"
  },
  {
+  "slug": "arembepe-enfermaria-v8-aprovado",
+  "projeto": "Arembepe",
+  "sub": "enfermaria v8 aprovado",
+  "arquivo": "m/arembepe-enfermaria-v8-aprovado.html",
+  "disciplinas": [
+   {
+    "label": "Enfermaria",
+    "n": 5
+   }
+  ],
+  "pecas": 5,
+  "bytes": 1321346,
+  "data": "2026-12-02T10:51:58.987106-03:00",
+  "dataTexto": "02/12/2026, 10:51:58"
+ },
+ {
   "slug": "arembepe-passadico-leitos-do-teto-cotas",
   "projeto": "AREMBEPE",
   "sub": "passadico leitos do teto cotas",
   "arquivo": "m/arembepe-passadico-leitos-do-teto-cotas.html",
   "disciplinas": [
    {
-    "label": "Leitos do teto",
-    "n": 7
+    "label": "Leitos do teto e anteparas",
+    "n": 9
    },
    {
     "label": "Estrutura",
@@ -994,25 +1010,9 @@
     "n": 1
    }
   ],
-  "pecas": 375,
-  "bytes": 4833120,
-  "data": "2026-12-02T10:18:38.894664-03:00",
-  "dataTexto": "02/12/2026, 10:18:38"
- },
- {
-  "slug": "arembepe-enfermaria-v8-aprovado",
-  "projeto": "Arembepe",
-  "sub": "enfermaria v8 aprovado",
-  "arquivo": "m/arembepe-enfermaria-v8-aprovado.html",
-  "disciplinas": [
-   {
-    "label": "Enfermaria",
-    "n": 5
-   }
-  ],
-  "pecas": 5,
-  "bytes": 1321346,
-  "data": "2026-12-02T10:51:58.987106-03:00",
-  "dataTexto": "02/12/2026, 10:51:58"
+  "pecas": 377,
+  "bytes": 4949238,
+  "data": "2026-12-02T11:08:10.725604-03:00",
+  "dataTexto": "02/12/2026, 11:08:10"
  }
 ]
