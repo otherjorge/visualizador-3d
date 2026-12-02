@@ -266,7 +266,7 @@ function quadro(){requestAnimationFrame(quadro);
   if(!ok){o.e.style.display='none';continue}
   feitos.push({x,y,w:o.w,h:o.h});o.e.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
   {const cx=Math.max(x,Math.min(x+o.w,mx)),cy=Math.max(y,Math.min(y+o.h,my));   // rótulo afastado da seta: linha fina ligando os dois
-   if(Math.hypot(cx-mx,cy-my)>10)g.push(`<line x1="${n1(mx)}" y1="${n1(my)}" x2="${n1(cx)}" y2="${n1(cy)}" stroke="${AZ}" stroke-width="1.3" stroke-dasharray="3 2"/><circle cx="${n1(mx)}" cy="${n1(my)}" r="2.4" fill="${AZ}"/>`)}}
+   if(Math.hypot(cx-mx,cy-my)>10)g.push(linha(mx,my,cx,cy,AZ,1.8),`<circle cx="${n1(mx)}" cy="${n1(my)}" r="3.4" fill="${AZ}" stroke="#06121c" stroke-width="1"/>`)}}
  /* 2º os nomes (só com o botão Nomes), acima do leito, com linha de chamada */
  for(const o of labels.sort((a,b)=>a.v.distanceToSquared(camera.position)-b.v.distanceToSquared(camera.position))){
   const s=tela(o.v);
