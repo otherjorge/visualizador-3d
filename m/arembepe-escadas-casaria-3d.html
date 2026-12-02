@@ -296,14 +296,14 @@ const E = D.esc.map(e => {
 });
 // ---------- rota de quem circula (mapa s4_circulacao: corredor de BE livre em y ≈ +450 nos 3 conveses; transversal em x ≈ 19100) ----------
 const CORR_Y = 450, TRANSV_X = 19100;
-function arredonda(P, r0 = 420) {      // curva de verdade nos cantos do corredor (o pé não faz quina)
+function arredonda(P, r0 = 600) {      // curva de verdade nos cantos do corredor (o pé não faz quina)
   const out = [P[0]];
   for (let k = 1; k < P.length - 1; k++) {
     const a = P[k - 1], b = P[k], c = P[k + 1], u = [b[0] - a[0], b[1] - a[1]], w = [c[0] - b[0], c[1] - b[1]];
     const lu = Math.hypot(...u), lw = Math.hypot(...w), cos = lu && lw ? (u[0] * w[0] + u[1] * w[1]) / (lu * lw) : 1;
     if (cos > .94 || Math.abs(a[2] - b[2]) > 5 || Math.abs(c[2] - b[2]) > 5) { out.push(b); continue; }
     const r = Math.min(r0, lu / 2, lw / 2), p0 = [b[0] - u[0] / lu * r, b[1] - u[1] / lu * r], p2 = [b[0] + w[0] / lw * r, b[1] + w[1] / lw * r];
-    for (let n = 0; n <= 8; n++) { const t = n / 8, m = 1 - t; out.push([m * m * p0[0] + 2 * m * t * b[0] + t * t * p2[0], m * m * p0[1] + 2 * m * t * b[1] + t * t * p2[1], b[2]]); }
+    for (let n = 0; n <= 12; n++) { const t = n / 12, m = 1 - t; out.push([m * m * p0[0] + 2 * m * t * b[0] + t * t * p2[0], m * m * p0[1] + 2 * m * t * b[1] + t * t * p2[1], b[2], 1]); }
   }
   out.push(P[P.length - 1]); return out;
 }
@@ -313,10 +313,11 @@ E.forEach((o, i) => {
                         : [prev.esc[prev.esc.length - 1], [TRANSV_X, o.yc, z], [TRANSV_X, CORR_Y, z], [xs, CORR_Y, z], [xs, o.yc, z]];
   const pes = arredonda([...entra, ...o.esc]);
   o.pe1 = 0; o.rota = []; o.acum = [0]; o.tac = [0];
-  pes.forEach((q, k) => { o.rota.push(new T3.Vector3(...L(q[0], q[1], q[2] + 1600))); if (q === o.esc[0]) o.k1 = k; });
+  o.curva = []; pes.forEach((q, k) => { o.rota.push(new T3.Vector3(...L(q[0], q[1], q[2] + 1600))); o.curva.push(!!q[3]); if (q === o.esc[0]) o.k1 = k; });
   for (let k = 1; k < o.rota.length; k++) {
     const d = o.rota[k].distanceTo(o.rota[k - 1]), plano = Math.abs(o.rota[k].z - o.rota[k - 1].z) < 5;
-    o.acum.push(o.acum[k - 1] + d); o.tac.push(o.tac[k - 1] + d / (plano ? 900 : 430));   // anda a 0,9 m/s; sobe a ~0,7 s por degrau
+    const vel = !plano ? 430 : (o.curva[k] && o.curva[k - 1] ? 620 : 950);   // anda a 0,95 m/s, diminui na curva (0,62), sobe a ~0,7 s por degrau
+    o.acum.push(o.acum[k - 1] + d); o.tac.push(o.tac[k - 1] + d / vel);
   }
   o.len = o.acum[o.acum.length - 1]; o.dur = o.tac[o.tac.length - 1]; o.sPe = o.acum[o.k1];
 });
@@ -414,6 +415,8 @@ function poeCam() {
 const PAUSA_INI = 1.2, VIRA = 1.4;   // parada no começo e, no fim (passadiço), olhando o piso (s)
 function pontoRota(o, s) {     // ponto da rota a s mm; além do fim segue reto na última direção
   const R = o.rota, A = o.acum, n = R.length;
+  const nx = E[E.indexOf(o) + 1];   // no topo já enxerga a curva do corredor seguinte (antes girava de uma vez ao trocar de lance)
+  if (s >= o.len && nx) return pontoRota(nx, s - o.len);
   if (s >= o.len) { const d = R[n - 1].clone().sub(R[n - 2]).setZ(0).normalize(); return R[n - 1].clone().addScaledVector(d, s - o.len); }
   let i = 1; while (A[i] < s) i++;
   return R[i - 1].clone().lerp(R[i], (s - A[i - 1]) / (A[i] - A[i - 1] || 1));
@@ -430,11 +433,11 @@ function poseAnda(o, s, tt) {  // olho + cabeça: vira para onde vai (antes do c
   const u = (s - (o.sPe - 1700)) / 1950, pe = u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0;
   let pit = (-10 + 24 * f - 18 * pe) * Math.PI / 180;
   const v = suave(((tt || -9) + .4) / 1.2); pit += (-22 * Math.PI / 180 - pit) * v;
-  return {p, pit, th: Math.hypot(h.x, h.y) > 30 ? Math.atan2(h.y, -h.x) : null};
+  return {p, pit, f, th: Math.hypot(h.x, h.y) > 30 ? Math.atan2(h.y, -h.x) : null};
 }
 function fovAnda() {           // ~85° na horizontal (perto do olho humano); celular em pé abre mais na vertical
-  const a = camera.aspect, v = 2 * Math.atan(Math.tan(42.5 * Math.PI / 180) / a) * 180 / Math.PI;
-  return Math.max(62, Math.min(90, v));
+  const a = camera.aspect, v = 2 * Math.atan(Math.tan(36 * Math.PI / 180) / a) * 180 / Math.PI;   // ~72° na horizontal: o piso fica na distância certa (85° "voava")
+  return Math.max(55, Math.min(78, v));
 }
 function olha(p, pit, th = 0) { const c = Math.cos(pit); camera.position.copy(p); camera.lookAt(p.x - Math.cos(th) * c, p.y + Math.sin(th) * c, p.z + Math.sin(pit)); }
 function paraAnda() {
@@ -467,11 +470,14 @@ function passoAnda(agora) {
   const r = poseAnda(a.o, a.s, a.ult ? t - a.o.dur : -9), dt = a.tu ? Math.min(.1, (agora - a.tu) / 1000) : 0; a.tu = agora;
   if (a.novo) { a.cp = r.p.clone(); a.pit = r.pit; a.th = r.th ?? 0; a.novo = false; }
   else {
-    a.cp.lerp(r.p, 1 - Math.exp(-dt / .18)); a.pit += (r.pit - a.pit) * (1 - Math.exp(-dt / .3));
-    if (r.th !== null) { let d = r.th - a.th; d = Math.atan2(Math.sin(d), Math.cos(d)); a.th += d * (1 - Math.exp(-dt / .35)); }
+    a.cp.lerp(r.p, 1 - Math.exp(-dt / .05)); a.pit += (r.pit - a.pit) * (1 - Math.exp(-dt / .3));   // corpo preso na rota (sem cortar a curva)
+    if (r.th !== null) { let d = r.th - a.th; d = Math.atan2(Math.sin(d), Math.cos(d)); const g = d * (1 - Math.exp(-dt / .35)); a.th += Math.sign(g) * Math.min(Math.abs(g), 1.3 * dt); }   // cabeça gira no máx. ~75°/s
   }
-  const bal = a.s > 0 && a.s < a.len ? 10 * Math.sin(a.s / 600 * Math.PI * 2) : 0;   // leve balanço do passo
-  olha(a.cp.clone().add(new T3.Vector3(0, 0, bal)), a.pit, a.th);
+  // passo de gente: a cabeça sobe e desce a cada passo (~25 mm) e balança de lado (~12 mm); no plano passo de 0,65 m, na escada 1 por degrau
+  const ds = Math.max(0, a.s - (a.sAnt ?? a.s)); a.sAnt = a.s; a.fase = (a.fase || 0) + ds / (650 - 370 * r.f) * Math.PI;
+  const anda_ = ds > .5 ? 1 : 0; a.amp = (a.amp || 0) + (anda_ - (a.amp || 0)) * (1 - Math.exp(-dt / .25));
+  const sobe = a.amp * 25 * (Math.abs(Math.sin(a.fase)) - .64), lado = a.amp * 12 * Math.sin(a.fase);
+  olha(a.cp.clone().add(new T3.Vector3(-Math.sin(a.th) * lado, -Math.cos(a.th) * lado, sobe)), a.pit, a.th);
   if (!a.ult && t >= a.o.dur) { a.fim = true; a.sobra = t - a.o.dur; andaEm(a.i + 1, a); }
   else if (a.ult && t > a.o.dur + VIRA) { a.fim = true; setTimeout(() => { if (anda === a) paraAnda(); }, 300); }
 }
@@ -522,7 +528,7 @@ function tam() {
 window.addEventListener('resize', () => setTimeout(tam, 60));
 function laco(agora) { requestAnimationFrame(laco); if (anda && !anda.fim) { passoAnda(agora); sujo = true; } if (!sujo) return; sujo = false; poeCam(); renderer.render(scene, camera); }
 mostra(4); tam(); vista('3D'); requestAnimationFrame(laco); $('carga').remove();
-window.__ESC = {E, scene, camera, renderer, mostra, vista, POCO, quadro, paraAnda, get anda() { return anda; }};
+window.__ESC = {T3, E, scene, camera, renderer, mostra, vista, POCO, quadro, paraAnda, get anda() { return anda; }};
 </script>
 </body>
 </html>
