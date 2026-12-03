@@ -335,6 +335,8 @@ POCO.chao = [];
 (() => {
   const X0 = 16300, X1 = 25500, Y0 = -3400, Y1 = 2600, PE_DIREITO = 2100;
   const mat = new T3.MeshStandardMaterial({map: TEX, roughness: .6, polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 12});
+  const FORRO = [3520, 5920, 8330, 10870];
+  const matForro = new T3.MeshStandardMaterial({color: 0xf3f1ec, roughness: .9, side: T3.BackSide});   // só se vê de baixo
   const zs = E.map(o => o.piso); { const p = E[E.length - 1].e.pis; zs.push(p[p.length - 1].z); }
   zs.forEach((z, k) => {
     const sh = new T3.Shape(), q = (x, y) => L(x, y, 0);
@@ -348,6 +350,19 @@ POCO.chao = [];
     }
     const g = new T3.ShapeGeometry(sh); g.translate(0, 0, L(0, 0, z)[2] - 3); uvPlana(g);
     const m = new T3.Mesh(g, mat); m.receiveShadow = true; m.visible = false; scene.add(m); POCO.chao.push(m); POCO.ctx.push(m);
+    // forro contínuo (03/12, Jorge: "fecha o forro também"): face de baixo do forro do 3D (medida 03/12: 3520 / 5920 / 8330 / 10870),
+    // 2 mm acima dela (onde o 3D tem painel, o painel vale); vão só sobre o lance que SAI deste convés (cabeça a 2,1 m do degrau)
+    const zf = FORRO[k], sf = new T3.Shape();
+    sf.moveTo(...q(X0, Y0).slice(0, 2)); sf.lineTo(...q(X1, Y0).slice(0, 2)); sf.lineTo(...q(X1, Y1).slice(0, 2)); sf.lineTo(...q(X0, Y1).slice(0, 2)); sf.closePath();
+    const s = E[k];
+    if (s) {
+      const p = s.e.pis, top = p[p.length - 1], alto = p.filter(t => t.z > zf - PE_DIREITO);
+      const xa = top.x1, xb = Math.max(...alto.map(t => t.x1)) + 60, ya = Math.min(...p.map(t => t.y0)) - 110, yb = Math.max(...p.map(t => t.y1)) + 110;
+      const f = new T3.Path(); f.moveTo(...q(xa, ya).slice(0, 2)); f.lineTo(...q(xb, ya).slice(0, 2)); f.lineTo(...q(xb, yb).slice(0, 2)); f.lineTo(...q(xa, yb).slice(0, 2)); f.closePath();
+      sf.holes.push(f); POCO.tetoVao = (POCO.tetoVao || []).concat([[k, Math.round(xa), Math.round(xb), zf]]);
+    }
+    const gf = new T3.ShapeGeometry(sf); gf.translate(0, 0, L(0, 0, zf)[2] + 2);
+    const mf = new T3.Mesh(gf, matForro); mf.visible = false; scene.add(mf); POCO.chao.push(mf); POCO.ctx.push(mf);
   });
 })();
 
