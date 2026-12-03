@@ -664,26 +664,6 @@
   "dataTexto": "03/11/2026, 16:53:06"
  },
  {
-  "slug": "arembepe-isolamento-vistas",
-  "projeto": "AREMBEPE",
-  "sub": "isolamento-vistas",
-  "arquivo": "m/arembepe-isolamento-vistas.html",
-  "disciplinas": [
-   {
-    "label": "Vistas do plano",
-    "n": 9
-   },
-   {
-    "label": "Pinos",
-    "n": 12100
-   }
-  ],
-  "pecas": 12109,
-  "bytes": 8719918,
-  "data": "2026-11-04T09:22:37.120497-03:00",
-  "dataTexto": "04/11/2026, 09:22:37"
- },
- {
   "slug": "arembepe-waterjet-suportes-dos-leitos-do-piso-04-11",
   "projeto": "AREMBEPE",
   "sub": "Waterjet · suportes dos leitos do piso (04/11)",
@@ -1046,5 +1026,25 @@
   "bytes": 4957659,
   "data": "2026-12-02T11:55:10.381375-03:00",
   "dataTexto": "02/12/2026, 11:55:10"
+ },
+ {
+  "slug": "arembepe-isolamento-vistas",
+  "projeto": "AREMBEPE",
+  "sub": "isolamento-vistas",
+  "arquivo": "m/arembepe-isolamento-vistas.html",
+  "disciplinas": [
+   {
+    "label": "Vistas do plano",
+    "n": 9
+   },
+   {
+    "label": "Pinos",
+    "n": 12100
+   }
+  ],
+  "pecas": 12109,
+  "bytes": 3584931,
+  "data": "2026-12-03T15:17:27.971606-03:00",
+  "dataTexto": "03/12/2026, 15:17:27"
  }
 ]
