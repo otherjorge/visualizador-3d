@@ -38,7 +38,8 @@ canvas{display:block;touch-action:none}
 #painel.fechado>*:not(#min):not(#passos):not(#escs){display:none}
 #carga{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#1f4e9c;z-index:5;background:var(--fundo)}
 #fade{position:absolute;inset:0;background:#f6f8fb;opacity:0;pointer-events:none;transition:opacity .35s;z-index:4}
-#parar{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:130px;z-index:4;background:#1f4e9c;color:#fff;border:0;border-radius:20px;padding:8px 18px;font-weight:600;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#parar,#pausa{display:none;position:absolute;left:50%;transform:translateX(6px);bottom:130px;z-index:4;background:#1f4e9c;color:#fff;border:0;border-radius:20px;padding:8px 18px;font-weight:600;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#pausa{transform:translateX(calc(-100% - 6px));background:#3a4552}
 .linha button#vervideo{background:#fff;color:#1f4e9c;border-color:#1f4e9c;font-weight:600}
 #cxvideo{display:none;position:fixed;inset:0;z-index:20;background:rgba(10,16,28,.94);align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:12px}
 #cxvideo video{max-width:100%;max-height:calc(100% - 60px);border-radius:8px;background:#000}
@@ -52,7 +53,7 @@ canvas{display:block;touch-action:none}
   <div id="leg"></div>
   <div id="info"></div>
   <div id="fade"></div>
-  <button id="parar" type="button">■ Parar</button>
+  <button id="pausa" type="button">⏸ Pausar</button><button id="parar" type="button">■ Parar</button>
   <div id="painel">
     <button id="min">▾</button>
     <div class="barra" id="passos"></div>
@@ -485,7 +486,7 @@ function paraAnda() {
   if (!anda) return;
   const d = new T3.Vector3(); camera.getWorldDirection(d);
   alvo.copy(camera.position).addScaledVector(d, 1200); dist = 1200; el = Math.asin(-d.z); az = Math.atan2(-d.y, -d.x);
-  anda = null; camera.fov = 38; camera.updateProjectionMatrix(); $('parar').style.display = 'none'; $('subir').textContent = '▶ Subir a escada';
+  anda = null; camera.fov = 38; camera.updateProjectionMatrix(); $('parar').style.display = 'none'; $('pausa').style.display = 'none'; $('subir').textContent = '▶ Subir a escada';
   if ($('painel').classList.contains('fechado')) $('min').onclick();
   mostra(passo);
 }
@@ -499,11 +500,18 @@ function andaEm(i, ant) {
 $('subir').onclick = () => {
   if (anda) { paraAnda(); return; }
   if (passo < 4) mostra(4);
-  camera.fov = fovAnda(); camera.updateProjectionMatrix(); $('parar').style.display = 'block'; $('subir').textContent = '■ Parar';
+  camera.fov = fovAnda(); camera.updateProjectionMatrix(); $('parar').style.display = 'block'; $('pausa').style.display = 'block'; $('pausa').textContent = '⏸ Pausar'; $('subir').textContent = '■ Parar';
   if (!$('painel').classList.contains('fechado')) $('min').onclick();
   andaEm(0); mostra(passo);
 };
 $('parar').onclick = paraAnda;
+// 03/12 (Jorge: "quero poder pausar"): pausa congela o passeio onde está; continuar retoma do mesmo ponto (o relógio do passeio anda junto)
+$('pausa').onclick = () => {
+  if (!anda) return;
+  const a = anda, agora = performance.now();
+  if (a.pausa == null) { a.pausa = agora; $('pausa').textContent = '▶ Continuar'; }
+  else { const d = agora - a.pausa; a.t0 += d; a.tu = agora; a.pausa = null; $('pausa').textContent = '⏸ Pausar'; }
+};
 // vídeo do passeio gravado (MP4 ao lado deste HTML no link publicado), por cima do 3D; playsinline = toca dentro da página no iPhone
 $('vervideo').onclick = () => {
   if (anda) paraAnda();
@@ -579,7 +587,7 @@ function tam() {
   camera.setViewOffset(w, h, 0, ($('painel').offsetHeight - top) / 2, w, h); pede();
 }
 window.addEventListener('resize', () => setTimeout(tam, 60));
-function laco(agora) { requestAnimationFrame(laco); if (anda && !anda.fim) { passoAnda(agora); sujo = true; } if (!sujo) return; sujo = false; poeCam(); renderer.render(scene, camera); }
+function laco(agora) { requestAnimationFrame(laco); if (anda && !anda.fim && anda.pausa == null) { passoAnda(agora); sujo = true; } if (!sujo) return; sujo = false; poeCam(); renderer.render(scene, camera); }
 mostra(4); tam(); vista('3D'); requestAnimationFrame(laco); $('carga').remove();
 window.__ESC = {T3, E, scene, camera, renderer, mostra, vista, POCO, quadro, paraAnda, get anda() { return anda; }};
 </script>
