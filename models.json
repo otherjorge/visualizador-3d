@@ -1110,5 +1110,37 @@
   "bytes": 3821315,
   "data": "2026-12-08T12:08:11.471176-03:00",
   "dataTexto": "08/12/2026, 12:08:11"
+ },
+ {
+  "slug": "cn038-forracao-inferior",
+  "projeto": "CN038",
+  "sub": "forracao-inferior",
+  "arquivo": "m/cn038-forracao-inferior.html",
+  "disciplinas": [
+   {
+    "label": "Estrutura",
+    "n": 927
+   },
+   {
+    "label": "Estrado",
+    "n": 6
+   },
+   {
+    "label": "Forração 25 mm",
+    "n": 22
+   },
+   {
+    "label": "Forração 50 mm",
+    "n": 6
+   },
+   {
+    "label": "Bottom profile",
+    "n": 26
+   }
+  ],
+  "pecas": 987,
+  "bytes": 4371000,
+  "data": "2026-12-08T12:08:17.083965-03:00",
+  "dataTexto": "08/12/2026, 12:08:17"
  }
 ]
