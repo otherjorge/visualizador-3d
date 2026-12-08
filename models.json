@@ -1048,38 +1048,6 @@
   "dataTexto": "08/12/2026, 10:08:01"
  },
  {
-  "slug": "cn038-forracao-inferior",
-  "projeto": "CN038",
-  "sub": "forracao-inferior",
-  "arquivo": "m/cn038-forracao-inferior.html",
-  "disciplinas": [
-   {
-    "label": "Estrutura",
-    "n": 927
-   },
-   {
-    "label": "Estrado",
-    "n": 6
-   },
-   {
-    "label": "Forração 25 mm",
-    "n": 22
-   },
-   {
-    "label": "Forração 50 mm",
-    "n": 6
-   },
-   {
-    "label": "Bottom profile",
-    "n": 26
-   }
-  ],
-  "pecas": 987,
-  "bytes": 4371000,
-  "data": "2026-12-08T12:08:17.083965-03:00",
-  "dataTexto": "08/12/2026, 12:08:17"
- },
- {
   "slug": "cn038-forracao-passadico",
   "projeto": "CN038",
   "sub": "forracao-passadico",
@@ -1170,5 +1138,37 @@
   "bytes": 2685322,
   "data": "2026-12-08T17:15:43.389459-03:00",
   "dataTexto": "08/12/2026, 17:15:43"
+ },
+ {
+  "slug": "cn038-forracao-inferior",
+  "projeto": "CN038",
+  "sub": "forracao-inferior",
+  "arquivo": "m/cn038-forracao-inferior.html",
+  "disciplinas": [
+   {
+    "label": "Estrutura",
+    "n": 927
+   },
+   {
+    "label": "Estrado",
+    "n": 6
+   },
+   {
+    "label": "Forração 25 mm",
+    "n": 22
+   },
+   {
+    "label": "Forração 50 mm",
+    "n": 6
+   },
+   {
+    "label": "Bottom profile",
+    "n": 26
+   }
+  ],
+  "pecas": 987,
+  "bytes": 4371538,
+  "data": "2026-12-08T17:15:48.012532-03:00",
+  "dataTexto": "08/12/2026, 17:15:48"
  }
 ]
