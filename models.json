@@ -1078,5 +1078,37 @@
   "bytes": 2684784,
   "data": "2026-12-08T12:08:05.514413-03:00",
   "dataTexto": "08/12/2026, 12:08:05"
+ },
+ {
+  "slug": "cn038-forracao-principal",
+  "projeto": "CN038",
+  "sub": "forracao-principal",
+  "arquivo": "m/cn038-forracao-principal.html",
+  "disciplinas": [
+   {
+    "label": "Estrutura",
+    "n": 391
+   },
+   {
+    "label": "Estrado",
+    "n": 3
+   },
+   {
+    "label": "Forração 25 mm",
+    "n": 25
+   },
+   {
+    "label": "Forração 50 mm",
+    "n": 9
+   },
+   {
+    "label": "Bottom profile",
+    "n": 32
+   }
+  ],
+  "pecas": 460,
+  "bytes": 3821315,
+  "data": "2026-12-08T12:08:11.471176-03:00",
+  "dataTexto": "08/12/2026, 12:08:11"
  }
 ]
