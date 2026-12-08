@@ -1048,34 +1048,6 @@
   "dataTexto": "08/12/2026, 10:08:01"
  },
  {
-  "slug": "cn038-forracao-passadico",
-  "projeto": "CN038",
-  "sub": "forracao-passadico",
-  "arquivo": "m/cn038-forracao-passadico.html",
-  "disciplinas": [
-   {
-    "label": "Estrutura",
-    "n": 36
-   },
-   {
-    "label": "Forração 25 mm",
-    "n": 5
-   },
-   {
-    "label": "Forração 50 mm",
-    "n": 1
-   },
-   {
-    "label": "Bottom profile",
-    "n": 5
-   }
-  ],
-  "pecas": 47,
-  "bytes": 1298049,
-  "data": "2026-12-08T12:08:22.606501-03:00",
-  "dataTexto": "08/12/2026, 12:08:22"
- },
- {
   "slug": "cn038-forracao-principal",
   "projeto": "CN038",
   "sub": "forracao-principal",
@@ -1170,5 +1142,33 @@
   "bytes": 4371538,
   "data": "2026-12-08T17:15:48.012532-03:00",
   "dataTexto": "08/12/2026, 17:15:48"
+ },
+ {
+  "slug": "cn038-forracao-passadico",
+  "projeto": "CN038",
+  "sub": "forracao-passadico",
+  "arquivo": "m/cn038-forracao-passadico.html",
+  "disciplinas": [
+   {
+    "label": "Estrutura",
+    "n": 36
+   },
+   {
+    "label": "Forração 25 mm",
+    "n": 5
+   },
+   {
+    "label": "Forração 50 mm",
+    "n": 1
+   },
+   {
+    "label": "Bottom profile",
+    "n": 5
+   }
+  ],
+  "pecas": 47,
+  "bytes": 1298587,
+  "data": "2026-12-08T17:15:54.147325-03:00",
+  "dataTexto": "08/12/2026, 17:15:54"
  }
 ]
