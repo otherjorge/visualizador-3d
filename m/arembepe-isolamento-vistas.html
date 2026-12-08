@@ -42,7 +42,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}td,th{border-bottom:1px
 <h3>Nesta vista</h3><div id="cont"></div>
 <div id="info">—</div>
 <p class="mu">Pinos: B.50×50 Ø3,0 alumínio colado no Comando e Castelo; CD-NT Ø3,4 cobreado no Principal e Duplo fundo/PM. Arruela WAT Ø38 e capacete onde a lã fica aparente.
-Lã: A-60 50 mm 128 kg/m³ (DET F, 150·300·150) · térmico 25/75/100 mm 45 kg/m³ (DET E, 300×300).<br>
+Lã: A-60 50 mm 128 kg/m³ (DET I, 150·300·150) · térmico 25/75/100 mm 45 kg/m³ (DET H, 300×300).<br>
 <a id="ldet" target="_blank">Abrir os detalhes típicos A–G em 3D</a></p>
 </div>
 <div id="wrap"><canvas id="c"></canvas><div id="tit"></div>
@@ -120,7 +120,7 @@ desloca(mCola,3,14);const mBase=desloca(mAlu.clone(),3,14),mPe=desloca(mCobre.cl
 const COR_L={33:0xf9cc1a,63:0xee5410,113:0x2666e6},COR_M=[0xc9ced4,0xc27a4c],COR_E={50:'#db4d47',25:'#99d98c',75:'#4dad59',100:'#1f7a38'};
 const MATN=['B.50×50 Ø3,0 alumínio colado','CD-NT Ø3,4 cobreado'];
 const LA={25:'térmica 25 mm · 45 kg/m³',50:'A-60 50 mm · 128 kg/m³',75:'térmica 75 mm · 45 kg/m³',100:'térmica 100 mm · 45 kg/m³'};
-const DET=e=>e===50?['F','A-60: pinos a 150·300·150 mm']:['E','térmico: pinos a 300×300 mm'];
+const DET=e=>e===50?['I','A-60: pinos a 150·300·150 mm','F']:['H','térmico: pinos a 300×300 mm','B'];
 let V=H.vistas[0],vi=0,K=4,offL={},offE={},pins=[],sel=[],alvoPin=[];
 const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_p=new THREE.Vector3(),_d=new THREE.Vector3(),_s=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0),_c=new THREE.Color();
 function naVista(i){return V.cv<0||(pCv[i]===V.cv&&pZ[i]===V.z)}
@@ -190,7 +190,7 @@ function pick(x,y){const r=cv.getBoundingClientRect();ndc.set((x-r.left)/r.width
  const ci=V.cv<0?null:H.nome[V.cv];
  if(hp&&(!hi||hp.distance<=hi.distance+.02||o_i<1)){const i=sel[hp.instanceId],e=pEsp[i],d=DET(e);
   $('info').innerHTML='<b>Pino '+pL[i]+' mm</b> · '+MATN[pMat[i]]+'<br>Lã '+LA[e]+'<br>'+H.nome[pCv[i]]+' — '+(pZ[i]?'antepara':'teto')+
-   '<br>DET '+d[0]+' do plano ('+d[1]+') · <a target="_blank" href="'+H.det+'#'+d[0]+'">ver DET '+d[0]+' em 3D</a>';
+   '<br>DET '+d[0]+' do plano ('+d[1]+') · <a target="_blank" href="'+H.det+'#'+d[2]+'">ver DET '+d[2]+' em 3D</a>';
   mk.position.copy(hp.point);mk.visible=true}
  else if(hi){const m=hi.object.userData;$('info').innerHTML='<b>Lã '+(LA[m.e]||m.e+' mm')+'</b><br>'+H.nome[m.cv]+' — '+(m.z?'antepara':'teto')+'<br>Pino '+(m.e===25?'33':m.e===50?'63':'113')+' mm pelo MC R01 · DET '+DET(m.e)[0];
   mk.position.copy(hi.point);mk.visible=true}
