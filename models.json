@@ -1046,5 +1046,37 @@
   "bytes": 688094,
   "data": "2026-12-08T10:08:01.396471-03:00",
   "dataTexto": "08/12/2026, 10:08:01"
+ },
+ {
+  "slug": "cn038-forracao-castelo",
+  "projeto": "CN038",
+  "sub": "forracao-castelo",
+  "arquivo": "m/cn038-forracao-castelo.html",
+  "disciplinas": [
+   {
+    "label": "Estrutura",
+    "n": 397
+   },
+   {
+    "label": "Estrado",
+    "n": 2
+   },
+   {
+    "label": "Forração 25 mm",
+    "n": 10
+   },
+   {
+    "label": "Forração 50 mm",
+    "n": 5
+   },
+   {
+    "label": "Bottom profile",
+    "n": 14
+   }
+  ],
+  "pecas": 428,
+  "bytes": 2684784,
+  "data": "2026-12-08T12:08:05.514413-03:00",
+  "dataTexto": "08/12/2026, 12:08:05"
  }
 ]
