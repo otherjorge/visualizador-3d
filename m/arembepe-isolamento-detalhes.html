@@ -17,7 +17,7 @@ button.on{background:var(--hd);color:#fff;border-color:var(--hd)}button.off{opac
 @media (max-width:700px){#painel{top:auto;bottom:34px;right:8px;max-height:38%;overflow:auto}}
 </style></head><body><div id="app">
 <header><h1>Isolamento × pinos — CN-038 Arembepe · detalhes típicos em 3D</h1>
-<p>Plano 03.NAV.CN038-3.01.00 R00 (DET A–G) · pino pelo MC de Isolamento R01 · esquema típico (estrutura, lã, pino, arruela WAT Ø38 e capacete)</p></header>
+<p>Plano 03.NAV.CN038-3.01.00 R00 (DET A–G; afastamento dos pinos DET H/I) · pino pelo MC de Isolamento R01 · esquema típico (estrutura, lã, pino, arruela WAT Ø38 e capacete)</p></header>
 <div id="bar"><div id="dets"></div>
 <button id="biso">Isolamento: transparente</button><button id="baco">Estrutura</button><button id="bpin">Pinos</button><button id="brot">Rótulos</button>
 <button id="bmat">Pino: B.50×50 alumínio</button><button id="bvis">Vista inicial</button></div>
@@ -96,11 +96,11 @@ const D={
  A:{t:'DET A — A-60 aluminizado · antepara / teto',f(){chapa();Ls();T();caixa(X0,X1,Y0,Y1,-.05,0,'a60');
    gradePinos(X0,X1,Y0,Y1,0,[0,0,-1],.05,63,true,(x,y)=>longeL(x,y)&&longeT(x,y));envolveL(.05,'a60',63,.15);envolveT(.05,'a60',63,true);
    rotulo('A-60 50 mm · 128 kg/m³',[X1-.25,Y0,-.03],'#c0392b');rotulo('PINO 63 mm na chapa',[-.6,Y0,-.09],'#ee5410');rotulo('T (tipo II): PINO 113 mm, 2 a cada 300',[.05,Y0-.05,-.3],'#2666e6');rotulo('L 75×50 envolvido A-60 50',[X1-.2,-.3,-.17],'#c0392b')},
-   txt:'<b>Chapa:</b> A-60 50 mm (128 kg/m³) → <b>pino 63 mm</b>, 300 × 300 + centro (DET F, ~21/m²).<br><b>Reforço L (tipo I):</b> envolvido com A-60 50 → pino 63 mm (o MC conta 33 mm aqui: conferir).<br><b>Reforço T (tipo II):</b> A-60 50 em volta → <b>pino 113 mm, 2 a cada 300 mm</b> (linhas 64–66 do MC).'},
+   txt:'<b>Chapa:</b> A-60 50 mm (128 kg/m³) → <b>pino 63 mm</b>, 300 × 300 + centro (DET I, ~21/m²).<br><b>Reforço L (tipo I):</b> envolvido com A-60 50 → pino 63 mm (o MC conta 33 mm aqui: conferir).<br><b>Reforço T (tipo II):</b> A-60 50 em volta → <b>pino 113 mm, 2 a cada 300 mm</b> (linhas 64–66 do MC).'},
  B:{t:'DET B — Termo-acústico · antepara / teto',f(){chapa();Ls();T();caixa(X0,X1,Y0,Y1,-.075,0,'t75');
    gradePinos(X0,X1,Y0,Y1,0,[0,0,-1],.075,113,false,(x,y)=>longeL(x,y)&&longeT(x,y));envolveL(.025,'t25',33,.2);envolveT(.025,'t25',33,false);
    rotulo('TÉRMICO 75 mm · 45 kg/m³',[X1-.25,Y0,-.04],'#2e7d32');rotulo('PINO 113 mm na chapa',[-.6,Y0,-.12],'#2666e6');rotulo('reforço: 25 mm + PINO 33 mm',[.05,Y0-.05,-.27],'#b8860b')},
-   txt:'<b>Chapa:</b> térmico/acústico 75 mm (45 kg/m³) → <b>pino 113 mm</b>, 300 × 300 (DET E). Sobra de 38 mm do pino.<br><b>Reforços L e T (perfilado tipo I e II):</b> faixa de 25 mm (200 mm no L) → <b>pino 33 mm</b>, 6/m².'},
+   txt:'<b>Chapa:</b> térmico/acústico 75 mm (45 kg/m³) → <b>pino 113 mm</b>, 300 × 300 (DET H). Sobra de 38 mm do pino.<br><b>Reforços L e T (perfilado tipo I e II):</b> faixa de 25 mm (200 mm no L) → <b>pino 33 mm</b>, 6/m².'},
  C:{t:'DET C — A-60 aluminizado transição · antepara',f(){chapa();Ls();T();caixa(X0-.008,X0,Y0,Y1,-1,TP,'aco');
    caixa(X0,X0+.05,Y0,Y1,-1,-.05,'a60');caixa(X0,X0+.45,Y0,Y1,-.05,0,'a60');caixa(X0+.45,X1,Y0,Y1,-.075,0,'t75');
    gradePinos(X0,X0+.45,Y0,Y1,0,[0,0,-1],.05,63,true,longeL);gradePinos(X0+.45,X1,Y0,Y1,0,[0,0,-1],.075,113,false,(x,y)=>longeL(x,y)&&longeT(x,y));
@@ -122,11 +122,11 @@ const D={
    txt:'Chapa com A-60 50 mm (pino 63 mm). O reforço que passa da lã recebe uma <b>faixa de A-60 com 200 mm de largura</b> embaixo (pino na mesa do reforço).'},
  F:{t:'DET F — A-60 aluminizado · chapa lisa',f(){chapa();caixa(X0,X1,Y0,Y1,-.05,0,'a60');gradePinos(X0,X1,Y0,Y1,0,[0,0,-1],.05,63,true);
    rotulo('A-60 50 mm · 128 kg/m³',[X1-.25,Y0,-.03],'#c0392b');rotulo('PINO 63 mm · 300 × 300 + centro',[0,Y0,-.08],'#ee5410')},
-   txt:'A-60 50 mm sobre chapa sem reforço → <b>pino 63 mm</b>. Afastamento do DET F (afastamento típico A-60): 150 · 300 · 150, mais denso que o térmico (~21 pinos/m² no MC).'},
+   txt:'A-60 50 mm sobre chapa sem reforço → <b>pino 63 mm</b>. Afastamento do DET I (afastamento típico A-60): 150 · 300 · 150, mais denso que o térmico (~21 pinos/m² no MC).'},
  G:{t:'DET G — Termo-acústico 100 mm · antepara / teto',f(){chapa();for(const y of [-.3,.3]){caixa(X0,X1,y-.004,y+.004,-.1,0,'aco');caixa(X0,X1,y-.04,y+.04,-.11,-.1,'aco')}
    caixa(X0,X1,Y0,Y1,-.1,0,'t100');gradePinos(X0,X1,Y0,Y1,0,[0,0,-1],.1,113,false,(x,y)=>Math.abs(y+.3)>.06&&Math.abs(y-.3)>.06);
    rotulo('TÉRMICO 100 mm · 45 kg/m³',[X1-.25,Y0,-.05],'#2e7d32');rotulo('PINO 113 mm · 300 × 300',[0,Y0,-.14],'#2666e6');rotulo('só entre os reforços',[X1-.25,.3,-.16],'#2e7d32')},
-   txt:'Térmico/acústico 100 mm <b>somente entre os reforços</b> → <b>pino 113 mm</b>, 300 × 300 (DET E). Usado no teto do Passadiço e nas anteparas do Principal e da Praça de Máquinas.'}
+   txt:'Térmico/acústico 100 mm <b>somente entre os reforços</b> → <b>pino 113 mm</b>, 300 × 300 (DET H). Usado no teto do Passadiço e nas anteparas do Principal e da Praça de Máquinas.'}
 };
 function monta(){S.remove(G);G.traverse(o=>{if(o.geometry&&![geoH,geoD,geoC,geoB].includes(o.geometry))o.geometry.dispose();if(o.material&&o.material.map)o.material.map.dispose()});
  G=new THREE.Group();S.add(G);grupos={aco:[],iso:[],pino:[],rot:[]};D[det].f();
