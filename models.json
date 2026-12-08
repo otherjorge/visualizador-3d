@@ -1048,38 +1048,6 @@
   "dataTexto": "08/12/2026, 10:08:01"
  },
  {
-  "slug": "cn038-forracao-principal",
-  "projeto": "CN038",
-  "sub": "forracao-principal",
-  "arquivo": "m/cn038-forracao-principal.html",
-  "disciplinas": [
-   {
-    "label": "Estrutura",
-    "n": 391
-   },
-   {
-    "label": "Estrado",
-    "n": 3
-   },
-   {
-    "label": "Forração 25 mm",
-    "n": 25
-   },
-   {
-    "label": "Forração 50 mm",
-    "n": 9
-   },
-   {
-    "label": "Bottom profile",
-    "n": 32
-   }
-  ],
-  "pecas": 460,
-  "bytes": 3821290,
-  "data": "2026-12-08T14:01:39.490173-03:00",
-  "dataTexto": "08/12/2026, 14:01:39"
- },
- {
   "slug": "cn038-forracao-castelo",
   "projeto": "CN038",
   "sub": "forracao-castelo",
@@ -1170,5 +1138,37 @@
   "bytes": 1298587,
   "data": "2026-12-08T17:15:54.147325-03:00",
   "dataTexto": "08/12/2026, 17:15:54"
+ },
+ {
+  "slug": "cn038-forracao-principal",
+  "projeto": "CN038",
+  "sub": "forracao-principal",
+  "arquivo": "m/cn038-forracao-principal.html",
+  "disciplinas": [
+   {
+    "label": "Estrutura",
+    "n": 391
+   },
+   {
+    "label": "Estrado",
+    "n": 3
+   },
+   {
+    "label": "Forração 25 mm",
+    "n": 25
+   },
+   {
+    "label": "Forração 50 mm",
+    "n": 9
+   },
+   {
+    "label": "Bottom profile",
+    "n": 32
+   }
+  ],
+  "pecas": 460,
+  "bytes": 3821828,
+  "data": "2026-12-08T17:15:58.325643-03:00",
+  "dataTexto": "08/12/2026, 17:15:58"
  }
 ]
