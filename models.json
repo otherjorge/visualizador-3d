@@ -1012,26 +1012,6 @@
   "dataTexto": "02/12/2026, 11:55:10"
  },
  {
-  "slug": "arembepe-isolamento-vistas",
-  "projeto": "AREMBEPE",
-  "sub": "isolamento-vistas",
-  "arquivo": "m/arembepe-isolamento-vistas.html",
-  "disciplinas": [
-   {
-    "label": "Vistas do plano",
-    "n": 9
-   },
-   {
-    "label": "Pinos",
-    "n": 12513
-   }
-  ],
-  "pecas": 12522,
-  "bytes": 3595230,
-  "data": "2026-12-08T10:07:56.593708-03:00",
-  "dataTexto": "08/12/2026, 10:07:56"
- },
- {
   "slug": "arembepe-isolamento-detalhes",
   "projeto": "AREMBEPE",
   "sub": "isolamento-detalhes",
@@ -1170,5 +1150,25 @@
   "bytes": 3821828,
   "data": "2026-12-08T17:15:58.325643-03:00",
   "dataTexto": "08/12/2026, 17:15:58"
+ },
+ {
+  "slug": "arembepe-isolamento-vistas",
+  "projeto": "AREMBEPE",
+  "sub": "isolamento-vistas",
+  "arquivo": "m/arembepe-isolamento-vistas.html",
+  "disciplinas": [
+   {
+    "label": "Vistas do plano",
+    "n": 9
+   },
+   {
+    "label": "Pinos",
+    "n": 12508
+   }
+  ],
+  "pecas": 12517,
+  "bytes": 3595692,
+  "data": "2026-12-09T09:14:22.522448-03:00",
+  "dataTexto": "09/12/2026, 09:14:22"
  }
 ]
