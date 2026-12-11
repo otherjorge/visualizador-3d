@@ -353,46 +353,42 @@ function boxForVisible(){const bs=[];for(const m of meshList)if(m.visible)bs.pus
 function fit(box){const b=box||boxForVisible();if(b.isEmpty())return;frameBox=b.clone();b.getCenter(orbitTarget);const size=b.getSize(new THREE.Vector3());const canvas=document.querySelector('#view'),aspect=Math.max(.1,canvas.clientWidth/canvas.clientHeight||1),halfFov=Math.min(21*Math.PI/180,Math.atan(Math.tan(21*Math.PI/180)*aspect));radius=Math.max(size.length()*.55/Math.sin(halfFov),.25);updateCamera()}
 function updateCamera(){if(window.__walk){wCam();return}dirty=true;const cp=Math.cos(pitch);camera.position.set(orbitTarget.x+radius*cp*Math.cos(yaw),orbitTarget.y+radius*cp*Math.sin(yaw),orbitTarget.z+radius*Math.sin(pitch));camera.near=Math.max(radius/10000,.0001);camera.far=Math.max(radius*100,fullBox.getSize(new THREE.Vector3()).length()*5,100);camera.updateProjectionMatrix();camera.lookAt(orbitTarget)}
 function resize(){dirty=true;const c=$('#view'),w=c.clientWidth,h=c.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-/* ===== Realista (10/12/2026): luz de ambiente, sol com sombra, cor de cinema, metal/aço por grupo ===== */
-let REAL=true,REAL_ENV=null,REAL_SUN=null,REAL_L={};
+/* ===== Realista v2 (11/12/2026): sol com sombra + luz de ambiente suave, SEM mudar a cor do modelo ===== */
+/* 11/12 Jorge: "mantenha as cores dos navis em todos os HTML". A v1 (10/12) usava tom de cinema (ACES) e metal por grupo:
+   desbotava o verde dos acessórios e clareava o cinza da estrutura (cores do Navisworks). Agora: sem tom de cinema, sem
+   metal, e a luz total igual à do modo normal; só entram a sombra do sol e o ambiente. RP = pesos da luz com o Realista. */
+let RP={h:.6,k:.58,f:.3,sun:1,env:.1},REAL=true,REAL_ENV=null,REAL_SUN=null,REAL_L={};
 function enhance(){
  try{
   const sz=fullBox.getSize(new THREE.Vector3()),ctr=fullBox.getCenter(new THREE.Vector3()),L=sz.length();
-  // 1) luz de ambiente procedural (céu + 3 painéis de luz), sem baixar nada
+  // 1) luz de ambiente procedural (céu claro + chão escuro), sem baixar nada
   const es=new THREE.Scene();
   es.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,
    vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-   fragmentShader:'varying vec3 p;void main(){float h=p.z;vec3 top=vec3(.55,.68,.9)*1.5,hor=vec3(1.,.96,.9)*1.25,bot=vec3(.2,.19,.18);vec3 c=h>0.?mix(hor,top,pow(h,.6)):mix(hor*.55,bot,pow(-h,.5));gl_FragColor=vec4(c,1.);}'})));
-  const pan=(w,h,x,y,z,v)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(v,v*.96,v*.9),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
-  pan(30,30,0,0,45,9);pan(24,30,-45,10,15,5);pan(24,30,45,-12,15,3.5);
+   fragmentShader:'varying vec3 p;void main(){float h=p.z;vec3 top=vec3(1.),hor=vec3(.9),bot=vec3(.36);vec3 c=h>0.?mix(hor,top,pow(h,.6)):mix(hor*.7,bot,pow(-h,.5));gl_FragColor=vec4(c,1.);}'})));
   const pm=new THREE.PMREMGenerator(renderer);REAL_ENV=pm.fromScene(es,.035).texture;pm.dispose();
-  // 2) sol com sombra, fixo no mundo (a sombra só é recalculada quando muda o que está visível)
-  const sun=new THREE.DirectionalLight(0xfff1dc,2.9);sun.position.set(ctr.x-.8*L,ctr.y-.6*L,ctr.z+.85*L);sun.target.position.copy(ctr);
+  // 2) sol branco com sombra, fixo no mundo (a sombra só é recalculada quando muda o que está visível)
+  const sun=new THREE.DirectionalLight(0xffffff,RP.sun);sun.position.set(ctr.x-.8*L,ctr.y-.6*L,ctr.z+.85*L);sun.target.position.copy(ctr);
   sun.castShadow=true;const ms=PHONE?1024:2048;sun.shadow.mapSize.set(ms,ms);
   const e=L*.75,sc=sun.shadow.camera;sc.left=-e;sc.right=e;sc.top=e;sc.bottom=-e;sc.near=.1;sc.far=L*3;sc.updateProjectionMatrix();
   sun.shadow.bias=-.0004;sun.shadow.normalBias=L*.0006;scene.add(sun);scene.add(sun.target);REAL_SUN=sun;
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
-  // 3) material por grupo (aço, galvanizado, pintura, acabamento fosco)
-  const ACO={metal:.55,rough:.42},PINT={metal:.2,rough:.45},FOSCO={metal:0,rough:.85};
-  const MAT={qep:PINT,paineis:PINT,leitos:{metal:.8,rough:.35},supleito:ACO,jazentes:ACO,estrutura:{metal:.35,rough:.6},escada:ACO,mec:ACO,
-   tub:{metal:.45,rough:.4},hvac:{metal:.7,rough:.35},lum:{metal:.1,rough:.3},suplum:ACO,ele_outros:PINT,acess_outros:ACO,
-   paredes:FOSCO,piso:FOSCO,acab_outros:FOSCO,isoteto:FOSCO,teto:FOSCO};
-  const NOCAST=new Set(['teto','isoteto']);
-  for(const m of meshList){const d=MAT[m.userData.disc]||{metal:0,rough:.62};m.userData.r={metal:d.metal,rough:d.rough};m.userData.nc=NOCAST.has(m.userData.disc)}
+  const NOCAST=new Set(['teto','isoteto','forro']);
+  for(const m of meshList)m.userData.nc=NOCAST.has(m.userData.disc);
   REAL_L={hemi:scene.children.find(o=>o.isHemisphereLight),key:camera.children.find(o=>o.isDirectionalLight),fill:scene.children.find(o=>o.isDirectionalLight&&o!==sun)};
   REAL_L.h0=REAL_L.hemi.intensity;REAL_L.k0=REAL_L.key.intensity;REAL_L.f0=REAL_L.fill.intensity;
   setReal(true);
-  const b=document.createElement('button');b.id='real';b.className='on';b.textContent='Realista';b.title='Liga/desliga luz de ambiente, sombras e cor de cinema (se o celular ficar lento, desligue)';
+  const b=document.createElement('button');b.id='real';b.className='on';b.textContent='Realista';b.title='Liga/desliga sombra do sol e luz de ambiente (as cores do modelo não mudam; se o celular ficar lento, desligue)';
   b.onclick=()=>{setReal(!REAL);b.classList.toggle('on',REAL)};
   const ed=$('#edges');ed.parentNode.insertBefore(b,ed);
  }catch(err){console.warn('realista indisponível:',err);REAL=false}
 }
 function setReal(on){
  REAL=on;
- renderer.toneMapping=on?THREE.ACESFilmicToneMapping:THREE.NoToneMapping;renderer.toneMappingExposure=.95;
- renderer.shadowMap.enabled=on;scene.environment=on?REAL_ENV:null;REAL_SUN.visible=on;
- REAL_L.hemi.intensity=on?.08:REAL_L.h0;REAL_L.key.intensity=on?.5:REAL_L.k0;REAL_L.fill.intensity=on?.1:REAL_L.f0;
- for(const m of meshList){const r=m.userData.r,mt=m.material;mt.metalness=on?r.metal:0;mt.roughness=on?r.rough:.62;mt.envMapIntensity=on?.5:0;
+ renderer.toneMapping=THREE.NoToneMapping;renderer.toneMappingExposure=1;
+ renderer.shadowMap.enabled=on;scene.environment=on?REAL_ENV:null;REAL_SUN.visible=on;REAL_SUN.intensity=RP.sun;
+ REAL_L.hemi.intensity=REAL_L.h0*(on?RP.h:1);REAL_L.key.intensity=REAL_L.k0*(on?RP.k:1);REAL_L.fill.intensity=REAL_L.f0*(on?RP.f:1);
+ for(const m of meshList){const mt=m.material;mt.metalness=0;mt.roughness=.62;mt.envMapIntensity=on?RP.env:0;
   m.castShadow=on&&!m.userData.nc;m.receiveShadow=on;mt.needsUpdate=true}
  window.__sd=true;dirty=true;
 }
@@ -926,19 +922,61 @@ function setupMeasure(){
  window.__M={pick:mPick,hit:measureHit,snap:mSnapAt,ent:mEntAt,items:()=>mItems,sel:()=>mSel,last:()=>mLast,mode:mSetMode,flt:v=>{mFlt=v},dist:v=>{mDist=v},props:mProps,face:mFaceEnt,edge:mEdgeEnt};
 }
 
-/* ===== Caminhar (10/12/2026): primeira pessoa dentro da sala, com colisão, escada, luminárias acesas, joystick no celular ===== */
+/* ===== Caminhar v2 (10/12/2026, v2 11/12: botão em toda página, chão virtual, grade de raios): primeira pessoa dentro da sala, com colisão, escada, luminárias acesas, joystick no celular ===== */
 let wCol=true,wSave=null,walk=false,wFeet=0,wX=0,wY=0,wYaw=0,wPitch=0,wGround=[],wBlock=[],wKeys={},wJoy={x:0,y:0},wDrag=null,wLast=0,wFov=42,wPL=[],wUI=null,wBtn=null;
 const wRay=new THREE.Raycaster(),W_EYE=1.6,W_R=.18,W_STEP=.5;
 const W_GROUND=new Set(/*GROUND*/['acbC','acbI','acbP','acesC','acesI','acesP','conC','conI','conP','eleC','eleI','eleP','estC','estI','estP','forC','forI','forP','hvaC','hvaI','hvaP','modC','modI','modP','movC','movI','movP','toaC','toaI','toaP']),W_BLOCK=new Set(/*BLOCK*/['acbC','acbI','acbP','acesC','acesI','acesP','conC','conI','conP','eleC','eleI','eleP','estC','estI','estP','forC','forI','forP','hvaC','hvaI','hvaP','modC','modI','modP','movC','movI','movP','toaC','toaI','toaP']);
 let wNC=null,wNB=[],wNG=[];
+/* v2 11/12: raio rápido em peça grande (página de 9 M de triângulos travava o celular ao andar). Índice em grade 3D por
+   geometria, feito na 1ª vez que a peça fica perto; só para raio curto (piso e corpo). Raio sem fim (clique, Medir) = o do three. */
+const W_GTRI=2000;
+function wGridBuild(g,m){
+ const P=g.attributes.position,I=g.index,nt=(I?I.count:P.count)/3,ix=k=>I?I.getX(k):k;
+ if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox,sz=bb.getSize(new THREE.Vector3()),e=m.matrixWorld.elements;
+ const sw=Math.max(1e-9,Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10]));
+ let c=.4/sw;const dim=v=>Math.max(1,Math.ceil(v/c));while(dim(sz.x)*dim(sz.y)*dim(sz.z)>262144)c*=1.25;
+ const nx=dim(sz.x),ny=dim(sz.y),nz=dim(sz.z),cl=(v,o,n)=>Math.min(n-1,Math.max(0,Math.floor((v-o)/c)));
+ const cnt=new Uint32Array(nx*ny*nz+1),tb=new Int32Array(nt*6);
+ for(let t=0;t<nt;t++){let x0=1e30,y0=1e30,z0=1e30,x1=-1e30,y1=-1e30,z1=-1e30;
+  for(let v=0;v<3;v++){const j=ix(t*3+v),x=P.getX(j),y=P.getY(j),z=P.getZ(j);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z}
+  const q=t*6;tb[q]=cl(x0,bb.min.x,nx);tb[q+1]=cl(x1,bb.min.x,nx);tb[q+2]=cl(y0,bb.min.y,ny);tb[q+3]=cl(y1,bb.min.y,ny);tb[q+4]=cl(z0,bb.min.z,nz);tb[q+5]=cl(z1,bb.min.z,nz);
+  for(let k=tb[q+4];k<=tb[q+5];k++)for(let j=tb[q+2];j<=tb[q+3];j++)for(let i=tb[q];i<=tb[q+1];i++)cnt[(k*ny+j)*nx+i+1]++}
+ for(let i=1;i<cnt.length;i++)cnt[i]+=cnt[i-1];
+ const list=new Uint32Array(cnt[cnt.length-1]),pos=cnt.slice(0,-1);
+ for(let t=0;t<nt;t++){const q=t*6;for(let k=tb[q+4];k<=tb[q+5];k++)for(let j=tb[q+2];j<=tb[q+3];j++)for(let i=tb[q];i<=tb[q+1];i++)list[pos[(k*ny+j)*nx+i]++]=t}
+ g.userData.wg={o:bb.min.clone(),c,nx,ny,nz,st:cnt,list,stamp:new Uint32Array(nt),q:0};
+}
+const _wI=new THREE.Matrix4(),_wR=new THREE.Ray(),_wA=new THREE.Vector3(),_wB=new THREE.Vector3(),_wC=new THREE.Vector3(),_wP=new THREE.Vector3(),_wE=new THREE.Vector3(),_wS=new THREE.Sphere(),_wT=new THREE.Triangle();
+function wGridRaycast(rc,out){
+ const m=this,g=m.geometry;
+ if(!isFinite(rc.far)||rc.far>200)return THREE.Mesh.prototype.raycast.call(m,rc,out);
+ if(!g.boundingSphere)g.computeBoundingSphere();_wS.copy(g.boundingSphere).applyMatrix4(m.matrixWorld);if(!rc.ray.intersectsSphere(_wS))return;
+ if(!g.userData.wg)wGridBuild(g,m);
+ const G=g.userData.wg,P=g.attributes.position,I=g.index,ix=k=>I?I.getX(k):k,C=G.c;
+ _wI.copy(m.matrixWorld).invert();_wR.copy(rc.ray).applyMatrix4(_wI);_wE.copy(rc.ray.direction).multiplyScalar(rc.far).add(rc.ray.origin).applyMatrix4(_wI);
+ const o=_wR.origin,cl=(v,oo,n)=>Math.min(n-1,Math.max(0,Math.floor((v-oo)/C)));
+ const sx=Math.min(o.x,_wE.x),bx=Math.max(o.x,_wE.x),sy=Math.min(o.y,_wE.y),by=Math.max(o.y,_wE.y),sz=Math.min(o.z,_wE.z),bz=Math.max(o.z,_wE.z);
+ if(bx<G.o.x||by<G.o.y||bz<G.o.z||sx>G.o.x+G.nx*C||sy>G.o.y+G.ny*C||sz>G.o.z+G.nz*C)return;
+ const a=cl(sx,G.o.x,G.nx),b=cl(bx,G.o.x,G.nx),c0=cl(sy,G.o.y,G.ny),d=cl(by,G.o.y,G.ny),f=cl(sz,G.o.z,G.nz),h=cl(bz,G.o.z,G.nz);
+ if((b-a+1)*(d-c0+1)*(h-f+1)>8192)return THREE.Mesh.prototype.raycast.call(m,rc,out);
+ const q=++G.q;
+ for(let k=f;k<=h;k++)for(let j=c0;j<=d;j++)for(let i=a;i<=b;i++){const cell=(k*G.ny+j)*G.nx+i;
+  for(let p=G.st[cell];p<G.st[cell+1];p++){const t=G.list[p];if(G.stamp[t]===q)continue;G.stamp[t]=q;
+   const ia=ix(t*3),ib=ix(t*3+1),ic=ix(t*3+2);_wA.fromBufferAttribute(P,ia);_wB.fromBufferAttribute(P,ib);_wC.fromBufferAttribute(P,ic);
+   if(!_wR.intersectTriangle(_wA,_wB,_wC,false,_wP))continue;
+   const pw=_wP.clone().applyMatrix4(m.matrixWorld),dist=rc.ray.origin.distanceTo(pw);if(dist<rc.near||dist>rc.far)continue;
+   const n=new THREE.Vector3();_wT.set(_wA,_wB,_wC).getNormal(n);
+   out.push({distance:dist,point:pw,object:m,face:{a:ia,b:ib,c:ic,normal:n,materialIndex:0},faceIndex:t})}}
+}
 function wRefresh(){wGround=meshList.filter(m=>m.visible&&W_GROUND.has(m.userData.disc)&&!m.userData.ghost);wBlock=meshList.filter(m=>m.visible&&W_BLOCK.has(m.userData.disc)&&!m.userData.ghost);
- for(const m of wGround.concat(wBlock))if(!m.userData.wbox){if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();m.userData.wbox=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)}
+ for(const m of wGround.concat(wBlock))if(!m.userData.wbox){if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();m.userData.wbox=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld);
+  const g=m.geometry,nt=(g.index?g.index.count:g.attributes.position.count)/3;if(nt>W_GTRI)m.raycast=wGridRaycast}
  wNC=null;window.__wl=false}
 /* só testa raios contra o que está a menos de 2,4 m (refeito ao andar 0,5 m): não varre a sala inteira a cada raio */
 function wNear(x,y){if(wNC&&Math.abs(x-wNC.x)<.5&&Math.abs(y-wNC.y)<.5)return;wNC={x,y};const R=2.4,nr=m=>{const b=m.userData.wbox;return b.max.x>x-R&&b.min.x<x+R&&b.max.y>y-R&&b.min.y<y+R};wNB=wBlock.filter(nr);wNG=wGround.filter(nr)}
 function wEye(){return new THREE.Vector3(wX,wY,wFeet+W_EYE)}
 function wCam(){const e=wEye(),cp=Math.cos(wPitch);camera.position.copy(e);camera.lookAt(e.x+cp*Math.cos(wYaw),e.y+cp*Math.sin(wYaw),e.z+Math.sin(wPitch));camera.near=.05;camera.far=300;camera.updateProjectionMatrix();dirty=true}
-function wFloor(x,y,z0){wNear(x,y);wRay.set(new THREE.Vector3(x,y,z0),new THREE.Vector3(0,0,-1));wRay.near=0;wRay.far=1.3;const h=wRay.intersectObjects(wNG,false);return h.length?h[0].point.z:null}
+function wFloor(x,y,z0){wNear(x,y);wRay.set(new THREE.Vector3(x,y,z0),new THREE.Vector3(0,0,-1));wRay.near=0;wRay.far=1.3;const h=wRay.intersectObjects(wNG,false);return h.length?h[0].point.z:wVF}
 /* corpo = 3 raios horizontais (centro e lados) em 2 alturas; devolve true se algo está mais perto que o raio do corpo */
 function wBlocked(x,y,z,vx,vy,len){
  wNear(x,y);
@@ -1012,14 +1050,23 @@ function wFloorLow(x,y,z0,len){wNear(x,y);wRay.set(new THREE.Vector3(x,y,z0),new
  const h=wRay.intersectObjects(wNG,false);let best=null;
  for(let k=0;k<h.length;k++){if(!h[k].face)continue;const n=h[k].face.normal.clone().transformDirection(h[k].object.matrixWorld);if(n.z<.6)continue;
   const zf=h[k].point.z,acima=k?h[k-1].point.z:Infinity;if(acima-zf>=1.9)best=zf}
- return best}
+ return best!==null?best:wVF}
 /* partida: maior área conectada de piso livre (grade de 0,2 m) e, nela, o ponto com mais folga */
-const W_SPAWN={x:22.794,y:0.41,z:1.533,yaw:0};
+const W_SPAWN=/*SPAWN*/{x:22.794,y:0.41,z:1.533,yaw:0};
 /* sem área de piso (página que só mostra o teto ou um contexto da estrutura; 10/12): tenta de novo com TODA peça visível como piso */
 let wAll=false;
+/* v2 11/12: página sem piso (peça solta, catálogo, só tubulação) ou sem área de piso livre = CHÃO VIRTUAL na base do modelo;
+   a partida fica fora da peça, do lado de onde se olhava, de frente para ela. */
+let wVF=null;
+function wSpawnVF(){const c=fullBox.getCenter(new THREE.Vector3()),sz=fullBox.getSize(new THREE.Vector3());
+ let dx=camera.position.x-c.x,dy=camera.position.y-c.y;const L=Math.hypot(dx,dy);if(L<1e-6){dx=-.7;dy=-.7}else{dx/=L;dy/=L}
+ const r=Math.hypot(sz.x,sz.y)/2+1.5;wX=c.x+dx*r;wY=c.y+dy*r;wFeet=wVF;wYaw=Math.atan2(-dy,-dx);wPitch=-.1;wInfo={virtual:true,area:0}}
 function wSpawn(){
+ if(wVF===null&&!W_GROUND.size)wVF=fullBox.min.z;
+ if(wVF!==null){wSpawnVF();return}
  wSpawn0();
  if(!wAll&&wInfo&&!wInfo.fixo&&wInfo.area<1){wAll=true;for(const m of meshList)W_GROUND.add(m.userData.disc);wRefresh();wSpawn0();wInfo.todos=true}
+ if(wInfo&&!wInfo.fixo&&wInfo.area<1){wVF=fullBox.min.z;wSpawnVF()}
 }
 function wSpawn0(){
  if(W_SPAWN){const f=wFloor(W_SPAWN.x,W_SPAWN.y,W_SPAWN.z+.6);if(f!==null){wX=W_SPAWN.x;wY=W_SPAWN.y;wFeet=f;wYaw=W_SPAWN.yaw;wPitch=-.05;wInfo={fixo:true};return}}
