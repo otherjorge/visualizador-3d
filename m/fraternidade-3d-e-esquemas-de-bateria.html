@@ -1026,6 +1026,47 @@ function wDentro(x,y){const C=W_CERCA,i=Math.floor((x-C.x0)/C.c),j=Math.floor((y
 /* clique "ir até lá" no casco por fora (ou colisão religada longe do convés): volta ao último ponto a bordo */
 {const c0=wCam;let ok=null;wCam=function(){if(walk&&wCol){if(wDentro(wX,wY))ok={x:wX,y:wY,f:wFeet};else if(ok){wX=ok.x;wY=ok.y;wFeet=ok.f}}c0()}}
 /* fim CERCA */
+/* 14/12/2026 ENTRADA DA CASARIA (só nesta página; Jorge: "preciso conseguir entrar no fraternidade ... tem uma porta").
+   A caixa a boreste na popa da casaria é a entrada: porta branca com visor fumê, dobradiças a BB (fotos P. COMANDO EXT).
+   No modelo a porta é a tampa plana em z 0,076 (3 triângulos da FRATERNIDADE 07-05-1 · cor 1): aqui a tampa sai e a porta
+   aparece ABERTA, encostada no lado BB da caixa (posição aproximada). A escada já está no modelo (-0,61 / -0,65 / -0,90 /
+   -1,15 e piso da casaria -1,40). Na faixa da escada o passo segue os degraus sem a colisão do corpo (y preso no vão da
+   porta); sob o teto da caixa e a verga da parede de vante o olho abaixa. p7_entrada_baterias.py */
+const W_ENT=/*ENTRADA*/{x0:-4.62,x1:-3.38,y0:-.95,y1:-.40,ya:-.85,yb:-.45,dz:.66};
+function wEnt(x,y){const E=W_ENT;return x>E.x0&&x<E.x1&&y>E.y0&&y<E.y1}
+/* a célula de 0,2 m da cerca sobre a soleira (x -4,45..-4,25) saiu "fora" na medição: a faixa da entrada conta como a bordo */
+{const d0=wDentro;wDentro=function(x,y){return wEnt(x,y)||d0(x,y)}}
+/* passo na escada: piso até 0,66 m acima/abaixo; entre o convés e o 1º degrau há uma fresta de 4 cm sem piso (x -4,38..-4,35),
+   então o degrau é procurado até 0,1 m à frente */
+function wEntPasso(mx,my){const E=W_ENT,x=wX+mx,y=Math.min(E.yb,Math.max(E.ya,wY+my)),L=Math.hypot(mx,my)||1;let f=null;
+ for(const a of [0,.05,.1]){const g=wFloor(x+mx/L*a,y+my/L*a,wFeet+E.dz+.05);if(g!==null&&g!==wVF&&Math.abs(g-wFeet)<=E.dz){f=g;break}}
+ if(f===null)return false;wX=x;wY=y;wFeet=f;return true}
+{const sP=wStep;wStep=function(mx,my){if(!wCol)return sP(mx,my);const n=Math.max(1,Math.ceil(Math.hypot(mx,my)/.1));let andou=false;
+ for(let k=0;k<n;k++){const dx=mx/n,dy=my/n,ok=(wEnt(wX,wY)||wEnt(wX+dx,wY+dy))?wEntPasso(dx,dy):sP(dx,dy);if(!ok)break;andou=true}
+ return andou}}
+/* altura do olho: teto da caixa (0,95) e verga da parede de vante (0,10 em x -3,553); fora da faixa, nada muda */
+const W_OLHO=[[-4.62,1.45],[-4.40,.81],[-4.00,.81],[-3.82,-.04],[-3.35,-.04],[-3.10,.30],[-3.00,9]];
+function wTetoEnt(x,y){if(y<-1.2||y>-.3||x<=W_OLHO[0][0]||x>=-3.0||wFeet>0)return 9;
+ for(let i=1;i<W_OLHO.length;i++){const a=W_OLHO[i-1],b=W_OLHO[i];if(x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return 9}
+{const e0=wEye;wEye=function(){const e=e0();if(walk&&wCol){const c=wTetoEnt(wX,wY);if(e.z>c)e.z=Math.max(wFeet+.6,c)}return e}}
+/* tampa fora + porta aberta (só desenho: não entra no piso nem na colisão) */
+(function wEntIni(){if(!(window.VIEWER_READY&&meshList.length)){setTimeout(wEntIni,250);return}
+ const T=THREE,m=meshList.find(q=>(q.userData.name||'')==='FRATERNIDADE 07-05-1 · cor 1');let n=0;
+ if(m&&!m.geometry.index){const P=m.geometry.attributes.position,v=new T.Vector3();m.updateWorldMatrix(true,false);
+  for(let t=0;t<P.count/3;t++){let ok=true;
+   for(let k=0;k<3;k++){v.fromBufferAttribute(P,3*t+k).applyMatrix4(m.matrixWorld);if(!(v.z>.06&&v.z<.09&&v.x>-4.375&&v.x<-3.54&&v.y>-1.205&&v.y<-.36)){ok=false;break}}
+   if(ok){for(let k=1;k<3;k++)P.setXYZ(3*t+k,P.getX(3*t),P.getY(3*t),P.getZ(3*t));n++}}
+  if(n){P.needsUpdate=true;m.geometry.computeBoundingSphere()}}
+ const g=new T.Group(),s=new T.Shape();s.moveTo(0,0);s.lineTo(.68,0);s.lineTo(.68,.33);s.lineTo(.545,.465);s.lineTo(0,.465);s.lineTo(0,0);
+ const pg=new T.ShapeGeometry(s);pg.rotateX(Math.PI/2);
+ const pm=new T.Mesh(pg,new T.MeshStandardMaterial({color:0xf4f4f0,roughness:.5,transparent:true,opacity:.6,side:T.DoubleSide,depthWrite:false}));
+ const vs=new T.Shape();vs.moveTo(.1,.08);vs.lineTo(.58,.08);vs.lineTo(.58,.29);vs.lineTo(.48,.385);vs.lineTo(.1,.385);vs.lineTo(.1,.08);
+ const vg=new T.ShapeGeometry(vs);vg.rotateX(Math.PI/2);
+ const vm=new T.Mesh(vg,new T.MeshStandardMaterial({color:0x1d2329,roughness:.2,transparent:true,opacity:.65,side:T.DoubleSide,depthWrite:false}));vm.position.y=-.004;
+ const ln=new T.LineSegments(new T.EdgesGeometry(pg),new T.LineDashedMaterial({color:0x3b82f6,dashSize:.03,gapSize:.02}));ln.computeLineDistances();
+ g.add(pm,vm,ln);g.position.set(-4.30,-.385,.085);g.name='porta da entrada (aberta, posição aproximada)';g.renderOrder=6;scene.add(g);
+ window.__ENTRADA={tampa:n,porta:g};dirty=true})();
+/* fim ENTRADA */
 /* 14/12/2026 RELIGAR COLISÃO: põe o boneco no ponto de piso livre mais perto (até 3 m) */
 function wAjeita(){const z=wFeet;
  for(const [h,dz] of [[.9,.6],[1.9,1.6]])for(const r of [0,.15,.3,.5,.75,1,1.5,2,3]){let best=null;
@@ -1269,8 +1310,8 @@ init().catch(showError);
 (function(){
 'use strict';
 const SIS={
- b24:{n:'Banco 24 V',c:'#ef4444'},
- b12:{n:'Banco 12 V e partida',c:'#f59e0b'},
+ b24:{n:'BAT. 1 · banco 24 V',c:'#ef4444'},
+ b12:{n:'BAT. 2 · banco 12 V e partida',c:'#f59e0b'},
  mot:{n:'Motores e alternadores',c:'#c084fc'},
  carga:{n:'Solar e eólico',c:'#facc15'},
  ac:{n:'Carregadores, inversor e 220 V',c:'#60a5fa'},
@@ -1278,6 +1319,7 @@ const SIS={
  mon:{n:'Monitoramento e alarmes',c:'#4ade80'}};
 const NEG='#1f2a33';
 const F={ // fontes
+ a00:'Arranjo compartimento das baterias R00 (10/08/2026)', c00:'Arranjo painel de comando interno R00 · folha 2 (Detalhe A)',
  r28:'Refit 2022 · folha 28/28 (Battery balancer)', r9:'Refit 2022 · folha 9/28 (Amperímetro solar/eólico 12 V)', r10:'Refit 2022 · folha 10/28 (Amperímetro solar/eólico 24 V)',
  r12:'Refit 2022 · folha 12/28 (Motor BB)', r13:'Refit 2022 · folha 13/28 (Motor BE)',
  e14:'Esquemático 2010 · ORC-BELOV-0053 (BTM III)', e19:'Esquemático 2010 · ORC-BELOV-0056 (Carregador 24 V – inverter)', e20:'Esquemático 2010 · ORC-BELOV-0057 (Carregadores 12 V)',
@@ -1286,16 +1328,21 @@ const F={ // fontes
 // ---------- equipamentos: id, nome, sistema, centro, tamanho, forma, aprox, função, fontes, rótulo
 const EQ=[];
 function E(id,n,s,p,t,o){EQ.push(Object.assign({id,n,s,p,t,f:'box',ap:true,d:'',fo:[],lab:false},o||{}))}
-// Banco 24 V — compartimento de baterias (COMP_BATERIAS, no modelo) · porão da cozinha
-const PX=[-4.25,-3.6,-2.95,-2.3];
-PX.forEach((x,i)=>{const a=2*i+1,b=2*i+2;
- E('BAT'+a,'BAT'+a+' · 12 V (banco 24 V)','b24',[x,1.15,-3.0],[.5,.26,.24],{ap:false,d:'Bateria 12 V do banco de serviço 24 V. Em série com a BAT'+b+' (série '+(i+1)+' de 4). As 4 séries ficam em paralelo.',fo:[F.r28]});
- E('BAT'+b,'BAT'+b+' · 12 V (banco 24 V)','b24',[x,.85,-3.0],[.5,.26,.24],{ap:false,d:'Bateria 12 V do banco de serviço 24 V. Em série com a BAT'+a+' (série '+(i+1)+' de 4).',fo:[F.r28]});
- E('MISC'+(i+2),'Battery Balancer MISC'+(i+2),'b24',[x,1.48,-2.66],[.14,.1,.06],{d:'Victron Battery Balancer da série BAT'+a+'+BAT'+b+'. Equaliza as duas baterias de 12 V. Fusíveis FU'+a+' e FU'+b+' de 10 A, cabos de 2,5 mm².',fo:[F.r28]});
-});
-E('B24','Banco 24 V (BAT1–BAT8)','b24',[-3.27,1.0,-3.0],[2.5,.62,.3],{f:'grupo',ap:false,lab:1,d:'Banco de serviço 24 V: 8 baterias de 12 V em 4 séries de 2, em paralelo. Fica no porão da cozinha (compartimento de baterias do modelo). Alimenta o quadro geral de fusíveis na casa de máquinas.',fo:[F.r28,F.e14]});
-E('PDB1','PDB1 · régua dos balancers','b24',[-1.85,1.5,-2.66],[.16,.1,.06],{d:'Régua de distribuição dos alarmes dos 4 balancers. Sai em cabo PP 4×1 mm² para a caixa de alarme (Balancer JB).',fo:[F.r28]});
-E('B12','Banco 12 V (serviço)','b12',[-3.27,-.95,-3.0],[1.8,.6,.26],{lab:1,d:'Banco de serviço 12 V. Recebe os carregadores 12 V (2× Mass 12/80), o solar e o eólico 12 V. A folha não detalha quantas baterias nem onde ficam: posição aproximada, ao lado do banco 24 V.',fo:[F.e14,F.e20,F.e21]});
+// Baterias pelo ARRANJO COMPARTIMENTO DAS BATERIAS R00 (10/08/2026): BAT. 1 = 8 a BB, BAT. 2 = 9 a BE, 480 x 210 mm,
+// nas posições das 17 baterias do modelo (COMP_BATERIAS-1). Cargas: CHAVE GERAL 12V / 24V do painel de comando interno R00.
+const CG12='TOPE PROA, TOPE MEZENA, TRICOLOR PROA, TRICOLOR MEZ., LUZ MOTORANDO, LUZ CONVÉS, BÚSSOLA INT., BÚSSOLA EXT., INSTRUMENTOS, CONV. 12/24V, GUINCHO ÂNC., GUINCHO QUIL., LUZ DE TARGA, BUZ. DE ALARME, SIST. ALARME, SEA-ME, METEOMAN';
+const CG24='PILOTO BB, PILOTO BE, CATRACA PROA, CATRACA COCK., CATRACA PO. BE, CATRACA PO. BB, CATRACA PROA C., IRIDIUM, INMARSAT, CERTUS';
+const BZ=-3.212,BH=0.168;
+const BT1=[[-4.374,1.553,0.486,0.216],[-3.864,1.553,0.486,0.216],[-3.354,1.553,0.486,0.216],[-2.844,1.553,0.486,0.216],[-2.281,1.55,0.486,0.216],[-2.281,1.33,0.486,0.216],[-1.694,1.55,0.486,0.216],[-1.694,1.33,0.486,0.216]];
+const BT2=[[-4.282,-1.231,0.486,0.216],[-3.752,-1.231,0.486,0.216],[-3.222,-1.231,0.486,0.216],[-2.692,-1.231,0.486,0.216],[-3.509,-1.601,0.216,0.486],[-2.155,-1.251,0.486,0.216],[-2.155,-1.036,0.486,0.216],[-1.63,-1.251,0.486,0.216],[-1.63,-1.036,0.486,0.216]];
+BT1.forEach((b,i)=>{const n=i+1,par=i%2?n-1:n+1;
+ E('B1_'+n,'BAT. 1 · bateria '+n+' de 8 (12 V)','b24',[b[0],b[1],BZ],[b[2],b[3],BH],{ap:false,d:'Bateria 12 V do grupo BAT. 1 (banco de serviço 24 V), a bombordo, 480 × 210 mm. Em série com a nº '+par+' (série '+(Math.floor(i/2)+1)+' de 4); as 4 séries ficam em paralelo. O arranjo R00 não diz qual bateria faz par com qual: par presumido pela vizinhança.',fo:[F.a00,F.r28]})});
+for(let i=0;i<4;i++){const a=BT1[2*i],b=BT1[2*i+1];
+ E('MISC'+(i+2),'Battery Balancer MISC'+(i+2),'b24',[(a[0]+b[0])/2,(a[1]+b[1])/2,BZ+BH/2+.035],[.14,.1,.06],{d:'Victron Battery Balancer da série BAT. 1 nº '+(2*i+1)+' + nº '+(2*i+2)+'. Equaliza as duas baterias de 12 V. Fusíveis FU de 10 A, cabos de 2,5 mm².',fo:[F.r28]})}
+BT2.forEach((b,i)=>E('B2_'+(i+1),'BAT. 2 · bateria '+(i+1)+' de 9','b12',[b[0],b[1],BZ],[b[2],b[3],BH],{ap:false,d:'Bateria do grupo BAT. 2 (banco de serviço 12 V, por dedução), a boreste, 480 × 210 mm'+(b[2]<b[3]?', atravessada no recorte do compartimento':'')+'.',fo:[F.a00]}));
+E('B24','BAT. 1 · banco 24 V (8 baterias, bombordo)','b24',[-3.034,1.442,-3.212],[3.246,0.519,0.208],{f:'grupo',ap:false,lab:1,d:'<b>Arranjo R00:</b> grupo BAT. 1, 8 baterias de 480 × 210 mm a bombordo, no compartimento de baterias. Banco de serviço 24 V: 8 baterias de 12 V em 4 séries de 2, em paralelo (refit 2022). Alimenta o quadro geral de fusíveis na casa de máquinas.<br><b>Cargas da CHAVE GERAL 24V</b> (painel de comando interno): '+CG24+'.',fo:[F.a00,F.c00,F.r28,F.e14]});
+E('PDB1','PDB1 · régua dos balancers','b24',[-2.56,1.74,BZ+.02],[.16,.1,.06],{d:'Régua de distribuição dos alarmes dos 4 balancers. Sai em cabo PP 4×1 mm² para a caixa de alarme (Balancer JB).',fo:[F.r28]});
+E('B12','BAT. 2 · banco 12 V (9 baterias, boreste)','b12',[-2.956,-1.386,-3.212],[3.218,0.996,0.208],{f:'grupo',ap:false,lab:1,d:'<b>Arranjo R00:</b> grupo BAT. 2, 9 baterias de 480 × 210 mm a boreste (uma atravessada no recorte do compartimento). Banco de serviço 12 V: recebe os carregadores 12 V (2× Mass 12/80), o solar e o eólico 12 V. O arranjo não diz a tensão: BAT. 2 = 12 V por dedução, porque o BAT. 1 tem as 8 baterias do banco 24 V.<br><b>Cargas da CHAVE GERAL 12V</b> (painel de comando interno): '+CG12+'.',fo:[F.a00,F.c00,F.e14,F.e20,F.e21]});
 // Praça / casa de máquinas (equipamentos não modelados: posição aproximada)
 E('MBB','Motor BB','mot',[-6.6,.62,-2.35],[1.05,.6,.62],{lab:2,d:'Motor de propulsão de bombordo. Tem alternador 24 V (carrega o banco 24 V) e alternador 12 V com motor de partida (bateria do motor BB). Posição aproximada: alinhado ao eixo BB do modelo.',fo:[F.r12]});
 E('MBE','Motor BE','mot',[-6.6,-.62,-2.35],[1.05,.6,.62],{lab:2,d:'Motor de propulsão de boreste, igual ao BB (folha 13). Alternador 24 V e alternador 12 V com motor de partida.',fo:[F.r13]});
@@ -1323,7 +1370,7 @@ E('CH12A','Carregador 12 V · Mass 12/80 nº 1','ac',[-6.1,-2.2,-1.3],[.3,.12,.4
 E('CH12B','Carregador 12 V · Mass 12/80 nº 2','ac',[-6.55,-2.2,-1.3],[.3,.12,.4],{d:'Segundo carregador do banco 12 V.',fo:[F.e20]});
 E('CAIS','Tomada de cais','ac',[-9.85,-1.6,.1],[.08,.14,.14],{d:'Entrada de energia de terra (220 V) para o master switch. Posição aproximada no espelho de popa.',fo:[F.e19]});
 // Console / mesa de navegação (ACAB_CONSOLE no modelo; posição dos instrumentos aproximada)
-E('P1224','Painel de disjuntores 12/24 V','b24',[-1.58,1.4,-.32],[.04,.55,.42],{lab:2,d:'Painel superior de disjuntores 12/24 V e painel inferior 12 V, na mesa de navegação. Recebe 12 V e 24 V do quadro principal.',fo:[F.e47,F.e37]});
+E('P1224','Painel de disjuntores 12/24 V','b24',[-1.58,1.4,-.32],[.04,.55,.42],{lab:2,d:'Painel superior de disjuntores 12/24 V e painel inferior 12 V, na mesa de navegação. Recebe 12 V e 24 V do quadro principal. O arranjo do painel de comando interno R00 mostra a CHAVE GERAL 12V e a CHAVE GERAL 24V com as cargas de cada uma (ver BAT. 1 e BAT. 2).',fo:[F.e47,F.e37,F.c00]});
 E('P220','Painel 220 V','ac',[-1.58,1.98,-.32],[.04,.3,.36],{d:'Painel de 220 V. Alimentado pelo master switch.',fo:[F.e19,F.e37]});
 E('BTM','Monitor de baterias BTM III','mon',[-1.58,.85,-.22],[.04,.16,.12],{lab:4,d:'Monitora os bancos 12 V e 24 V, as baterias dos motores BB/BE e a bateria do gerador. Cada sensor tem fusível de 2 A.',fo:[F.e14]});
 E('DSP','Displays amperímetro (solar e eólico)','mon',[-1.58,.48,-.22],[.04,.34,.1],{d:'4 displays amperímetro: solar 12 V, eólico 12 V, solar 24 V e eólico 24 V, ligados aos shunts.',fo:[F.r9,F.r10]});
@@ -1348,7 +1395,7 @@ const ZT=-2.62, XR=-1.78;
 // banco 24 V
 C('c24p','B24','QP','b24','+','não indicada (cabo principal)','z:-2.62 x:-4.7 y:-1.0 x:b z:b','Positivo do banco 24 V para o quadro geral de fusíveis na casa de máquinas.',[F.r28],.0);
 C('c24n','B24','QP','b24','−','não indicada (cabo principal)','z:-2.62 x:-4.72 y:-1.06 x:b z:b','Negativo do banco 24 V para o negativo geral DC.',[F.r28],-.06);
-PX.forEach((x,i)=>{C('cbal'+i,'MISC'+(i+2),'BAT'+(2*i+1),'b24','sinal','2,5 mm² (FU 10 A)','','Balancer na série BAT'+(2*i+1)+'+BAT'+(2*i+2)+': +24 V, ponto médio e negativo, cada um com fusível de 10 A.',[F.r28])});
+[0,1,2,3].forEach(i=>{C('cbal'+i,'MISC'+(i+2),'B1_'+(2*i+1),'b24','sinal','2,5 mm² (FU 10 A)','','Balancer na série BAT. 1 nº '+(2*i+1)+' + nº '+(2*i+2)+': +24 V, ponto médio e negativo, cada um com fusível de 10 A.',[F.r28])});
 C('cpdb','MISC5','PDB1','mon','sinal','1 mm²','','Contatos de alarme dos balancers ligados em paralelo na régua PDB1.',[F.r28]);
 C('cbjb','PDB1','BJB','mon','sinal','PP 4×1 mm²','z:-2.62 x:-1.78 z:-0.45 y:b x:b z:b','Alarme dos balancers para a caixa com reset (PB1) e buzzer (AS1).',[F.r28],.0);
 C('cpain','QP','P1224','b24','+','não indicada','z:-2.62 x:-1.78 z:-0.5 y:b x:b z:b','Alimentação 12 V e 24 V do painel de disjuntores da mesa de navegação.',[F.e37,F.e47],.06);
@@ -1458,7 +1505,7 @@ function init(){
  pn.innerHTML=`<button class="tg">▾</button><h3>⚡ Sistema de baterias</h3><div class="body"><div class="sub">Clique num equipamento ou cabo para ver as ligações.</div>${Object.entries(SIS).map(([k,v])=>`<label><input type="checkbox" data-s="${k}" checked><i style="background:${v.c}"></i>${v.n}<em>${cnt(k)}</em></label>`).join('')}
  <label><input type="checkbox" id="ellab" checked>Rótulos</label><div style="margin-top:6px">Casco transparente<input type="range" id="elop" min="0" max="100" value="14"></div>
  <div class="row"><button id="elfit">Enquadrar sistema</button><button id="elbat">Banco de baterias</button><button id="elpopa">Arco de popa</button></div>
- <div class="nota">Cores: vermelho = 24 V, laranja = 12 V; cabo escuro = negativo; fino = sinal. <b>Contorno tracejado</b> = equipamento que não está no modelo SolidWorks, com posição aproximada. Contorno cheio = está no modelo (baterias no compartimento, catracas, eólicos, arco).</div></div>`;
+ <div class="nota">Cores: vermelho = 24 V, laranja = 12 V; cabo escuro = negativo; fino = sinal. <b>Contorno tracejado</b> = equipamento que não está no modelo SolidWorks, com posição aproximada. Contorno cheio = está no modelo (baterias no compartimento, catracas, eólicos, arco).<br><b>Baterias</b> pelo arranjo do compartimento R00: BAT. 1 = 8 a bombordo (banco 24 V), BAT. 2 = 9 a boreste (banco 12 V, por dedução). Clique no banco para ver as cargas da chave geral.</div></div>`;
  document.querySelector('main').append(pn);
  pn.querySelector('.tg').onclick=()=>{pn.classList.toggle('min');pn.querySelector('.tg').textContent=pn.classList.contains('min')?'▸':'▾'};
  if(matchMedia('(max-width:700px)').matches){pn.classList.add('min');pn.querySelector('.tg').textContent='▸'}
