@@ -791,17 +791,17 @@
    },
    {
     "label": "Acessórios",
-    "n": 2740
+    "n": 2688
    },
    {
     "label": "Escadas, estrados e portas",
     "n": 198
    }
   ],
-  "pecas": 4505,
-  "bytes": 11749927,
-  "data": "2026-12-14T09:10:55.835689-03:00",
-  "dataTexto": "14/12/2026, 09:10:55"
+  "pecas": 4453,
+  "bytes": 11755382,
+  "data": "2026-12-14T09:45:16.514964-03:00",
+  "dataTexto": "14/12/2026, 09:45:16"
  },
  {
   "slug": "arembepe-duplo-fundo-pm-estrutura-acessorios",
@@ -815,13 +815,13 @@
    },
    {
     "label": "Acessórios",
-    "n": 845
+    "n": 846
    }
   ],
-  "pecas": 1782,
-  "bytes": 4859477,
-  "data": "2026-12-14T08:13:12.635615-03:00",
-  "dataTexto": "14/12/2026, 08:13:12"
+  "pecas": 1783,
+  "bytes": 4860217,
+  "data": "2026-12-14T09:34:04.310114-03:00",
+  "dataTexto": "14/12/2026, 09:34:04"
  },
  {
   "slug": "arembepe-conves-principal-estrutura-acessorios",
@@ -835,13 +835,13 @@
    },
    {
     "label": "Acessórios",
-    "n": 1078
+    "n": 1080
    }
   ],
-  "pecas": 1469,
-  "bytes": 4996709,
-  "data": "2026-12-14T08:13:12.066579-03:00",
-  "dataTexto": "14/12/2026, 08:13:12"
+  "pecas": 1471,
+  "bytes": 5000833,
+  "data": "2026-12-14T09:34:03.812947-03:00",
+  "dataTexto": "14/12/2026, 09:34:03"
  },
  {
   "slug": "arembepe-conves-castelo-estrutura-acessorios",
@@ -855,13 +855,13 @@
    },
    {
     "label": "Acessórios",
-    "n": 588
+    "n": 590
    }
   ],
-  "pecas": 1125,
-  "bytes": 2793474,
-  "data": "2026-12-14T08:13:11.502136-03:00",
-  "dataTexto": "14/12/2026, 08:13:11"
+  "pecas": 1127,
+  "bytes": 2795318,
+  "data": "2026-12-14T09:34:03.298327-03:00",
+  "dataTexto": "14/12/2026, 09:34:03"
  },
  {
   "slug": "arembepe-passadico-tijupa-estrutura-acessorios",
@@ -879,9 +879,9 @@
    }
   ],
   "pecas": 406,
-  "bytes": 2024779,
-  "data": "2026-12-14T08:13:13.197291-03:00",
-  "dataTexto": "14/12/2026, 08:13:13"
+  "bytes": 2024819,
+  "data": "2026-12-14T09:34:04.809900-03:00",
+  "dataTexto": "14/12/2026, 09:34:04"
  },
  {
   "slug": "arembepe-acabamento-por-grupo",
