@@ -1194,5 +1194,25 @@
   "bytes": 6431465,
   "data": "2026-12-14T11:41:59.075616-03:00",
   "dataTexto": "14/12/2026, 11:41:59"
+ },
+ {
+  "slug": "cn038-poltrona-3.09.41-bau",
+  "projeto": "CN038",
+  "sub": "poltrona-3.09.41-bau",
+  "arquivo": "m/cn038-poltrona-3.09.41-bau.html",
+  "disciplinas": [
+   {
+    "label": "Opção A · tampa de baú",
+    "n": 1
+   },
+   {
+    "label": "Opção B · gaveta",
+    "n": 1
+   }
+  ],
+  "pecas": 107,
+  "bytes": 1916563,
+  "data": "2026-12-14T16:14:41.022454-03:00",
+  "dataTexto": "14/12/2026, 16:14:41"
  }
 ]
