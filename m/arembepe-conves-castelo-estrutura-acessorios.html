@@ -333,7 +333,7 @@ function rebuildCaps(){
 
 async function init(){
  setLoad('Lendo dados do modelo…');await tick();
- renderer=new THREE.WebGLRenderer({canvas:$('#view'),antialias:!PHONE,alpha:true});$('#view').addEventListener('webglcontextlost',e=>{e.preventDefault();showError(Error('O aparelho ficou sem memória gráfica para este modelo. Desligue disciplinas, feche outras abas e recarregue a página.'))});renderer.setPixelRatio(Math.min(devicePixelRatio,PHONE?1.5:2));renderer.localClippingEnabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer=new THREE.WebGLRenderer({canvas:$('#view'),antialias:true,alpha:true});$('#view').addEventListener('webglcontextlost',e=>{e.preventDefault();showError(Error('O aparelho ficou sem memória gráfica para este modelo. Desligue disciplinas, feche outras abas e recarregue a página.'))});renderer.setPixelRatio(Math.min(devicePixelRatio,PHONE?1.5:2));renderer.localClippingEnabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(42,1,.01,10000);camera.up.set(0,0,1);scene.add(new THREE.HemisphereLight(0xffffff,0x5d6670,1.05));const key=new THREE.DirectionalLight(0xffffff,1.9),kt=new THREE.Object3D();key.position.set(-.35,.55,1);kt.position.set(0,0,-1);camera.add(key);camera.add(kt);key.target=kt;scene.add(camera);const fill=new THREE.DirectionalLight(0xffffff,.45);fill.position.set(-20,40,30);scene.add(fill);root=new THREE.Group();scene.add(root);
  const box=$('#discs');
  discs=Array.from(document.querySelectorAll('script.disc')).map(el=>{const d={el,key:el.dataset.k,label:el.dataset.label,n:+el.dataset.n,tri:+el.dataset.tri};
@@ -997,7 +997,7 @@ function wHitN(x,y,z,dx,dy,len){
 function wStep(mx,my){
  // tenta mover; devolve true se andou
  const z=wFeet;
- if(!wCol){wX+=mx;wY+=my;const f=wFloor(wX,wY,z+1.2);if(f!==null)wFeet+=(f-wFeet)*.6;return true}
+ if(!wCol){wX+=mx;wY+=my;const f=wFloor(wX,wY,z+W_STEP+.1);if(f!==null&&f!==wVF&&Math.abs(f-z)<=W_STEP+.06)wFeet+=(f-wFeet)*.6;return true}
  const WS=W_STEP+.06,ok=(ax,ay,livre)=>{const L=Math.hypot(ax,ay);if(L<1e-9)return null;if(!livre&&wBlocked(wX,wY,z,ax,ay,L))return null;
   let f=wFloor(wX+ax,wY+ay,z+WS+.05);
   if(f===null||f===wVF||Math.abs(f-z)>WS){let fr=false;
@@ -1013,6 +1013,16 @@ function wStep(mx,my){
  if(!r)return false;wX=r.x;wY=r.y;wFeet+=(r.f-wFeet)*.6;return true;
 }
 /* fim MOVIMENTO v3 */
+/* 14/12/2026 RELIGAR COLISÃO: põe o boneco no ponto de piso livre mais perto (até 3 m) */
+function wAjeita(){const z=wFeet;
+ for(const [h,dz] of [[.9,.6],[1.9,1.6]])for(const r of [0,.15,.3,.5,.75,1,1.5,2,3]){let best=null;
+  for(let k=0;k<(r?16:1);k++){const a=k*Math.PI/8,x=wX+r*Math.cos(a),y=wY+r*Math.sin(a);
+   {const f=wFloor(x,y,z+h);if(f===null||f===wVF||Math.abs(f-z)>dz)continue;
+    let b=0;for(let j=0;j<8;j++){const q=j*Math.PI/4;if(wBlocked(x,y,f,Math.cos(q),Math.sin(q),.05))b++}
+    if(b>2)continue;const c=Math.abs(f-z);if(!best||c<best.c)best={x,y,f,c}}}
+  if(best){wX=best.x;wY=best.y;wFeet=best.f;if(typeof wCam==='function')wCam();dirty=true;return true}}
+ return false}
+/* fim RELIGAR COLISÃO */
 function wTick(dtO){
  if(!walk)return;
  const now=performance.now(),dt=(typeof dtO==='number')?dtO:Math.min(.1,(now-(wLast||now))/1000);wLast=now;
@@ -1111,11 +1121,11 @@ function wEnter(){
  if(walk)return;
  if(measureOn)document.querySelector('#measure').click();
  walk=true;window.__walk=true;wRefresh();wFov=camera.fov;camera.fov=72;wKeys={};wJoy={x:0,y:0};wLast=0;
- wSpawn();wLights(true);if(typeof REAL_SUN!=='undefined'&&REAL_SUN){wSave={sun:REAL_SUN.intensity,exp:renderer.toneMappingExposure};REAL_SUN.intensity=.6;renderer.toneMappingExposure=.7}wUI.style.display='';wBtn.classList.add('on');wBtn.textContent='Sair do Caminhar';document.querySelector('#view').style.cursor='grab';wCam();
+ wSpawn();wLights(true);if(typeof PHONE!=='undefined'&&PHONE){renderer.setPixelRatio(Math.min(devicePixelRatio,2));dirty=true}if(typeof REAL_SUN!=='undefined'&&REAL_SUN){wSave={sun:REAL_SUN.intensity,exp:renderer.toneMappingExposure};REAL_SUN.intensity=.6;renderer.toneMappingExposure=.7}wUI.style.display='';wBtn.classList.add('on');wBtn.textContent='Sair do Caminhar';document.querySelector('#view').style.cursor='grab';wCam();
 }
 function wExit(){
  if(!walk)return;
- walk=false;window.__walk=false;wLights(false);if(wSave){REAL_SUN.intensity=wSave.sun;renderer.toneMappingExposure=wSave.exp;wSave=null}camera.fov=wFov;wUI.style.display='none';wBtn.classList.remove('on');wBtn.textContent='Caminhar';document.querySelector('#view').style.cursor='';wKeys={};wJoy={x:0,y:0};wDrag=null;
+ walk=false;window.__walk=false;wLights(false);if(typeof PHONE!=='undefined'&&PHONE)renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));if(wSave){REAL_SUN.intensity=wSave.sun;renderer.toneMappingExposure=wSave.exp;wSave=null}camera.fov=wFov;wUI.style.display='none';wBtn.classList.remove('on');wBtn.textContent='Caminhar';document.querySelector('#view').style.cursor='';wKeys={};wJoy={x:0,y:0};wDrag=null;
  updateCamera();window.__sd=true;dirty=true;
 }
 /* Projeção de giro de porta: a casca curva (vertical, com normais em várias direções, grande) é separada da peça e vira fantasma;
@@ -1171,7 +1181,7 @@ function setupWalk(){
  main.append(wUI);
  const wl=document.createElement('div');wl.textContent='Entrando na sala…';wl.style.cssText='display:none;position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:#0b1a20f2;border:1px solid #3b665b;border-radius:10px;padding:12px 18px;color:#dbeae6;font:600 14px sans-serif;z-index:6;pointer-events:none';main.append(wl);
  const raf2=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
- wUI.querySelector('#wexit').onclick=wExit;{const cb=wUI.querySelector('#wcol');cb.onclick=()=>{wCol=!wCol;cb.textContent='Colisão: '+(wCol?'ligada':'desligada');cb.classList.toggle('on',!wCol)}};wBtn.onclick=()=>{if(walk){wExit();return}wl.style.display='';raf2(()=>{wEnter();raf2(()=>{wl.style.display='none'})})};
+ wUI.querySelector('#wexit').onclick=wExit;{const cb=wUI.querySelector('#wcol');cb.onclick=()=>{wCol=!wCol;if(wCol)wAjeita();cb.textContent='Colisão: '+(wCol?'ligada':'desligada');cb.classList.toggle('on',!wCol)}};wBtn.onclick=()=>{if(walk){wExit();return}wl.style.display='';raf2(()=>{wEnter();raf2(()=>{wl.style.display='none'})})};
  // joystick (celular)
  const joy=wUI.querySelector('#wjoy');
  if(joy){const kn=joy.querySelector('#wknob');let jid=null;
@@ -1196,7 +1206,7 @@ function setupWalk(){
  window.addEventListener('blur',()=>{wKeys={}});
  // outros botões da barra tiram do modo Caminhar antes de agir
  document.querySelector('.toolbar').addEventListener('click',e=>{const b=e.target.closest('button');if(walk&&b&&(b.id==='measure'||b.id==='fit'||b.id==='reset'||b.hasAttribute('data-camera')))wExit()},true);
- window.__W={tick:wTick,enter:wEnter,exit:wExit,col(v){wCol=v},run:(a)=>wRun(wX,wY,wFeet,a),info:()=>wInfo,set(x,y,yaw,pitch){wX=x;wY=y;wYaw=yaw;wPitch=pitch;const f=wFloor(x,y,wFeet+.8);if(f!==null)wFeet=f;wCam()},state:()=>({x:wX,y:wY,feet:wFeet,yaw:wYaw,pitch:wPitch,ground:wGround.length,block:wBlock.length,lights:wPL.length})};
+ window.__W={tick:wTick,enter:wEnter,exit:wExit,col(v){wCol=v;if(v)wAjeita()},run:(a)=>wRun(wX,wY,wFeet,a),info:()=>wInfo,set(x,y,yaw,pitch){wX=x;wY=y;wYaw=yaw;wPitch=pitch;const f=wFloor(x,y,wFeet+.8);if(f!==null)wFeet=f;wCam()},state:()=>({x:wX,y:wY,feet:wFeet,yaw:wYaw,pitch:wPitch,ground:wGround.length,block:wBlock.length,lights:wPL.length})};
 }
 
 /* 14/12/2026 CONTORNOS RÁPIDOS: aos poucos, perto da câmera primeiro, chave numérica, 1 material */
