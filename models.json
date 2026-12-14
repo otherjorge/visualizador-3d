@@ -1198,7 +1198,7 @@
   {
     "slug": "cn038-poltrona-3.09.41-bau",
     "projeto": "CN038",
-    "sub": "Baú com pistão: A almofada solta × B almofada presa",
+    "sub": "Baú com pistão (frente +75): A almofada solta × B almofada presa",
     "arquivo": "m/cn038-poltrona-3.09.41-bau.html",
     "disciplinas": [
       {
@@ -1211,7 +1211,7 @@
       }
     ],
     "pecas": 107,
-    "bytes": 1912869,
+    "bytes": 1913040,
     "data": "2026-12-14",
     "dataTexto": "14/12/2026"
   }
