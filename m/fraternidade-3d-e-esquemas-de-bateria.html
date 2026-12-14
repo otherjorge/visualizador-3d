@@ -994,15 +994,25 @@ function wHitN(x,y,z,dx,dy,len){
   const hs=wRay.intersectObjects(wNB,false);if(hs.length&&(!b||hs[0].distance<b.distance))b=hs[0]}
  if(!b||!b.face)return null;const n=b.face.normal.clone().transformDirection(b.object.matrixWorld);n.z=0;const l=Math.hypot(n.x,n.y);if(l<.2)return null;
  n.x/=l;n.y/=l;if(n.x*dx+n.y*dy>0){n.x=-n.x;n.y=-n.y}return n}
+/* 14/12/2026 CABINES (só nesta página; Jorge: "tem muitas aberturas no modelo esta muito estranho andar nele").
+   Abaixo do convés (pé < -1,0) o pé só pisa nos níveis de piso reais: cabines -2,50 para baixo (-2,59 / -2,79 / -2,94),
+   plataforma da casaria -1,40 e a escada de ré (x -4,55..-3,15, y 0,45..1,35); sofá, beliche e base deles (-2,25..-2,45,
+   ACABAMENTO cor 2/4/5/7) não. Passo de no máximo 0,45 m (último degrau da escada desce 0,42) e só entra onde há 1,60 m
+   livre sobre o pé (praça de máquinas sob a casaria 1,37-1,52; sob mesa menos de 1). Medido por p9s_pisos_malha.py. p9p_cabines.py */
+const W_CAB=/*CABINES*/{z:-1.0,deg:.45,pd:1.60,cab:-2.50,casa:-1.40,esc:[-4.55,-3.15,.45,1.35]};
+function wPd(x,y,f){wNear(x,y);wRay.set(new THREE.Vector3(x,y,f+.3),new THREE.Vector3(0,0,1));wRay.near=0;wRay.far=W_CAB.pd-.3;
+ const h=wRay.intersectObjects(wNB,false);return h.length?h[0].point.z-f:9}
+function wPisoOk(x,y,f){const C=W_CAB,e=C.esc;return f<=C.cab||Math.abs(f-C.casa)<=.06||(x>e[0]&&x<e[1]&&y>e[2]&&y<e[3])}
 function wStep(mx,my){
  // tenta mover; devolve true se andou
  const z=wFeet;
  if(!wCol){wX+=mx;wY+=my;const f=wFloor(wX,wY,z+W_STEP+.1);if(f!==null&&f!==wVF&&Math.abs(f-z)<=W_STEP+.06)wFeet+=(f-wFeet)*.6;return true}
- const WS=W_STEP+.06,ok=(ax,ay,livre)=>{const L=Math.hypot(ax,ay);if(L<1e-9)return null;if(!livre&&wBlocked(wX,wY,z,ax,ay,L))return null;
+ const WS=W_STEP+.06,bx=z<W_CAB.z,f0=bx?wFloor(wX,wY,z+WS+.05):null,r0=(f0!==null&&f0!==wVF)?f0:z,p0=bx?wPd(wX,wY,z):9,ok=(ax,ay,livre)=>{const L=Math.hypot(ax,ay);if(L<1e-9)return null;if(!livre&&wBlocked(wX,wY,z,ax,ay,L))return null;
   let f=wFloor(wX+ax,wY+ay,z+WS+.05);
   if(f===null||Math.abs(f-z)>WS){let fr=false;
    if(f===null)for(const d of [.12,.22,.32]){const g=wFloor(wX+ax/L*d,wY+ay/L*d,z+.3);if(g!==null&&g!==wVF&&Math.abs(g-z)<.08){fr=true;break}}
    if(!fr)return null;f=z}
+  if(bx&&!livre){if(Math.abs(f-r0)>W_CAB.deg||!wPisoOk(wX+ax,wY+ay,f))return null;const p=wPd(wX+ax,wY+ay,f);if(p<W_CAB.pd&&p<p0-.01)return null}
   return {x:wX+ax,y:wY+ay,f}};
  let r=ok(mx,my);
  if(!r){const L=Math.hypot(mx,my),n=wHitN(wX,wY,z,mx/L,my/L,L);if(n){const d=mx*n.x+my*n.y;if(d<0)r=ok(mx-d*n.x,my-d*n.y)}}
@@ -1010,6 +1020,7 @@ function wStep(mx,my){
  if(!r)r=ok(mx,0)||ok(0,my);
  // preso dentro de peça (cercado por todos os lados a menos de 5 cm): deixa sair andando, só com o piso
  if(!r){let b=0;for(let j=0;j<8;j++){const a=j*Math.PI/4;if(wBlocked(wX,wY,z,Math.cos(a),Math.sin(a),.05))b++}if(b>=7)r=ok(mx,my,true)}
+ if(r&&bx){const q=wFloor(r.x,r.y,z+WS+.05);if(q!==null&&q!==wVF&&!wPisoOk(r.x,r.y,q))r=null}
  if(!r)return false;wX=r.x;wY=r.y;wFeet+=(r.f-wFeet)*.6;return true;
 }
 /* fim MOVIMENTO v3 */
@@ -1028,11 +1039,12 @@ function wDentro(x,y){const C=W_CERCA,i=Math.floor((x-C.x0)/C.c),j=Math.floor((y
 /* fim CERCA */
 /* 14/12/2026 ENTRADA DA CASARIA (só nesta página; Jorge: "preciso conseguir entrar no fraternidade ... tem uma porta").
    A caixa a boreste na popa da casaria é a entrada: porta branca com visor fumê, dobradiças a BB (fotos P. COMANDO EXT).
-   No modelo a porta é a tampa plana em z 0,076 (3 triângulos da FRATERNIDADE 07-05-1 · cor 1): aqui a tampa sai e a porta
-   aparece ABERTA, encostada no lado BB da caixa (posição aproximada). A escada já está no modelo (-0,61 / -0,65 / -0,90 /
+   No modelo a porta é a tampa plana em z 0,076 (3 triângulos da FRATERNIDADE 07-05-1 · cor 1): aqui a tampa sai e a escotilha
+   aparece ABERTA, de pé contra o lado BB da caixa (posição aproximada), com os painéis YANMAR/B&G, o corrimão e o teto da
+   caixa como nas fotos (2ª rodada, Jorge: "pode melhorar aindaaa"). A escada já está no modelo (-0,61 / -0,65 / -0,90 /
    -1,15 e piso da casaria -1,40). Na faixa da escada o passo segue os degraus sem a colisão do corpo (y preso no vão da
-   porta); sob o teto da caixa e a verga da parede de vante o olho abaixa. p7_entrada_baterias.py */
-const W_ENT=/*ENTRADA*/{x0:-4.62,x1:-3.38,y0:-.95,y1:-.40,ya:-.85,yb:-.45,dz:.66};
+   porta; só do convés até a casaria, pé acima de -1,6); sob o teto da caixa e a verga da parede de vante o olho abaixa. p7_entrada_baterias.py */
+const W_ENT=/*ENTRADA*/{x0:-4.62,x1:-3.38,y0:-.95,y1:-.40,ya:-.80,yb:-.45,dz:.66};
 function wEnt(x,y){const E=W_ENT;return x>E.x0&&x<E.x1&&y>E.y0&&y<E.y1}
 /* a célula de 0,2 m da cerca sobre a soleira (x -4,45..-4,25) saiu "fora" na medição: a faixa da entrada conta como a bordo */
 {const d0=wDentro;wDentro=function(x,y){return wEnt(x,y)||d0(x,y)}}
@@ -1042,31 +1054,156 @@ function wEntPasso(mx,my){const E=W_ENT,x=wX+mx,y=Math.min(E.yb,Math.max(E.ya,wY
  for(const a of [0,.05,.1]){const g=wFloor(x+mx/L*a,y+my/L*a,wFeet+E.dz+.05);if(g!==null&&g!==wVF&&Math.abs(g-wFeet)<=E.dz){f=g;break}}
  if(f===null)return false;wX=x;wY=y;wFeet=f;return true}
 {const sP=wStep;wStep=function(mx,my){if(!wCol)return sP(mx,my);const n=Math.max(1,Math.ceil(Math.hypot(mx,my)/.1));let andou=false;
- for(let k=0;k<n;k++){const dx=mx/n,dy=my/n,ok=(wEnt(wX,wY)||wEnt(wX+dx,wY+dy))?wEntPasso(dx,dy):sP(dx,dy);if(!ok)break;andou=true}
+ for(let k=0;k<n;k++){const dx=mx/n,dy=my/n,ok=(wFeet>-1.6&&(wEnt(wX,wY)||wEnt(wX+dx,wY+dy)))?wEntPasso(dx,dy):sP(dx,dy);if(!ok)break;andou=true}
  return andou}}
-/* altura do olho: teto da caixa (0,95) e verga da parede de vante (0,10 em x -3,553); fora da faixa, nada muda */
-const W_OLHO=[[-4.62,1.45],[-4.40,.81],[-4.00,.81],[-3.82,-.04],[-3.35,-.04],[-3.10,.30],[-3.00,9]];
+/* altura do olho: teto da caixa (1,04, desenhado aqui) e verga da parede de vante (0,10 em x -3,553); fora da faixa, nada muda */
+const W_OLHO=[[-4.75,1.45],[-4.50,.95],[-4.40,.81],[-4.00,.81],[-3.82,-.04],[-3.35,-.04],[-3.10,.30],[-3.00,9]];
 function wTetoEnt(x,y){if(y<-1.2||y>-.3||x<=W_OLHO[0][0]||x>=-3.0||wFeet>0)return 9;
  for(let i=1;i<W_OLHO.length;i++){const a=W_OLHO[i-1],b=W_OLHO[i];if(x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return 9}
 {const e0=wEye;wEye=function(){const e=e0();if(walk&&wCol){const c=wTetoEnt(wX,wY);if(e.z>c)e.z=Math.max(wFeet+.6,c)}return e}}
-/* tampa fora + porta aberta (só desenho: não entra no piso nem na colisão) */
+/* tampa fora; escotilha ABERTA de pé contra a parede de BB (dobradiça a BB, visor fumê parafusado, trincos inox), painéis
+   2× YANMAR (motor BE em cima, BB embaixo) e B&G na parede de vante (arranjo do painel de comando externo R00, Detalhe A:
+   465×185 e 350×225), corrimão inox na parede de BE, soleira marrom, piso da metade BE (a tampa do modelo cobria a caixa
+   toda) e o teto da caixa (fotos P. COMANDO EXT). Só desenho: não entra no piso nem na colisão; tudo é filho da caixa,
+   então some e corta junto com ela. Posição da escotilha aproximada. */
 (function wEntIni(){if(!(window.VIEWER_READY&&meshList.length)){setTimeout(wEntIni,250);return}
- const T=THREE,m=meshList.find(q=>(q.userData.name||'')==='FRATERNIDADE 07-05-1 · cor 1');let n=0;
- if(m&&!m.geometry.index){const P=m.geometry.attributes.position,v=new T.Vector3();m.updateWorldMatrix(true,false);
+ const T=THREE,m=meshList.find(q=>(q.userData.name||'')==='FRATERNIDADE 07-05-1 · cor 1');let n=0;if(!m)return;
+ if(!m.geometry.index){const P=m.geometry.attributes.position,v=new T.Vector3();m.updateWorldMatrix(true,false);
   for(let t=0;t<P.count/3;t++){let ok=true;
    for(let k=0;k<3;k++){v.fromBufferAttribute(P,3*t+k).applyMatrix4(m.matrixWorld);if(!(v.z>.06&&v.z<.09&&v.x>-4.375&&v.x<-3.54&&v.y>-1.205&&v.y<-.36)){ok=false;break}}
    if(ok){for(let k=1;k<3;k++)P.setXYZ(3*t+k,P.getX(3*t),P.getY(3*t),P.getZ(3*t));n++}}
   if(n){P.needsUpdate=true;m.geometry.computeBoundingSphere()}}
- const g=new T.Group(),s=new T.Shape();s.moveTo(0,0);s.lineTo(.68,0);s.lineTo(.68,.33);s.lineTo(.545,.465);s.lineTo(0,.465);s.lineTo(0,0);
- const pg=new T.ShapeGeometry(s);pg.rotateX(Math.PI/2);
- const pm=new T.Mesh(pg,new T.MeshStandardMaterial({color:0xf4f4f0,roughness:.5,transparent:true,opacity:.6,side:T.DoubleSide,depthWrite:false}));
- const vs=new T.Shape();vs.moveTo(.1,.08);vs.lineTo(.58,.08);vs.lineTo(.58,.29);vs.lineTo(.48,.385);vs.lineTo(.1,.385);vs.lineTo(.1,.08);
- const vg=new T.ShapeGeometry(vs);vg.rotateX(Math.PI/2);
- const vm=new T.Mesh(vg,new T.MeshStandardMaterial({color:0x1d2329,roughness:.2,transparent:true,opacity:.65,side:T.DoubleSide,depthWrite:false}));vm.position.y=-.004;
- const ln=new T.LineSegments(new T.EdgesGeometry(pg),new T.LineDashedMaterial({color:0x3b82f6,dashSize:.03,gapSize:.02}));ln.computeLineDistances();
- g.add(pm,vm,ln);g.position.set(-4.30,-.385,.085);g.name='porta da entrada (aberta, posição aproximada)';g.renderOrder=6;scene.add(g);
- window.__ENTRADA={tampa:n,porta:g};dirty=true})();
+ const g=new T.Group();g.name='entrada da casaria (escotilha, painéis, corrimão, teto)';
+ const ms=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:0},o||{}));
+ const BR=ms(0xf2f3f0,{roughness:.45}),CX=ms(m.material.color.getHex(),{roughness:.55}),INOX=ms(0xc8cdd2,{roughness:.25,metalness:.85}),
+  FUME=ms(0x15191d,{roughness:.1,metalness:.15}),PRETO=ms(0x23272b,{roughness:.45}),MAD=ms(0x6b4630,{roughness:.8});
+ const cor=t=>{if('SRGBColorSpace' in T)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t};
+ const caixa=(pai,ma,x0,x1,y0,y1,z0,z1)=>{const o=new T.Mesh(new T.BoxGeometry(x1-x0,y1-y0,z1-z0),ma);o.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);pai.add(o);return o};
+ const tubo=(pai,ma,a,b,r)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),o=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),14),ma);
+  o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());pai.add(o);return o};
+ /* perfil da escotilha e do visor: cantos arredondados e o canto de vante oposto à dobradiça chanfrado (foto e Detalhe A) */
+ const perfil=(u0,v0,u1,v1,r,c)=>{const s=new T.Shape();s.moveTo(u0+r,v0);s.lineTo(u1-r,v0);s.quadraticCurveTo(u1,v0,u1,v0+r);s.lineTo(u1,v1-c);s.lineTo(u1-c,v1);
+  s.lineTo(u0+r,v1);s.quadraticCurveTo(u0,v1,u0,v1-r);s.lineTo(u0,v0+r);s.quadraticCurveTo(u0,v0,u0+r,v0);return s};
+ const ext=(s,d)=>{const q=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:6});q.rotateX(Math.PI/2);return q};
+ /* escotilha 700 × 465 × 25, dobradiça na aresta de BB (z 0,078), aberta 90° contra a parede de BB, face de fora para a parede */
+ const L=.70,W=.465,E=.025,esc=new T.Group();esc.position.set(-4.30,-.376,.078);esc.name='escotilha da entrada (aberta)';g.add(esc);
+ esc.add(new T.Mesh(ext(perfil(0,0,L,W,.035,.13),E),BR));
+ const jan=perfil(.07,.07,L-.07,W-.07,.012,.10),vid=new T.Mesh(ext(jan,E+.004),FUME);vid.position.y=.002;esc.add(vid);
+ const aro=perfil(.05,.05,L-.05,W-.05,.022,.112);aro.holes.push(new T.Path(jan.getPoints(6)));
+ const pf=new T.CylinderGeometry(.0055,.0055,.004,8),fu=perfil(.06,.06,L-.06,W-.06,.017,.106).getSpacedPoints(34);
+ for(const [yy,yp] of [[.003,.005],[-E,-E-.005]]){const a=new T.Mesh(ext(aro,.003),PRETO);a.position.y=yy;esc.add(a);
+  const im=new T.InstancedMesh(pf,INOX,fu.length-1),mt=new T.Matrix4();for(let k=0;k<fu.length-1;k++){mt.makeTranslation(fu[k].x,yp,fu[k].y);im.setMatrixAt(k,mt)}esc.add(im)}
+ for(const u of [.12,.58]){tubo(esc,INOX,[u-.04,-.004,0],[u+.04,-.004,0],.008);caixa(esc,INOX,u-.035,u+.035,-E-.003,-E,.004,.045)}
+ for(const [u,v] of [[.10,.43],[.50,.405]]){tubo(esc,INOX,[u,-E,v],[u,-E-.02,v],.009);const b=new T.Mesh(new T.SphereGeometry(.014,12,8),INOX);b.position.set(u,-E-.024,v);esc.add(b)}
+ /* painéis na parede de vante (face x -3,553), vistos de ré: YANMAR a BB, B&G a BE */
+ const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return cor(new T.CanvasTexture(c))};
+ const rel=(x,cx,cy,r,a)=>{x.fillStyle='#0c0e10';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.strokeStyle='#9ba1a7';x.lineWidth=r*.13;x.stroke();
+  x.strokeStyle='#e9e9e9';x.lineWidth=Math.max(1.5,r*.05);for(let k=0;k<=8;k++){const t=Math.PI*(.75+1.5*k/8);x.beginPath();x.moveTo(cx+Math.cos(t)*r*.6,cy+Math.sin(t)*r*.6);x.lineTo(cx+Math.cos(t)*r*.8,cy+Math.sin(t)*r*.8);x.stroke()}
+  const t=Math.PI*(.75+1.5*a);x.strokeStyle='#f2a51a';x.lineWidth=Math.max(2.5,r*.09);x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(t)*r*.72,cy+Math.sin(t)*r*.72);x.stroke()};
+ const yan=vm=>tela(512,204,(x,w,h)=>{x.fillStyle='#30363b';x.fillRect(0,0,w,h);x.strokeStyle='#5b636a';x.lineWidth=8;x.strokeRect(4,4,w-8,h-8);
+  rel(x,64,64,30,.3);rel(x,136,64,30,.45);rel(x,208,64,30,.2);rel(x,304,84,56,.12);
+  x.fillStyle='#140707';x.fillRect(30,118,110,48);x.fillStyle='#4e1712';x.fillRect(37,125,96,34);x.fillStyle='#5a6065';x.beginPath();x.arc(208,142,22,0,7);x.fill();
+  x.fillStyle='#1c2023';x.fillRect(276,152,58,22);x.fillStyle='#c9ccce';x.fillRect(374,34,14,34);x.fillRect(400,34,14,34);
+  x.fillStyle=vm?'#d3221c':'#d8c8a5';x.beginPath();x.arc(452,52,15,0,7);x.fill();x.fillStyle='#15181a';x.beginPath();x.arc(412,124,13,0,7);x.fill();x.beginPath();x.arc(452,124,10,0,7);x.fill();
+  x.fillStyle='#d8dadc';x.font='bold 15px Arial';x.textAlign='right';x.fillText('YANMAR',494,190)});
+ const bg=tela(448,288,(x,w,h)=>{x.fillStyle='#181c20';x.fillRect(0,0,w,h);const gr=x.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#0d1116');gr.addColorStop(.55,'#04060a');gr.addColorStop(1,'#121820');
+  x.fillStyle=gr;x.fillRect(16,16,w-32,h-32);x.fillStyle='#e8e8e8';x.font='bold 20px Arial';x.textAlign='center';x.fillText('B&G',w/2,40)});
+ const rot=s=>tela(128,64,(x,w,h)=>{x.fillStyle='#1d2b4a';x.font='bold 42px Arial';x.textAlign='center';x.fillText(s,w/2,48)});
+ const frente=new T.Matrix4().makeBasis(new T.Vector3(0,-1,0),new T.Vector3(0,0,1),new T.Vector3(-1,0,0));
+ const painel=(tx,y0,y1,z0,z1,nome,rg)=>{const b=caixa(g,PRETO,-3.565,-3.553,y0,y1,z0,z1);b.name=nome;const q=new T.PlaneGeometry(y1-y0,z1-z0);q.applyMatrix4(frente);
+  const f=new T.Mesh(q,new T.MeshStandardMaterial({map:tx,roughness:rg,metalness:.05}));f.position.set(-3.5656,(y0+y1)/2,(z0+z1)/2);g.add(f);return f};
+ painel(yan(false),-.840,-.375,.785,.970,'painel YANMAR do motor BE',.55);
+ painel(yan(true),-.840,-.375,.595,.780,'painel YANMAR do motor BB',.55);
+ painel(bg,-1.195,-.845,.670,.895,'display B&G',.15);
+ for(const [s,z] of [['BE',.935],['BB',.632]]){const q=new T.PlaneGeometry(.06,.03);q.applyMatrix4(frente);const f=new T.Mesh(q,new T.MeshStandardMaterial({map:rot(s),transparent:true,roughness:.6}));f.position.set(-3.554,-.875,z);g.add(f)}
+ /* corrimão inox na parede de BE (face -1,195), inclinado como a escada, afastado 55 mm */
+ const ra=[-3.66,-1.14,.60],rb=[-3.95,-1.14,.22];tubo(g,INOX,ra,rb,.0125);
+ for(const p of [ra,rb]){tubo(g,INOX,p,[p[0],-1.195,p[2]],.0095);const b=new T.Mesh(new T.SphereGeometry(.0125,12,8),INOX);b.position.set(...p);g.add(b)}
+ /* soleira marrom, piso da metade BE (y -1,195..-0,838) e teto da caixa (paredes vão até 1,04) */
+ caixa(g,MAD,-4.385,-4.335,-1.195,-.373,.056,.086);caixa(g,CX,-4.335,-3.553,-1.195,-.838,.056,.076);
+ caixa(g,CX,-4.47,-3.43,-1.27,-.31,1.04,1.085).name='teto da caixa da entrada';
+ /* corte e fantasma da "Elétrica 3D" seguem a caixa (o fantasma deixa a caixa transparente; aqui vai junto) */
+ g.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.material.userData.tr=o.material.transparent;
+  o.onBeforeRender=function(){const a=m.material,b=this.material,t=a.transparent||b.userData.tr,op=a.transparent?a.opacity:1;b.clippingPlanes=a.clippingPlanes;
+   if(b.transparent!==t||b.opacity!==op||b.depthWrite!==a.depthWrite){b.transparent=t;b.opacity=op;b.depthWrite=a.depthWrite;b.needsUpdate=true;dirty=true}}}});
+ m.updateWorldMatrix(true,false);g.applyMatrix4(m.matrixWorld.clone().invert());m.add(g);
+ window.__ENTRADA={tampa:n,porta:esc,grupo:g};dirty=true})();
 /* fim ENTRADA */
+/* 14/12/2026 PAINEL DE COMANDO INTERNO (só nesta página): os recortes vazios do ACAB_CONSOLE, que de dentro da casaria
+   apareciam como buracos, ganham o instrumento do ARRANJO PAINEL DE COMANDO INTERNO R00 (itens 1-21: SIMRAD, B&G, FURUNO,
+   METEOMAN, YANMAR, MASTERVOLT, KOHLER, chaves e botões), casado pela medida do recorte. Face ilustrativa; cada peça é filha
+   do console (some e corta junto). Recortes medidos por p9n_furos.py. p9p_cabines.py */
+const W_INST=/*PAINEL*/[[-1.555,-0.1475,-0.4865,0,-1,0,0,0,1,-1,0,0,470,180,0.015,"yanmar","YANMAR"],[-1.555,0.42,-0.4765,0,-1,0,0,0,1,-1,0,0,475,180,0.015,"yanmar","YANMAR"],[-1.555,0.73,-0.4915,0,-1,0,0,0,1,-1,0,0,65,130,0.015,"kohler","KOHLER"],[-1.555,-0.4725,-0.4965,0,-1,0,0,0,1,-1,0,0,140,90,0.015,"monitor","MASTERVOLT"],[-1.555,-0.36,-0.2765,0,-1,0,0,0,1,-1,0,0,365,220,0.015,"tela","SIMRAD"],[-1.555,-0.095,-0.3315,0,-1,0,0,0,1,-1,0,0,135,90,0.015,"monitor","MASTERVOLT"],[-1.555,0.275,-0.3315,0,-1,0,0,0,1,-1,0,0,135,90,0.015,"monitor","MASTERVOLT"],[-1.555,0.5575,-0.2715,0,-1,0,0,0,1,-1,0,0,340,210,0.015,"tela","B&G"],[-1.555,0.0425,-0.329,0,-1,0,0,0,1,-1,0,0,90,65,0.015,"tomada",""],[-1.555,-0.095,-0.2115,0,-1,0,0,0,1,-1,0,0,135,90,0.015,"monitor","MASTERVOLT"],[-1.555,0.275,-0.2115,0,-1,0,0,0,1,-1,0,0,135,90,0.015,"monitor","MASTERVOLT"],[-1.555,0.0425,-0.209,0,-1,0,0,0,1,-1,0,0,90,65,0.015,"tomada",""],[-1.7577,1.342,-0.4875,0.3842,-0.9233,0,0,0,1,-0.9233,-0.3842,0,120,80,0.0155,"chaves",""],[-1.6213,1.0143,-0.4575,0.3842,-0.9233,0,0,0,1,-0.9233,-0.3842,0,170,100,0.0155,"tela","FURUNO"],[-1.9027,1.6906,-0.45,0.3842,-0.9233,0,0,0,1,-0.9233,-0.3842,0,155,115,0.0155,"tela","METEOMAN"],[-1.7087,1.2243,-0.485,0.3842,-0.9233,0,0,0,1,-0.9233,-0.3842,0,35,35,0.0155,"botao",""],[-1.8086,1.4644,-0.485,0.3842,-0.9233,0,0,0,1,-0.9233,-0.3842,0,35,35,0.0155,"botao",""],[-1.7538,1.3328,-0.29,0.3842,-0.9233,0,0,0,1,-0.9233,-0.3842,0,360,225,0.0155,"tela","SIMRAD"],[-1.6213,1.0143,-0.2475,0.3842,-0.9233,0,0,0,1,-0.9233,-0.3842,0,170,110,0.0155,"tela","SIMRAD"],[-1.9008,1.6859,-0.255,0.3842,-0.9233,0,0,0,1,-0.9233,-0.3842,0,165,95,0.0155,"tela","SIMRAD"],[-1.8075,-1.1921,-0.4375,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,120,200,0.0162,"monitor","MASTERVOLT"],[-1.9786,-1.6029,-0.4525,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,50,130,0.0162,"rocker",""],[-1.9267,-1.4783,-0.4525,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,40,130,0.0162,"rocker",""],[-1.7624,-1.0836,-0.485,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,35,35,0.0162,"botao",""],[-1.6259,-0.7559,-0.445,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,175,115,0.0162,"tela","SIMRAD"],[-1.7066,-0.9497,-0.44,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,165,105,0.0162,"tela",""],[-1.8748,-1.3536,-0.4325,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,50,50,0.0162,"botao",""],[-1.7624,-1.0836,-0.425,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,35,35,0.0162,"botao",""],[-2.0305,-1.7275,-0.2625,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,40,130,0.0162,"rocker",""],[-1.9786,-1.6029,-0.2625,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,50,130,0.0162,"rocker",""],[-1.9267,-1.4783,-0.2575,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,40,130,0.0162,"rocker",""],[-1.7076,-0.952,-0.245,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,120,115,0.0162,"tela","B&G"],[-1.6259,-0.7559,-0.245,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,175,115,0.0162,"tela","B&G"],[-1.8748,-1.3536,-0.2275,-0.3844,-0.9232,0,0,0,1,-0.9232,0.3844,0,50,50,0.0162,"botao",""],[-1.7125,0.6599,-0.584,0,-1,0,1,0,0,0,0,1,80,140,0.016,"piloto","SIMRAD"],[-1.7125,-0.3851,-0.584,0,-1,0,1,0,0,0,0,1,80,140,0.016,"piloto","SIMRAD"],[-1.6975,0.1399,-0.584,0,-1,0,1,0,0,0,0,1,120,110,0.016,"controle","B&G"]];
+(function wPainelIni(){if(!(window.VIEWER_READY&&meshList.length)){setTimeout(wPainelIni,250);return}
+ const T=THREE,cs=meshList.filter(q=>(q.userData.name||'').startsWith('ACAB_CONSOLE'));if(!cs.length)return;
+ const m=cs.reduce((a,q)=>q.geometry.attributes.position.count>a.geometry.attributes.position.count?q:a);
+ const cor=t=>{if('SRGBColorSpace' in T)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t};
+ const RR=(x,a,b,w,h,r)=>{r=Math.min(r,w/2,h/2);x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+ const TX=(x,s,px,cx,cy,c,al)=>{x.fillStyle=c||'#c9ccd0';x.font='bold '+Math.max(6,Math.round(px))+'px Arial';x.textAlign=al||'center';x.textBaseline='middle';x.fillText(s,cx,cy)};
+ const DS={
+  tela(x,W,H,r){x.fillStyle='#131517';x.fillRect(0,0,W,H);const m=Math.max(3,Math.round(Math.min(W,H)*.06)),bb=r?Math.max(8,Math.round(H*.13)):m,sx=m,sy=m,sw=W-2*m,sh=H-m-bb;
+   const g=x.createLinearGradient(0,sy,0,sy+sh);g.addColorStop(0,'#123a5c');g.addColorStop(1,'#08192b');x.fillStyle=g;x.fillRect(sx,sy,sw,sh);
+   x.save();x.beginPath();x.rect(sx,sy,sw,sh);x.clip();
+   if(/FURUNO/.test(r)){x.fillStyle='#03140a';x.fillRect(sx,sy,sw,sh);const cx=sx+sw/2,cy=sy+sh/2,R=Math.min(sw,sh)*.45;x.strokeStyle='#2fae4a';x.lineWidth=1;
+    for(const k of [1,.66,.33]){x.beginPath();x.arc(cx,cy,R*k,0,7);x.stroke()}x.fillStyle='rgba(60,220,90,.35)';x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,-.9,-.3);x.fill();
+    x.fillStyle='#e8c23a';for(const [a,d] of [[.8,.5],[2.4,.7],[4,.3]])x.fillRect(cx+Math.cos(a)*R*d-2,cy+Math.sin(a)*R*d-2,4,4)}
+   else if(/METEOMAN/.test(r)){x.fillStyle='#0b1f17';x.fillRect(sx,sy,sw,sh);TX(x,'1013 hPa',sh*.28,sx+sw/2,sy+sh*.33,'#9ef0c0');TX(x,'24°C  SE 12 kn',sh*.17,sx+sw/2,sy+sh*.72,'#9ef0c0')}
+   else if(/B&G/.test(r)&&Math.abs(sw-sh)<sw*.25){const cx=sx+sw/2,cy=sy+sh/2,R=Math.min(sw,sh)*.42;x.fillStyle='#05080c';x.fillRect(sx,sy,sw,sh);
+    x.strokeStyle='#d0d4d8';x.lineWidth=2;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.strokeStyle='#d33';x.beginPath();x.arc(cx,cy,R*.9,-2.1,-1.6);x.stroke();
+    x.strokeStyle='#3c3';x.beginPath();x.arc(cx,cy,R*.9,-1.55,-1.05);x.stroke();x.strokeStyle='#ffd23a';x.lineWidth=3;x.beginPath();x.moveTo(cx,cy);
+    x.lineTo(cx+Math.cos(-1.2)*R*.85,cy+Math.sin(-1.2)*R*.85);x.stroke();TX(x,'14.2',R*.35,cx,cy+R*.45,'#fff')}
+   else{x.fillStyle='#d9c48a';x.beginPath();x.moveTo(sx,sy+sh*.15);x.lineTo(sx+sw*.35,sy);x.lineTo(sx,sy);x.closePath();x.fill();
+    x.beginPath();x.moveTo(sx+sw,sy+sh*.55);x.lineTo(sx+sw*.78,sy+sh*.75);x.lineTo(sx+sw*.86,sy+sh);x.lineTo(sx+sw,sy+sh);x.closePath();x.fill();
+    x.strokeStyle='rgba(120,180,230,.55)';x.lineWidth=1;for(let k=1;k<5;k++){x.beginPath();x.moveTo(sx,sy+sh*(.15+k*.12));
+     x.bezierCurveTo(sx+sw*.3,sy+sh*(.05+k*.12),sx+sw*.6,sy+sh*(.35+k*.1),sx+sw,sy+sh*(.2+k*.11));x.stroke()}
+    x.strokeStyle='#e04a3a';x.lineWidth=2;x.setLineDash([4,3]);x.beginPath();x.moveTo(sx+sw*.2,sy+sh*.8);x.lineTo(sx+sw*.62,sy+sh*.35);x.stroke();x.setLineDash([]);
+    const bx=sx+sw*.42,by=sy+sh*.56;x.fillStyle='#fff';x.beginPath();x.moveTo(bx,by-6);x.lineTo(bx+4,by+5);x.lineTo(bx-4,by+5);x.closePath();x.fill();
+    if(sw>120){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(sx+sw*.74,sy,sw*.26,sh);for(const [k,s] of [[0,'SOG 6.4'],[1,'COG 045'],[2,'DPT 12.8']])TX(x,s,Math.max(7,sh*.07),sx+sw*.87,sy+sh*(.15+k*.25),'#fff')}}
+   x.restore();if(r&&bb>m)TX(x,r,bb*.62,W/2,H-bb/2,'#c9ccd0')},
+  yanmar(x,W,H){x.fillStyle='#2a2d31';x.fillRect(0,0,W,H);
+   const g=(cx,cy,R)=>{x.fillStyle='#0d0e10';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.strokeStyle='#b9bec4';x.lineWidth=Math.max(1,R*.08);x.stroke();
+    x.strokeStyle='#e9e9e9';x.lineWidth=1;for(let k=0;k<=8;k++){const a=2.4+k*(4.6/8);x.beginPath();x.moveTo(cx+Math.cos(a)*R*.72,cy+Math.sin(a)*R*.72);x.lineTo(cx+Math.cos(a)*R*.88,cy+Math.sin(a)*R*.88);x.stroke()}
+    x.strokeStyle='#f39a1e';x.lineWidth=Math.max(1.5,R*.07);x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(3.6)*R*.8,cy+Math.sin(3.6)*R*.8);x.stroke()};
+   g(W*.1,H*.36,H*.2);g(W*.23,H*.36,H*.2);g(W*.36,H*.36,H*.2);g(W*.56,H*.42,H*.34);
+   x.fillStyle='#5a0b0b';x.fillRect(W*.06,H*.7,W*.16,H*.14);TX(x,'1450',H*.11,W*.14,H*.77,'#ff5a4a');
+   for(const [k,c] of [[0,'#3a3'],[1,'#d22'],[2,'#e8b020'],[3,'#d22']]){x.fillStyle=c;x.beginPath();x.arc(W*(.76+k*.05),H*.3,H*.04,0,7);x.fill()}
+   x.fillStyle='#777b80';x.beginPath();x.arc(W*.82,H*.62,H*.1,0,7);x.fill();x.fillStyle='#222';x.fillRect(W*.82-H*.015,H*.55,H*.03,H*.14);
+   TX(x,'YANMAR',H*.11,W*.95,H*.9,'#d8dadc','right')},
+  monitor(x,W,H,r){x.fillStyle='#1f2226';x.fillRect(0,0,W,H);const v=H>W,lw=W*.8,lh=v?H*.32:H*.42,lx=W*.1,ly=H*.1;
+   x.fillStyle='#a9c2a0';RR(x,lx,ly,lw,lh,3);x.fill();TX(x,v?'24,6 V':'13,2 V',lh*.42,lx+lw/2,ly+lh*.38,'#1c2a1c');TX(x,v?'85 %':'-4,1 A',lh*.24,lx+lw/2,ly+lh*.78,'#1c2a1c');
+   const by=v?H*.55:H*.66;for(let k=0;k<3;k++){x.fillStyle='#3a3e44';RR(x,W*(.14+k*.26),by,W*.2,Math.min(W*.12,H*.12),2);x.fill()}
+   TX(x,r||'',Math.min(W*.11,H*.1),W/2,H*.9,'#d0d3d6')},
+  kohler(x,W,H){x.fillStyle='#2b2e33';x.fillRect(0,0,W,H);x.fillStyle='#e0a13a';x.fillRect(W*.12,H*.08,W*.76,H*.22);TX(x,'60 Hz',H*.08,W/2,H*.19,'#3a2400');
+   for(const [k,c] of [[0,'#2fa64a'],[1,'#c8302a']]){x.fillStyle=c;x.beginPath();x.arc(W/2,H*(.45+k*.18),W*.17,0,7);x.fill()}TX(x,'KOHLER',W*.17,W/2,H*.88,'#d0d3d6')},
+  tomada(x,W,H){x.fillStyle='#232528';x.fillRect(0,0,W,H);for(const k of [0,1]){const cx=W*(.3+k*.4),cy=H*.45,R=H*.22;x.fillStyle='#0c0c0d';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+    x.strokeStyle='#9aa0a6';x.lineWidth=2;x.stroke();x.fillStyle='#555';if(k)x.fillRect(cx-R*.5,cy-R*.18,R,R*.36);else{x.beginPath();x.arc(cx,cy,R*.4,0,7);x.fill()}}
+   TX(x,'12V',H*.15,W*.3,H*.86);TX(x,'USB',H*.15,W*.7,H*.86)},
+  chaves(x,W,H){x.fillStyle='#202225';x.fillRect(0,0,W,H);for(let k=0;k<3;k++){const cx=W*(.2+k*.3),w=W*.16,h=H*.5;x.fillStyle='#111';RR(x,cx-w/2,H*.22,w,h,3);x.fill();
+   x.fillStyle=k===1?'#2fa64a':'#c8302a';x.fillRect(cx-w*.35,H*.26,w*.7,h*.22)}},
+  rocker(x,W,H){x.fillStyle='#202225';x.fillRect(0,0,W,H);for(let k=0;k<3;k++){const cy=H*(.2+k*.3),w=W*.62,h=H*.2;x.fillStyle='#111';RR(x,W/2-w/2,cy-h/2,w,h,3);x.fill();
+   x.fillStyle='#c8302a';x.fillRect(W/2-w*.3,cy-h*.38,w*.6,h*.2)}},
+  piloto(x,W,H,r){x.fillStyle='#121315';x.fillRect(0,0,W,H);x.fillStyle='#93a79a';x.fillRect(W*.12,H*.08,W*.76,H*.24);TX(x,'AUTO',H*.06,W/2,H*.15,'#18221a');TX(x,'045°',H*.08,W/2,H*.25,'#18221a');
+   for(let k=0;k<4;k++){x.fillStyle='#2c2f33';RR(x,W*(.12+(k%2)*.42),H*(.38+(k>>1)*.1),W*.34,H*.07,2);x.fill()}
+   x.fillStyle='#3a3d42';x.beginPath();x.arc(W/2,H*.72,W*.26,0,7);x.fill();x.strokeStyle='#8a8f95';x.lineWidth=2;x.stroke();TX(x,r||'',H*.06,W/2,H*.93)},
+  controle(x,W,H,r){x.fillStyle='#121315';x.fillRect(0,0,W,H);x.fillStyle='#3a3d42';x.beginPath();x.arc(W*.62,H*.5,H*.28,0,7);x.fill();x.strokeStyle='#8a8f95';x.lineWidth=2;x.stroke();
+   for(let k=0;k<4;k++){x.fillStyle='#2c2f33';RR(x,W*.08,H*(.14+k*.17),W*.22,H*.12,2);x.fill()}TX(x,r||'',H*.09,W*.62,H*.9)},
+  botao(x,W,H,r,d){x.fillStyle='#1a1b1d';x.fillRect(0,0,W,H);const cx=W/2,cy=H/2,R=Math.min(W,H)*.47;x.fillStyle='#c8cdd2';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+   x.fillStyle='#111';x.beginPath();x.arc(cx,cy,R*.72,0,7);x.fill();
+   if(d>=45){x.fillStyle='#8a8f95';x.fillRect(cx-R*.08,cy-R*.45,R*.16,R*.9)}else{x.fillStyle='#2a2c2f';x.beginPath();x.arc(cx,cy,R*.5,0,7);x.fill()}}};
+ const tex=(w,h,tipo,r)=>{const k=Math.min(3,512/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+  DS[tipo](c.getContext('2d'),c.width,c.height,r,w);return cor(new T.CanvasTexture(c))};
+ const ESC=new T.MeshStandardMaterial({color:0x1b1d20,roughness:.6}),g=new T.Group(),tipos={};g.name='instrumentos do painel de comando interno';
+ for(const q of W_INST){const [cx,cy,cz,ux,uy,uz,vx,vy,vz,nx,ny,nz,w,h,t,tipo,r]=q,N=new T.Vector3(nx,ny,nz),C=new T.Vector3(cx,cy,cz),
+   M=new T.Matrix4().makeBasis(new T.Vector3(ux,uy,uz),new T.Vector3(vx,vy,vz),N);
+  const b=new T.Mesh(new T.BoxGeometry(w/1000,h/1000,t),ESC);b.applyMatrix4(M);b.position.copy(C).addScaledVector(N,-(t/2+.0015));
+  const f=new T.Mesh(new T.PlaneGeometry(w/1000,h/1000),new T.MeshStandardMaterial({map:tex(w,h,tipo,r),roughness:tipo==='tela'?.25:.55,metalness:.05}));
+  f.applyMatrix4(M);f.position.copy(C).addScaledVector(N,-.0012);f.name=(r||tipo)+' '+w+'x'+h;g.add(b,f);tipos[tipo]=(tipos[tipo]||0)+1}
+ g.traverse(o=>{if(o.isMesh){o.receiveShadow=true;o.material.userData.tr=o.material.transparent;
+  o.onBeforeRender=function(){const a=m.material,b=this.material,t=a.transparent||b.userData.tr,op=a.transparent?a.opacity:1;b.clippingPlanes=a.clippingPlanes;
+   if(b.transparent!==t||b.opacity!==op||b.depthWrite!==a.depthWrite){b.transparent=t;b.opacity=op;b.depthWrite=a.depthWrite;b.needsUpdate=true;dirty=true}}}});
+ m.updateWorldMatrix(true,false);g.applyMatrix4(m.matrixWorld.clone().invert());m.add(g);
+ window.__PAINEL={n:W_INST.length,tipos,console:m.userData.name,grupo:g};dirty=true})();
+/* fim PAINEL */
 /* 14/12/2026 RELIGAR COLISÃO: põe o boneco no ponto de piso livre mais perto (até 3 m) */
 function wAjeita(){const z=wFeet;
  for(const [h,dz] of [[.9,.6],[1.9,1.6]])for(const r of [0,.15,.3,.5,.75,1,1.5,2,3]){let best=null;
