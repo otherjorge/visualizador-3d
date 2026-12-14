@@ -794,14 +794,14 @@
     "n": 2740
    },
    {
-    "label": "Escadas e estrados",
-    "n": 141
+    "label": "Escadas, estrados e portas",
+    "n": 198
    }
   ],
-  "pecas": 4448,
-  "bytes": 11748149,
-  "data": "2026-12-14T08:53:08.766168-03:00",
-  "dataTexto": "14/12/2026, 08:53:08"
+  "pecas": 4505,
+  "bytes": 11749927,
+  "data": "2026-12-14T09:10:55.835689-03:00",
+  "dataTexto": "14/12/2026, 09:10:55"
  },
  {
   "slug": "arembepe-duplo-fundo-pm-estrutura-acessorios",
