@@ -201,7 +201,7 @@ if (typeof exports === 'object' && typeof module === 'object') module.exports = 
 else if (typeof define === 'function' && define['amd']) define([], function () { return MeshoptDecoder; });
 else if (typeof exports === 'object') exports['MeshoptDecoder'] = MeshoptDecoder;
 else (typeof self !== 'undefined' ? self : this).MeshoptDecoder = MeshoptDecoder;
-</script></head><body><header><div><div class="eyebrow">Engenharia naval / explorador de modelo</div><h1>AREMBEPE <span style="color:#78919e;font-weight:300">/ forração · convés castelo</span></h1></div><button id="menu" style="display:none" aria-label="Abrir árvore">☰</button><div class="badge">MODELO LOCAL · OFFLINE</div></header><div class="layout"><aside><div class="section"><div class="label">Explorar embarcação</div><input id="search" class="search" placeholder="Buscar peça, conjunto ou disciplina…" aria-label="Buscar componente"><select id="groups" aria-label="Filtrar conjunto"><option value="">Todos os conjuntos</option></select><div class="stats"><div><b id="nvisible">—</b><span>peças visíveis</span></div><div><b id="ntotal">—</b><span>peças carregadas</span></div></div><div class="discs"><div class="label">Disciplinas</div><div id="discs"></div><button id="disccolor" title="Pintar cada disciplina com uma cor única">Cor por disciplina</button></div></div><div id="tree"></div><div class="footer"><button id="notice">Ver informações da extração</button><p>Convés castelo: estrutura (PDM 30/11), estrado, forração (CV_CASTELO_FORRAÇÃO, PDM local) e bottom profile Dongrui FL07/FB03 GERADO para aprovação (ainda não está no modelo). Cotas em vermelho = afastamento do bottom profile até a chapa da estrutura, medido no pé (piso + 50 mm). Toque no número do compartimento (o número azul do desenho) na barra de baixo.<br>Selecione uma peça para explorar.</p></div></aside><main><canvas id="view" aria-label="Visualização tridimensional interativa da montagem"></canvas><div class="toolbar"><button id="fit" title="Enquadrar conjunto visível (F)">Enquadrar</button><button data-camera="iso">Isométrica</button><button data-camera="top">Superior</button><button data-camera="side">Lateral</button><button data-camera="front">Frontal</button><div class="tools-right"><button id="zoomin" aria-label="Aproximar visualização">+</button><button id="zoomout" aria-label="Afastar visualização">−</button><button id="pan" title="Alternar entre girar e mover">Mover</button><button id="edges">Contornos</button><button id="cut">Corte</button><button id="reset">Restaurar</button></div></div><div class="cut" id="cutpanel" hidden><label for="axis">Direção do corte</label><select id="axis"><option value="2">Eixo Z do modelo</option><option value="1">Eixo Y do modelo</option><option value="0">Eixo X do modelo</option></select><input id="slice" type="range" min="0" max="1000" value="1000" aria-label="Posição do corte"><button id="flip" style="font-size:11px">Inverter lado</button></div><div class="status"><strong id="viewtitle">Convés castelo · forração para aprovação</strong><span id="hint">Arraste: girar · Botão direito: mover · Roda: zoom · Clique: selecionar</span></div><div id="detail" hidden></div><div id="loading"><h2>Preparando a embarcação</h2><p>Carregando geometria local…</p><div id="error"></div><noscript><p style="color:#e2ba77;max-width:520px;margin:18px auto 0;line-height:1.6">Esta visualização precisa de JavaScript. No iPhone, a pré-visualização de arquivos (app Arquivos, WhatsApp, E-mail, Teams) não executa JavaScript: abra a página pelo link no Safari.</p></noscript></div></main></div><dialog id="info"><h2>Informações do modelo</h2><div id="infobody"></div><button id="closeinfo">Fechar</button></dialog>
+</script></head><body><header><div><div class="eyebrow">Engenharia naval / explorador de modelo</div><h1>AREMBEPE <span style="color:#78919e;font-weight:300">/ forração · convés castelo</span></h1></div><button id="menu" style="display:none" aria-label="Abrir árvore">☰</button><div class="badge">MODELO LOCAL · OFFLINE</div></header><div class="layout"><aside><div class="section"><div class="label">Explorar embarcação</div><input id="search" class="search" placeholder="Buscar peça, conjunto ou disciplina…" aria-label="Buscar componente"><select id="groups" aria-label="Filtrar conjunto"><option value="">Todos os conjuntos</option></select><div class="stats"><div><b id="nvisible">—</b><span>peças visíveis</span></div><div><b id="ntotal">—</b><span>peças carregadas</span></div></div><div class="discs"><div class="label">Disciplinas</div><div id="discs"></div><button id="disccolor" title="Pintar cada disciplina com uma cor única">Cor por disciplina</button></div></div><div id="tree"></div><div class="footer"><button id="notice">Ver informações da extração</button><p>Atualizado em 14/12/2026.<br>Convés castelo: estrutura (PDM 30/11), estrado, forração (CV_CASTELO_FORRAÇÃO, PDM local) e bottom profile Dongrui FL07/FB03 GERADO para aprovação (ainda não está no modelo). Cotas em vermelho = afastamento do bottom profile até a chapa da estrutura, medido no pé (piso + 50 mm). Toque no número do compartimento (o número azul do desenho) na barra de baixo.<br>Selecione uma peça para explorar.</p></div></aside><main><canvas id="view" aria-label="Visualização tridimensional interativa da montagem"></canvas><div class="toolbar"><button id="fit" title="Enquadrar conjunto visível (F)">Enquadrar</button><button data-camera="iso">Isométrica</button><button data-camera="top">Superior</button><button data-camera="side">Lateral</button><button data-camera="front">Frontal</button><div class="tools-right"><button id="zoomin" aria-label="Aproximar visualização">+</button><button id="zoomout" aria-label="Afastar visualização">−</button><button id="pan" title="Alternar entre girar e mover">Mover</button><button id="edges">Contornos</button><button id="cut">Corte</button><button id="reset">Restaurar</button></div></div><div class="cut" id="cutpanel" hidden><label for="axis">Direção do corte</label><select id="axis"><option value="2">Eixo Z do modelo</option><option value="1">Eixo Y do modelo</option><option value="0">Eixo X do modelo</option></select><input id="slice" type="range" min="0" max="1000" value="1000" aria-label="Posição do corte"><button id="flip" style="font-size:11px">Inverter lado</button></div><div class="status"><strong id="viewtitle">Convés castelo · forração para aprovação</strong><span id="hint">Arraste: girar · Botão direito: mover · Roda: zoom · Clique: selecionar</span></div><div id="detail" hidden></div><div id="loading"><h2>Preparando a embarcação</h2><p>Carregando geometria local…</p><div id="error"></div><noscript><p style="color:#e2ba77;max-width:520px;margin:18px auto 0;line-height:1.6">Esta visualização precisa de JavaScript. No iPhone, a pré-visualização de arquivos (app Arquivos, WhatsApp, E-mail, Teams) não executa JavaScript: abra a página pelo link no Safari.</p></noscript></div></main></div><dialog id="info"><h2>Informações do modelo</h2><div id="infobody"></div><button id="closeinfo">Fechar</button></dialog>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -333,7 +333,7 @@ function rebuildCaps(){
 
 async function init(){
  setLoad('Lendo dados do modelo…');await tick();
- renderer=new THREE.WebGLRenderer({canvas:$('#view'),antialias:!PHONE,alpha:true});$('#view').addEventListener('webglcontextlost',e=>{e.preventDefault();showError(Error('O aparelho ficou sem memória gráfica para este modelo. Desligue disciplinas, feche outras abas e recarregue a página.'))});renderer.setPixelRatio(Math.min(devicePixelRatio,PHONE?1.5:2));renderer.localClippingEnabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer=new THREE.WebGLRenderer({canvas:$('#view'),antialias:true,alpha:true});$('#view').addEventListener('webglcontextlost',e=>{e.preventDefault();showError(Error('O aparelho ficou sem memória gráfica para este modelo. Desligue disciplinas, feche outras abas e recarregue a página.'))});renderer.setPixelRatio(Math.min(devicePixelRatio,PHONE?1.5:2));renderer.localClippingEnabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(42,1,.01,10000);camera.up.set(0,0,1);scene.add(new THREE.HemisphereLight(0xffffff,0x5d6670,1.05));const key=new THREE.DirectionalLight(0xffffff,1.9),kt=new THREE.Object3D();key.position.set(-.35,.55,1);kt.position.set(0,0,-1);camera.add(key);camera.add(kt);key.target=kt;scene.add(camera);const fill=new THREE.DirectionalLight(0xffffff,.45);fill.position.set(-20,40,30);scene.add(fill);root=new THREE.Group();scene.add(root);
  const box=$('#discs');
  discs=Array.from(document.querySelectorAll('script.disc')).map(el=>{const d={el,key:el.dataset.k,label:el.dataset.label,n:+el.dataset.n,tri:+el.dataset.tri};
@@ -401,7 +401,7 @@ function select(id){dirty=true;if(selection!==null){const old=meshList[selection
 function updateCut(){dirty=true;window.__sd=true;capsDirty=true;const axis=Number($('#axis').value),v=Number($('#slice').value)/1000,min=fullBox.min.getComponent(axis),max=fullBox.max.getComponent(axis),pos=min+(max-min)*v;clipPlane.normal.set(0,0,0);clipPlane.normal.setComponent(axis,-clipSign);clipPlane.constant=pos*clipSign;for(const m of meshList){m.material.clippingPlanes=clipOn?[clipPlane]:[];m.material.needsUpdate=true;if(m.userData.edge)m.userData.edge.material.clippingPlanes=clipOn?[clipPlane]:[]}}
 function setup(){let drag=null;const canvas=$('#view');canvas.oncontextmenu=e=>e.preventDefault();const pts=new Map();let pinch=null;const two=()=>{const[a,b]=pts.values();return{d:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2}};const panBy=(dx,dy)=>{const right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1),factor=radius*.0017;orbitTarget.addScaledVector(right,-dx*factor).addScaledVector(up,dy*factor)};
  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size>=2){drag=null;pinch=pts.size===2?two():null;return}drag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,button:e.button,shift:e.shiftKey,moved:false}});canvas.addEventListener('pointermove',e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&pts.size===2){const p=two();if(p.d>0)radius=Math.max(.02,Math.min(100000,radius*pinch.d/p.d));panBy(p.x-pinch.x,p.y-pinch.y);pinch=p;updateCamera();return}if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>4)drag.moved=true;if(panMode||drag.button===2||drag.button===1||drag.shift)panBy(dx,dy);else{yaw-=dx*.007;pitch=Math.max(-1.565,Math.min(1.565,pitch+dy*.007))}drag.x=e.clientX;drag.y=e.clientY;updateCamera()});canvas.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(pinch||pts.size){if(pts.size<2)pinch=null;drag=null;return}if(drag&&!drag.moved&&drag.button===0){const rect=canvas.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(meshList.filter(m=>m.visible),false).filter(h=>!clipOn||clipPlane.distanceToPoint(h.point)>=0);measureOn?measureHit(hits[0]):select(hits.length?hits[0].object.userData.id:null)}drag=null});canvas.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;drag=null});if(matchMedia('(pointer:coarse)').matches)$('#hint').textContent='1 dedo: girar · 2 dedos: zoom e mover · Toque: selecionar';canvas.addEventListener('wheel',e=>{e.preventDefault();radius=Math.max(.02,Math.min(100000,radius*Math.exp(e.deltaY*.001)));updateCamera()},{passive:false});canvas.addEventListener('dblclick',()=>{if(!measureOn&&selection!==null)fit(meshList[selection].geometry.boundingBox.clone().applyMatrix4(meshList[selection].matrixWorld))});
- $('#fit').onclick=()=>fit();$('#zoomin').onclick=()=>{radius=Math.max(.02,radius*.75);updateCamera()};$('#zoomout').onclick=()=>{radius=Math.min(100000,radius/0.75);updateCamera()};$('#pan').onclick=()=>{panMode=!panMode;$('#pan').classList.toggle('on',panMode)};document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>{const mode=b.dataset.camera;if(mode==='top'){pitch=1.565;yaw=-Math.PI/2}else if(mode==='side'){pitch=0;yaw=-Math.PI/2}else if(mode==='front'){pitch=0;yaw=0}else{pitch=.75;yaw=-.8}updateCamera()});$('#search').addEventListener('input',e=>{filterText=e.target.value.trim().toLocaleLowerCase('pt-BR');applyFilters()});$('#groups').onchange=e=>{filterGroup=e.target.value;isolated=null;applyFilters();fit()};$('#reset').onclick=()=>{clearMeasures();hidden.clear();isolated=null;filterText=filterGroup='';$('#search').value=$('#groups').value='';clipOn=false;$('#cutpanel').hidden=true;$('#cut').classList.remove('on');updateCut();select(null);applyFilters();yaw=-.8;pitch=.75;fit()};$('#edges').onclick=()=>{dirty=true;edgeOn=!edgeOn;$('#edges').classList.toggle('on',edgeOn);for(const m of meshList){if(!m.userData.edge&&edgeOn){const line=new THREE.LineSegments((m.geometry.userData.edgeGeometry||(m.geometry.userData.edgeGeometry=new THREE.EdgesGeometry(m.geometry,32))),new THREE.LineBasicMaterial({color:0x19333f,transparent:true,opacity:.38,clippingPlanes:clipOn?[clipPlane]:[]}));m.add(line);m.userData.edge=line}if(m.userData.edge)m.userData.edge.visible=edgeOn}};$('#cut').onclick=()=>{clipOn=!clipOn;$('#cutpanel').hidden=!clipOn;$('#cut').classList.toggle('on',clipOn);updateCut()};$('#slice').oninput=updateCut;$('#axis').onchange=updateCut;$('#flip').onclick=()=>{clipSign*=-1;updateCut()};$('#notice').onclick=()=>{const d=$('#info');d.showModal?d.showModal():d.setAttribute('open','')};$('#closeinfo').onclick=()=>{const d=$('#info');d.close?d.close():d.removeAttribute('open')};$('#menu').onclick=()=>document.body.classList.toggle('menu');window.addEventListener('resize',resize);document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key.toLowerCase()==='f')fit();if(e.key==='Escape')select(null)});
+ $('#fit').onclick=()=>fit();$('#zoomin').onclick=()=>{radius=Math.max(.02,radius*.75);updateCamera()};$('#zoomout').onclick=()=>{radius=Math.min(100000,radius/0.75);updateCamera()};$('#pan').onclick=()=>{panMode=!panMode;$('#pan').classList.toggle('on',panMode)};document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>{const mode=b.dataset.camera;if(mode==='top'){pitch=1.565;yaw=-Math.PI/2}else if(mode==='side'){pitch=0;yaw=-Math.PI/2}else if(mode==='front'){pitch=0;yaw=0}else{pitch=.75;yaw=-.8}updateCamera()});$('#search').addEventListener('input',e=>{filterText=e.target.value.trim().toLocaleLowerCase('pt-BR');applyFilters()});$('#groups').onchange=e=>{filterGroup=e.target.value;isolated=null;applyFilters();fit()};$('#reset').onclick=()=>{clearMeasures();hidden.clear();isolated=null;filterText=filterGroup='';$('#search').value=$('#groups').value='';clipOn=false;$('#cutpanel').hidden=true;$('#cut').classList.remove('on');updateCut();select(null);applyFilters();yaw=-.8;pitch=.75;fit()};$('#edges').onclick=()=>edgeToggle();$('#cut').onclick=()=>{clipOn=!clipOn;$('#cutpanel').hidden=!clipOn;$('#cut').classList.toggle('on',clipOn);updateCut()};$('#slice').oninput=updateCut;$('#axis').onchange=updateCut;$('#flip').onclick=()=>{clipSign*=-1;updateCut()};$('#notice').onclick=()=>{const d=$('#info');d.showModal?d.showModal():d.setAttribute('open','')};$('#closeinfo').onclick=()=>{const d=$('#info');d.close?d.close():d.removeAttribute('open')};$('#menu').onclick=()=>document.body.classList.toggle('menu');window.addEventListener('resize',resize);document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key.toLowerCase()==='f')fit();if(e.key==='Escape')select(null)});
 }
 let measureOn=false,measureStart=null,measureObjects=[],measureRows=[];
 /* ===== Medir v3 (10/12/2026) — estilo "Avaliar > Medir" do SolidWorks =====
@@ -987,14 +987,42 @@ function wBlocked(x,y,z,vx,vy,len){
  }
  return false;
 }
+/* 14/12/2026 MOVIMENTO v3: desliza pela normal da parede, desvia ±40°, passa fresta de piso <=0,3 m, degrau 0,56 m e sai de dentro de peça */
+function wHitN(x,y,z,dx,dy,len){
+ wNear(x,y);const px=-dy,py=dx;let b=null;
+ for(const h of [.5,1.1])for(const off of [0,.12,-.12]){wRay.set(new THREE.Vector3(x+px*off,y+py*off,z+h),new THREE.Vector3(dx,dy,0));wRay.near=0;wRay.far=len+W_R;
+  const hs=wRay.intersectObjects(wNB,false);if(hs.length&&(!b||hs[0].distance<b.distance))b=hs[0]}
+ if(!b||!b.face)return null;const n=b.face.normal.clone().transformDirection(b.object.matrixWorld);n.z=0;const l=Math.hypot(n.x,n.y);if(l<.2)return null;
+ n.x/=l;n.y/=l;if(n.x*dx+n.y*dy>0){n.x=-n.x;n.y=-n.y}return n}
 function wStep(mx,my){
  // tenta mover; devolve true se andou
  const z=wFeet;
- if(!wCol){wX+=mx;wY+=my;const f=wFloor(wX,wY,z+1.2);if(f!==null)wFeet+=(f-wFeet)*.6;return true}
- const ok=(ax,ay)=>{if(Math.abs(ax)+Math.abs(ay)<1e-9)return null;if(wBlocked(wX,wY,z,ax,ay,Math.hypot(ax,ay)))return null;const f=wFloor(wX+ax,wY+ay,z+W_STEP+.05);if(f===null||Math.abs(f-z)>W_STEP)return null;return {x:wX+ax,y:wY+ay,f}};
- let r=ok(mx,my);if(!r)r=ok(mx,0)||ok(0,my);
+ if(!wCol){wX+=mx;wY+=my;const f=wFloor(wX,wY,z+W_STEP+.1);if(f!==null&&f!==wVF&&Math.abs(f-z)<=W_STEP+.06)wFeet+=(f-wFeet)*.6;return true}
+ const WS=W_STEP+.06,ok=(ax,ay,livre)=>{const L=Math.hypot(ax,ay);if(L<1e-9)return null;if(!livre&&wBlocked(wX,wY,z,ax,ay,L))return null;
+  let f=wFloor(wX+ax,wY+ay,z+WS+.05);
+  if(f===null||Math.abs(f-z)>WS){let fr=false;
+   if(f===null)for(const d of [.12,.22,.32]){const g=wFloor(wX+ax/L*d,wY+ay/L*d,z+.3);if(g!==null&&g!==wVF&&Math.abs(g-z)<.08){fr=true;break}}
+   if(!fr)return null;f=z}
+  return {x:wX+ax,y:wY+ay,f}};
+ let r=ok(mx,my);
+ if(!r){const L=Math.hypot(mx,my),n=wHitN(wX,wY,z,mx/L,my/L,L);if(n){const d=mx*n.x+my*n.y;if(d<0)r=ok(mx-d*n.x,my-d*n.y)}}
+ if(!r)for(const a of [.35,-.35,.7,-.7]){const c=Math.cos(a),s=Math.sin(a);r=ok((mx*c-my*s)*c,(mx*s+my*c)*c);if(r)break}
+ if(!r)r=ok(mx,0)||ok(0,my);
+ // preso dentro de peça (cercado por todos os lados a menos de 5 cm): deixa sair andando, só com o piso
+ if(!r){let b=0;for(let j=0;j<8;j++){const a=j*Math.PI/4;if(wBlocked(wX,wY,z,Math.cos(a),Math.sin(a),.05))b++}if(b>=7)r=ok(mx,my,true)}
  if(!r)return false;wX=r.x;wY=r.y;wFeet+=(r.f-wFeet)*.6;return true;
 }
+/* fim MOVIMENTO v3 */
+/* 14/12/2026 RELIGAR COLISÃO: põe o boneco no ponto de piso livre mais perto (até 3 m) */
+function wAjeita(){const z=wFeet;
+ for(const [h,dz] of [[.9,.6],[1.9,1.6]])for(const r of [0,.15,.3,.5,.75,1,1.5,2,3]){let best=null;
+  for(let k=0;k<(r?16:1);k++){const a=k*Math.PI/8,x=wX+r*Math.cos(a),y=wY+r*Math.sin(a);
+   {const f=wFloor(x,y,z+h);if(f===null||f===wVF||Math.abs(f-z)>dz)continue;
+    let b=0;for(let j=0;j<8;j++){const q=j*Math.PI/4;if(wBlocked(x,y,f,Math.cos(q),Math.sin(q),.05))b++}
+    if(b>2)continue;const c=Math.abs(f-z);if(!best||c<best.c)best={x,y,f,c}}}
+  if(best){wX=best.x;wY=best.y;wFeet=best.f;if(typeof wCam==='function')wCam();dirty=true;return true}}
+ return false}
+/* fim RELIGAR COLISÃO */
 function wTick(dtO){
  if(!walk)return;
  const now=performance.now(),dt=(typeof dtO==='number')?dtO:Math.min(.1,(now-(wLast||now))/1000);wLast=now;
@@ -1093,11 +1121,11 @@ function wEnter(){
  if(walk)return;
  if(measureOn)document.querySelector('#measure').click();
  walk=true;window.__walk=true;wRefresh();wFov=camera.fov;camera.fov=72;wKeys={};wJoy={x:0,y:0};wLast=0;
- wSpawn();wLights(true);if(typeof REAL_SUN!=='undefined'&&REAL_SUN){wSave={sun:REAL_SUN.intensity,exp:renderer.toneMappingExposure};REAL_SUN.intensity=.6;renderer.toneMappingExposure=.7}wUI.style.display='';wBtn.classList.add('on');wBtn.textContent='Sair do Caminhar';document.querySelector('#view').style.cursor='grab';wCam();
+ wSpawn();wLights(true);if(typeof PHONE!=='undefined'&&PHONE){renderer.setPixelRatio(Math.min(devicePixelRatio,2));dirty=true}if(typeof REAL_SUN!=='undefined'&&REAL_SUN){wSave={sun:REAL_SUN.intensity,exp:renderer.toneMappingExposure};REAL_SUN.intensity=.6;renderer.toneMappingExposure=.7}wUI.style.display='';wBtn.classList.add('on');wBtn.textContent='Sair do Caminhar';document.querySelector('#view').style.cursor='grab';wCam();
 }
 function wExit(){
  if(!walk)return;
- walk=false;window.__walk=false;wLights(false);if(wSave){REAL_SUN.intensity=wSave.sun;renderer.toneMappingExposure=wSave.exp;wSave=null}camera.fov=wFov;wUI.style.display='none';wBtn.classList.remove('on');wBtn.textContent='Caminhar';document.querySelector('#view').style.cursor='';wKeys={};wJoy={x:0,y:0};wDrag=null;
+ walk=false;window.__walk=false;wLights(false);if(typeof PHONE!=='undefined'&&PHONE)renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));if(wSave){REAL_SUN.intensity=wSave.sun;renderer.toneMappingExposure=wSave.exp;wSave=null}camera.fov=wFov;wUI.style.display='none';wBtn.classList.remove('on');wBtn.textContent='Caminhar';document.querySelector('#view').style.cursor='';wKeys={};wJoy={x:0,y:0};wDrag=null;
  updateCamera();window.__sd=true;dirty=true;
 }
 /* Projeção de giro de porta: a casca curva (vertical, com normais em várias direções, grande) é separada da peça e vira fantasma;
@@ -1153,7 +1181,7 @@ function setupWalk(){
  main.append(wUI);
  const wl=document.createElement('div');wl.textContent='Entrando na sala…';wl.style.cssText='display:none;position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:#0b1a20f2;border:1px solid #3b665b;border-radius:10px;padding:12px 18px;color:#dbeae6;font:600 14px sans-serif;z-index:6;pointer-events:none';main.append(wl);
  const raf2=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
- wUI.querySelector('#wexit').onclick=wExit;{const cb=wUI.querySelector('#wcol');cb.onclick=()=>{wCol=!wCol;cb.textContent='Colisão: '+(wCol?'ligada':'desligada');cb.classList.toggle('on',!wCol)}};wBtn.onclick=()=>{if(walk){wExit();return}wl.style.display='';raf2(()=>{wEnter();raf2(()=>{wl.style.display='none'})})};
+ wUI.querySelector('#wexit').onclick=wExit;{const cb=wUI.querySelector('#wcol');cb.onclick=()=>{wCol=!wCol;if(wCol)wAjeita();cb.textContent='Colisão: '+(wCol?'ligada':'desligada');cb.classList.toggle('on',!wCol)}};wBtn.onclick=()=>{if(walk){wExit();return}wl.style.display='';raf2(()=>{wEnter();raf2(()=>{wl.style.display='none'})})};
  // joystick (celular)
  const joy=wUI.querySelector('#wjoy');
  if(joy){const kn=joy.querySelector('#wknob');let jid=null;
@@ -1178,9 +1206,49 @@ function setupWalk(){
  window.addEventListener('blur',()=>{wKeys={}});
  // outros botões da barra tiram do modo Caminhar antes de agir
  document.querySelector('.toolbar').addEventListener('click',e=>{const b=e.target.closest('button');if(walk&&b&&(b.id==='measure'||b.id==='fit'||b.id==='reset'||b.hasAttribute('data-camera')))wExit()},true);
- window.__W={tick:wTick,enter:wEnter,exit:wExit,col(v){wCol=v},run:(a)=>wRun(wX,wY,wFeet,a),info:()=>wInfo,set(x,y,yaw,pitch){wX=x;wY=y;wYaw=yaw;wPitch=pitch;const f=wFloor(x,y,wFeet+.8);if(f!==null)wFeet=f;wCam()},state:()=>({x:wX,y:wY,feet:wFeet,yaw:wYaw,pitch:wPitch,ground:wGround.length,block:wBlock.length,lights:wPL.length})};
+ window.__W={tick:wTick,enter:wEnter,exit:wExit,col(v){wCol=v;if(v)wAjeita()},run:(a)=>wRun(wX,wY,wFeet,a),info:()=>wInfo,set(x,y,yaw,pitch){wX=x;wY=y;wYaw=yaw;wPitch=pitch;const f=wFloor(x,y,wFeet+.8);if(f!==null)wFeet=f;wCam()},state:()=>({x:wX,y:wY,feet:wFeet,yaw:wYaw,pitch:wPitch,ground:wGround.length,block:wBlock.length,lights:wPL.length})};
 }
 
+/* 14/12/2026 CONTORNOS RÁPIDOS: aos poucos, perto da câmera primeiro, chave numérica, 1 material */
+let edgeMat=null,edgeFila=null,edgeAnd=false,edgeTot=0;
+function edgeGeoRapida(g){
+ const P=g.attributes.position,I=g.index,N=P.count,nt=Math.floor((I?I.count:N)/3),vid=new Int32Array(N),mp=new Map();let nv=0;
+ for(let i=0;i<N;i++){const k=((Math.round(P.getX(i)*1000)+100000)*200001+(Math.round(P.getY(i)*1000)+100000))*200001+(Math.round(P.getZ(i)*1000)+100000);
+  let v=mp.get(k);if(v===undefined){v=nv++;mp.set(k,v)}vid[i]=v}
+ const nrm=new Float32Array(nt*3),em=new Map(),out=[],cs=Math.cos(32*Math.PI/180),ix=k=>I?I.getX(k):k;
+ const put=(a,b)=>{out.push(P.getX(a),P.getY(a),P.getZ(a),P.getX(b),P.getY(b),P.getZ(b))};
+ for(let t=0;t<nt;t++){const a=ix(3*t),b=ix(3*t+1),c=ix(3*t+2),va=vid[a],vb=vid[b],vc=vid[c];if(va===vb||vb===vc||va===vc)continue;
+  const ux=P.getX(b)-P.getX(a),uy=P.getY(b)-P.getY(a),uz=P.getZ(b)-P.getZ(a),wx=P.getX(c)-P.getX(a),wy=P.getY(c)-P.getY(a),wz=P.getZ(c)-P.getZ(a);
+  let nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;const l=Math.hypot(nx,ny,nz)||1;nrm[3*t]=nx/l;nrm[3*t+1]=ny/l;nrm[3*t+2]=nz/l;
+  const vs=[va,vb,vc],ps=[a,b,c];
+  for(let e=0;e<3;e++){const p=vs[e],q=vs[(e+1)%3],key=p<q?p*nv+q:q*nv+p,o=em.get(key);
+   if(o===undefined){em.set(key,t*3+e);continue}
+   em.delete(key);const s=Math.floor(o/3);if(nrm[3*t]*nrm[3*s]+nrm[3*t+1]*nrm[3*s+1]+nrm[3*t+2]*nrm[3*s+2]<=cs)put(ps[e],ps[(e+1)%3])}}
+ for(const o of em.values()){const t=Math.floor(o/3),e=o%3,a=ix(3*t+e),b=ix(3*t+(e+1)%3);put(a,b)}
+ const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.Float32BufferAttribute(out,3));return eg}
+function edgeFaz(m){if(m.userData.edge)return;const g=m.geometry;
+ const eg=g.userData.edgeGeometry||(g.userData.edgeGeometry=edgeGeoRapida(g));
+ if(!edgeMat)edgeMat=new THREE.LineBasicMaterial({color:0x19333f,transparent:true,opacity:.38});
+ edgeMat.clippingPlanes=clipOn?[clipPlane]:[];const line=new THREE.LineSegments(eg,edgeMat);line.raycast=()=>{};line.visible=edgeOn;m.add(line);m.userData.edge=line}
+function edgeMontaFila(){const c=camera.position,d=m=>{if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();
+  const s=m.geometry.boundingSphere.center.clone().applyMatrix4(m.matrixWorld);return s.distanceToSquared(c)};
+ edgeFila=meshList.filter(m=>!m.userData.edge).map(m=>[d(m)-(m.visible?0:1e9)*-1,m]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);edgeTot=edgeFila.length}
+function edgeBotao(){const b=$('#edges');if(!b)return;const f=edgeFila?edgeFila.length:0;b.textContent=(edgeOn&&f)?'Contornos '+Math.round(100*(1-f/Math.max(1,edgeTot)))+'%':'Contornos'}
+function edgeBomba(orc,ocioso){if(!edgeFila||!edgeFila.length){edgeAnd=false;edgeBotao();return}
+ const t0=performance.now();let n=0;while(edgeFila.length&&performance.now()-t0<orc){edgeFaz(edgeFila.shift());n++}
+ if(n&&edgeOn)dirty=true;edgeBotao();
+ if(!edgeFila.length){edgeAnd=false;edgeBotao();return}
+ if(edgeOn)requestAnimationFrame(()=>edgeBomba(14,false));
+ else if(ocioso)(window.requestIdleCallback?requestIdleCallback(dl=>edgeBomba(Math.max(4,Math.min(12,dl.timeRemaining())),true),{timeout:500}):setTimeout(()=>edgeBomba(6,true),60));
+ else edgeAnd=false}
+function edgeToggle(){dirty=true;edgeOn=!edgeOn;$('#edges').classList.toggle('on',edgeOn);
+ for(const m of meshList)if(m.userData.edge)m.userData.edge.visible=edgeOn;
+ if(edgeOn){edgeMontaFila();edgeAnd=true;requestAnimationFrame(()=>edgeBomba(14,false))}else edgeBotao()}
+/* no computador: calcula em segundo plano depois de abrir (o clique já acha pronto) */
+if(!(navigator.maxTouchPoints>0))setTimeout(function esp(){if(typeof meshList==='undefined'||!meshList.length||window.VIEWER_READY!==true)return setTimeout(esp,1500);
+ if(!edgeFila){edgeMontaFila();edgeAnd=true;edgeBomba(6,true)}},4000);
+window.__edgeFila=()=>edgeFila?edgeFila.length:-1;
+/* fim CONTORNOS RÁPIDOS */
 init().catch(showError);
 </script>
 <style>
