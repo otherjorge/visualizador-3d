@@ -201,7 +201,7 @@ if (typeof exports === 'object' && typeof module === 'object') module.exports = 
 else if (typeof define === 'function' && define['amd']) define([], function () { return MeshoptDecoder; });
 else if (typeof exports === 'object') exports['MeshoptDecoder'] = MeshoptDecoder;
 else (typeof self !== 'undefined' ? self : this).MeshoptDecoder = MeshoptDecoder;
-</script></head><body><header><div><div class="eyebrow">Engenharia naval / explorador de modelo</div><h1>FRATERNIDADE <span style="color:#78919e;font-weight:300">/ 3D e esquemas de bateria</span></h1></div><button id="menu" style="display:none" aria-label="Abrir árvore">☰</button><div class="badge">MODELO LOCAL · OFFLINE</div></header><div class="layout"><aside><div class="section"><div class="label">Explorar modelo</div><input id="search" class="search" placeholder="Buscar peça, conjunto ou disciplina…" aria-label="Buscar componente"><select id="groups" aria-label="Filtrar conjunto"><option value="">Todos os conjuntos</option></select><div class="stats"><div><b id="nvisible">—</b><span>peças visíveis</span></div><div><b id="ntotal">—</b><span>peças carregadas</span></div></div><div class="discs"><div class="label">Disciplinas</div><div id="discs"></div><button id="disccolor" title="Pintar cada disciplina com uma cor única">Cor por disciplina</button></div></div><div id="tree"></div><div class="footer"><button id="notice">Ver informações da extração</button><p>Atualizado em 14/12/2026.<br>Por disciplina · nomes originais do arquivo.<br>Selecione uma peça para explorar.</p></div></aside><main><canvas id="view" aria-label="Visualização tridimensional interativa da montagem"></canvas><div class="toolbar"><button id="fit" title="Enquadrar conjunto visível (F)">Enquadrar</button><button data-camera="iso">Isométrica</button><button data-camera="top">Superior</button><button data-camera="side">Lateral</button><button data-camera="front">Frontal</button><div class="tools-right"><button id="zoomin" aria-label="Aproximar visualização">+</button><button id="zoomout" aria-label="Afastar visualização">−</button><button id="pan" title="Alternar entre girar e mover">Mover</button><button id="edges">Contornos</button><button id="cut">Corte</button><button id="reset">Restaurar</button></div></div><div class="cut" id="cutpanel" hidden><label for="axis">Direção do corte</label><select id="axis"><option value="2">Eixo Z do modelo</option><option value="1">Eixo Y do modelo</option><option value="0">Eixo X do modelo</option></select><input id="slice" type="range" min="0" max="1000" value="1000" aria-label="Posição do corte"><button id="flip" style="font-size:11px">Inverter lado</button></div><div class="status"><strong id="viewtitle">Modelo completo · disciplinas ligadas</strong><span id="hint">Arraste: girar · Botão direito: mover · Roda: zoom · Clique: selecionar</span></div><div id="detail" hidden></div><div id="loading"><h2>Preparando o modelo</h2><p>Carregando geometria local…</p><div id="error"></div><noscript><p style="color:#e2ba77;max-width:520px;margin:18px auto 0;line-height:1.6">Esta visualização precisa de JavaScript. No iPhone, a pré-visualização de arquivos (app Arquivos, WhatsApp, E-mail, Teams) não executa JavaScript: abra a página pelo link no Safari.</p></noscript></div></main></div><dialog id="info"><h2>Informações do modelo</h2><div id="infobody"></div><button id="closeinfo">Fechar</button></dialog>
+</script></head><body><header><div><div class="eyebrow">Engenharia naval / explorador de modelo</div><h1>FRATERNIDADE <span style="color:#78919e;font-weight:300">/ 3D e esquemas de bateria</span></h1></div><button id="menu" style="display:none" aria-label="Abrir árvore">☰</button><div class="badge">MODELO LOCAL · OFFLINE</div></header><div class="layout"><aside><div class="section"><div class="label">Explorar modelo</div><input id="search" class="search" placeholder="Buscar peça, conjunto ou disciplina…" aria-label="Buscar componente"><select id="groups" aria-label="Filtrar conjunto"><option value="">Todos os conjuntos</option></select><div class="stats"><div><b id="nvisible">—</b><span>peças visíveis</span></div><div><b id="ntotal">—</b><span>peças carregadas</span></div></div><div class="discs"><div class="label">Disciplinas</div><div id="discs"></div><button id="disccolor" title="Pintar cada disciplina com uma cor única">Cor por disciplina</button></div></div><div id="tree"></div><div class="footer"><button id="notice">Ver informações da extração</button><p>Atualizado em 15/12/2026.<br>Por disciplina · nomes originais do arquivo.<br>Selecione uma peça para explorar.</p></div></aside><main><canvas id="view" aria-label="Visualização tridimensional interativa da montagem"></canvas><div class="toolbar"><button id="fit" title="Enquadrar conjunto visível (F)">Enquadrar</button><button data-camera="iso">Isométrica</button><button data-camera="top">Superior</button><button data-camera="side">Lateral</button><button data-camera="front">Frontal</button><div class="tools-right"><button id="zoomin" aria-label="Aproximar visualização">+</button><button id="zoomout" aria-label="Afastar visualização">−</button><button id="pan" title="Alternar entre girar e mover">Mover</button><button id="edges">Contornos</button><button id="cut">Corte</button><button id="reset">Restaurar</button></div></div><div class="cut" id="cutpanel" hidden><label for="axis">Direção do corte</label><select id="axis"><option value="2">Eixo Z do modelo</option><option value="1">Eixo Y do modelo</option><option value="0">Eixo X do modelo</option></select><input id="slice" type="range" min="0" max="1000" value="1000" aria-label="Posição do corte"><button id="flip" style="font-size:11px">Inverter lado</button></div><div class="status"><strong id="viewtitle">Modelo completo · disciplinas ligadas</strong><span id="hint">Arraste: girar · Botão direito: mover · Roda: zoom · Clique: selecionar</span></div><div id="detail" hidden></div><div id="loading"><h2>Preparando o modelo</h2><p>Carregando geometria local…</p><div id="error"></div><noscript><p style="color:#e2ba77;max-width:520px;margin:18px auto 0;line-height:1.6">Esta visualização precisa de JavaScript. No iPhone, a pré-visualização de arquivos (app Arquivos, WhatsApp, E-mail, Teams) não executa JavaScript: abra a página pelo link no Safari.</p></noscript></div></main></div><dialog id="info"><h2>Informações do modelo</h2><div id="infobody"></div><button id="closeinfo">Fechar</button></dialog>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -1204,6 +1204,30 @@ const W_INST=/*PAINEL*/[[-1.555,-0.1475,-0.4865,0,-1,0,0,0,1,-1,0,0,470,180,0.01
  m.updateWorldMatrix(true,false);g.applyMatrix4(m.matrixWorld.clone().invert());m.add(g);
  window.__PAINEL={n:W_INST.length,tipos,console:m.userData.name,grupo:g};dirty=true})();
 /* fim PAINEL */
+/* 15/12/2026 IR PARA + OLHO SUAVE (só nesta página; Jorge: "pode melhorar aindaaa"). Pontos tirados da rota a pé
+   (piso real): [nome, x, y, pé (null = piso do convés), rumo, inclinação]. p9t_melhorias.py */
+const W_IR=/*IRPARA*/[['Convés (popa)',-5.376,-2.536,-0.439,0,0],['Entrada da casaria',-4.95,-0.62,null,0,-0.35],
+ ['Leme (painel interno)',-2.75,0.12,-1.40,0,-0.25],['Salão de ré',-6.19,0.10,-2.79,0,-0.05],['Cozinha',-3.25,1.95,-2.94,Math.PI,-0.10],
+ ['Salão de vante',1.73,0.95,-2.79,Math.PI,-0.05],['Proa',3.79,0.67,-2.59,0,-0.05]];
+let wEs=null,wEt=0;
+function wIr(i){const q=W_IR[i];if(!q||!walk)return false;wCol=true;const cb=wUI&&wUI.querySelector('#wcol');if(cb)cb.textContent='Colisão: ligada';
+ wX=q[1];wY=q[2];wNC=null;const f=(q[3]!==null)?q[3]:wFloor(q[1],q[2],.5);wFeet=(f===null||f===wVF)?wFeet:f;wYaw=q[4];wPitch=q[5];wEs=null;wCam();return true}
+(function wIrIni(){if(typeof wUI==='undefined'||!wUI||!wUI.querySelector('#wcol'))return setTimeout(wIrIni,300);
+ const sl=document.createElement('select');sl.id='wir';sl.title='Ir direto para um ambiente do barco';
+ sl.style.cssText='position:absolute;bottom:208px;right:14px;pointer-events:auto;background:#10252e;color:#dbeae6;border:1px solid #3b665b;border-radius:8px;padding:7px 10px;font:600 12.5px \'Segoe UI\',sans-serif;max-width:190px';
+ sl.innerHTML='<option value="">Ir para…</option>'+W_IR.map((q,i)=>'<option value="'+i+'">'+q[0]+'</option>').join('');
+ sl.onchange=()=>{if(sl.value!=='')wIr(+sl.value);sl.value='';sl.blur()};
+ wUI.append(sl);
+ /* embrulhos aqui: o window.__walkTick é definido depois deste bloco */
+ {const c1=wCam;wCam=function(){c1();if(!walk||wEs===null)return;const a=camera.position.z;let z=Math.min(wEs,a+.04);
+   if(z>a&&wTetoEnt(wX,wY)<9)z=a;z=Math.max(z,wFeet+.3);if(Math.abs(z-a)<1e-4)return;
+   const cp=Math.cos(wPitch);camera.position.z=z;camera.lookAt(camera.position.x+cp*Math.cos(wYaw),camera.position.y+cp*Math.sin(wYaw),z+Math.sin(wPitch));dirty=true}}
+ {const t0=window.__walkTick;window.__walkTick=function(d){t0(d);if(!walk){wEs=null;return}
+   const now=performance.now(),dt=Math.min(.1,Math.max(0,(now-(wEt||now))/1000));wEt=now;const a=wEye().z;
+   if(wEs===null||Math.abs(a-wEs)>1.2){wEs=a;return}
+   if(a<wEs-.0005){wEs=a;wCam();return}
+   const n=wEs+(a-wEs)*(1-Math.exp(-dt*7));if(n-wEs>.001){wEs=n;wCam()}else if(wEs!==a){wEs=a;wCam()}}}})();
+/* fim IRPARA */
 /* 14/12/2026 RELIGAR COLISÃO: põe o boneco no ponto de piso livre mais perto (até 3 m) */
 function wAjeita(){const z=wFeet;
  for(const [h,dz] of [[.9,.6],[1.9,1.6]])for(const r of [0,.15,.3,.5,.75,1,1.5,2,3]){let best=null;
@@ -1626,6 +1650,8 @@ function init(){
   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;
   const s=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:false,depthWrite:false,sizeAttenuation:false,transparent:true}));s.userData.ar=w/cv.height;s.scale.set(.02*s.userData.ar,.02,1);s.center.set(.5,-.35);s.renderOrder=20;return s}
  for(const e of EQ){if(!e.lab)continue;const s=sprite(e.n.replace(/ \(.*\)$/,''),SIS[e.s].c);s.position.set(e.p[0],e.p[1],e.p[2]+e.t[2]/2+.05);s.userData={elec:true,kind:'eq',id:e.id,label:true,pr:e.lab,ar:s.userData.ar};grp.add(s);labs.push(s)}
+ // 15/12: número de cada bateria (BAT. 1 nº 1-8, BAT. 2 nº 1-9, a mesma ordem dos cliques; o arranjo R00 não numera); só com "Banco de baterias"
+ for(const e of EQ){const q=/^B([12])_(\d+)$/.exec(e.id);if(!q)continue;const s=sprite(q[2],SIS[e.s].c);s.center.set(.5,.5);s.position.set(e.p[0],e.p[1],e.p[2]+e.t[2]/2+.02);s.userData={elec:true,kind:'eq',id:e.id,label:true,pr:0,ar:s.userData.ar,num:1};grp.add(s);labs.push(s)}
  // ---------- interface
  const st=document.createElement('style');st.textContent=`#elbtn{border-color:#f59e0b;color:#fcd34d;font-weight:600}#elbtn.on{background:#f59e0b;color:#111;border-color:#f59e0b}
  #elpanel{position:absolute;left:20px;bottom:64px;width:270px;max-height:calc(100% - 160px);overflow:auto;background:#0f1d26f2;border:1px solid #3d5563;border-radius:10px;padding:12px 14px;font-size:12px;z-index:3;box-shadow:0 10px 40px #0006}
@@ -1646,20 +1672,20 @@ function init(){
  document.querySelector('main').append(pn);
  pn.querySelector('.tg').onclick=()=>{pn.classList.toggle('min');pn.querySelector('.tg').textContent=pn.classList.contains('min')?'▸':'▾'};
  if(matchMedia('(max-width:700px)').matches){pn.classList.add('min');pn.querySelector('.tg').textContent='▸'}
- let on=false,ghostOp=.14,sel=null,off=new Set();
+ let on=false,ghostOp=.14,sel=null,off=new Set(),numOn=false;
  const saved=new Map();
  function ghost(v){for(const m of V.meshList){const mt=m.material;if(v){if(!saved.has(m))saved.set(m,{t:mt.transparent,o:mt.opacity,d:mt.depthWrite});mt.transparent=true;mt.opacity=ghostOp;mt.depthWrite=false;m.userData.ghost=true;m.renderOrder=5}else if(saved.has(m)){const s=saved.get(m);mt.transparent=s.t;mt.opacity=s.o;mt.depthWrite=s.d;m.userData.ghost=false;m.renderOrder=0}mt.needsUpdate=true}V.redraw()}
  function vis(){for(const[id,m]of Object.entries(eqObj)){m.visible=!off.has(byId[id].s)}for(const c of CB){const m=cbObj[c.id],v=!off.has(c.s);m.visible=v;(m.userData.j||[]).forEach(j=>j.visible=v)}
   lastKey='';declutter();V.redraw()}
  function boxOf(ids){const b=new T.Box3();for(const id of ids){const e=byId[id];if(!e)continue;b.expandByPoint(new T.Vector3(e.p[0]-e.t[0]/2,e.p[1]-e.t[1]/2,e.p[2]-e.t[2]/2));b.expandByPoint(new T.Vector3(e.p[0]+e.t[0]/2,e.p[1]+e.t[1]/2,e.p[2]+e.t[2]/2))}return b}
- function toggle(v){on=v;btn.classList.toggle('on',on);grp.visible=on;pn.hidden=!on;ghost(on);if(!on){pickEl(null)}else{vis();V.fit(boxOf(EQ.map(e=>e.id)).expandByScalar(.6))}V.redraw()}
+ function toggle(v){on=v;numOn=false;btn.classList.toggle('on',on);grp.visible=on;pn.hidden=!on;ghost(on);if(!on){pickEl(null)}else{vis();V.fit(boxOf(EQ.map(e=>e.id)).expandByScalar(.6))}V.redraw()}
  btn.onclick=()=>toggle(!on);
  pn.querySelectorAll('input[data-s]').forEach(i=>i.onchange=()=>{i.checked?off.delete(i.dataset.s):off.add(i.dataset.s);vis()});
  pn.querySelector('#ellab').onchange=vis;
  pn.querySelector('#elop').oninput=e=>{ghostOp=e.target.value/100;if(on)ghost(true)};
- pn.querySelector('#elfit').onclick=()=>V.fit(boxOf(EQ.map(e=>e.id)).expandByScalar(.6));
- pn.querySelector('#elbat').onclick=()=>V.fit(boxOf(['B24','B12','QP','CHV','MBB','MBE','CH12B']).expandByScalar(.4));
- pn.querySelector('#elpopa').onclick=()=>V.fit(boxOf(['SOLG','EOL12','EOL24','CT1','CT4']).expandByScalar(.5));
+ pn.querySelector('#elfit').onclick=()=>(numOn=false,lastKey='')||V.fit(boxOf(EQ.map(e=>e.id)).expandByScalar(.6));
+ pn.querySelector('#elbat').onclick=()=>{numOn=true;lastKey='';const tp=document.querySelector('[data-camera=top]');if(tp)tp.click();V.fit(boxOf(['B24','B12']).expandByScalar(.15));V.redraw()};
+ pn.querySelector('#elpopa').onclick=()=>(numOn=false,lastKey='')||V.fit(boxOf(['SOLG','EOL12','EOL24','CT1','CT4']).expandByScalar(.5));
  // seleção e destaque
  const rel=id=>{const e=new Set([id]),c=new Set();for(const k of CB)if(k.de===id||k.pa===id){c.add(k.id);e.add(k.de);e.add(k.pa)}
   if(byId[id]&&(byId[id].f==='grupo'||byId[id].f==='rot')){const g=byId[id];const s=EQ.filter(x=>x.s===g.s&&x.f!=='grupo'&&x.f!=='rot'&&Math.abs(x.p[0]-g.p[0])<=g.t[0]/2&&Math.abs(x.p[1]-g.p[1])<=g.t[1]/2+.05);s.forEach(x=>{e.add(x.id);for(const k of CB)if(k.de===x.id||k.pa===x.id){c.add(k.id);e.add(k.de);e.add(k.pa)}})}return{e,c}};
@@ -1667,10 +1693,10 @@ function init(){
   for(const c of CB){const m=cbObj[c.id],a=!R||R.c.has(c.id);m.material.opacity=a?1:.1;m.material.emissiveIntensity=R&&a?.9:(c.po==='−'?.15:.45)}V.redraw()}
  let lastKey='';function declutter(){const cam=V.camera,cv=V.renderer.domElement,W=cv.clientWidth,H=cv.clientHeight;const key=cam.matrixWorld.elements.map(v=>v.toFixed(3)).join()+W+'x'+H;if(key===lastKey)return false;lastKey=key;
   const show=pn.querySelector('#ellab').checked,px=Math.max(17,Math.min(24,H*.028)),sc=px/(1.3*H),placed=[],v=new T.Vector3();
-  for(const s of labs.slice().sort((a,b)=>a.userData.pr-b.userData.pr)){if(!show||!on||off.has(byId[s.userData.id].s)){s.visible=false;continue}
+  for(const s of labs.slice().sort((a,b)=>a.userData.pr-b.userData.pr)){if(!show||!on||off.has(byId[s.userData.id].s)||(s.userData.num&&!numOn)){s.visible=false;continue}
    s.scale.set(sc*s.userData.ar,sc,1);v.copy(s.position).project(cam);if(v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05){s.visible=false;continue}
-   const x=(v.x+1)/2*W,y=(1-v.y)/2*H,w=px*s.userData.ar,r=[x-w/2-3,y-px*1.35-3,x+w/2+3,y-px*.35+3];
-   if(r[1]<58||placed.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])){s.visible=false;continue}placed.push(r);s.visible=true}return true}
+   const x=(v.x+1)/2*W,y=(1-v.y)/2*H,w=px*s.userData.ar,r=s.userData.num?[x-w/2-3,y-px*.5-3,x+w/2+3,y+px*.5+3]:[x-w/2-3,y-px*1.35-3,x+w/2+3,y-px*.35+3];
+   if(r[1]<58||(!s.userData.num&&placed.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]))){s.visible=false;continue}placed.push(r);s.visible=true}return true}
  let pulse=0,tk=0;function anim(){if(on&&++tk%6===0&&declutter())V.redraw();if(sel&&on){pulse+=.08;const k=.55+.45*Math.sin(pulse);const m=sel.kind==='eq'?eqObj[sel.id]:cbObj[sel.id];if(m&&m.material.emissiveIntensity!==undefined){m.material.emissiveIntensity=.5+.8*k;V.redraw()}}requestAnimationFrame(anim)}anim();
  const det=document.querySelector('#detail');
  const nm=id=>byId[id]?byId[id].n:id;
@@ -1686,7 +1712,7 @@ function init(){
   dim(sel.kind==='eq'?rel(sel.id):{e:new Set([CB.find(x=>x.id===sel.id).de,CB.find(x=>x.id===sel.id).pa]),c:new Set([sel.id])});
   det.innerHTML=html(sel);det.hidden=false;det.dataset.el='1';V.redraw()}
  det.addEventListener('click',ev=>{const b=ev.target.closest('.el-l');if(!b)return;const o=b.dataset.k==='eq'?eqObj[b.dataset.id]:cbObj[b.dataset.id];if(o){pickEl(o);if(b.dataset.k==='eq'){const e=byId[b.dataset.id];V.fit(boxOf([e.id]).expandByScalar(1.2))}}});
- window.__ELEC={sel:id=>pickEl(eqObj[id]||cbObj[id]||labs.find(s=>s.userData.id===id)||null),pickables:()=>on?pick.filter(m=>m.visible).concat(labs.filter(s=>s.visible)):[],pick:o=>{if(on||!o)pickEl(o)}};
+ window.__ELEC={nums:()=>labs.filter(s=>s.userData.num&&s.visible).length,sel:id=>pickEl(eqObj[id]||cbObj[id]||labs.find(s=>s.userData.id===id)||null),pickables:()=>on?pick.filter(m=>m.visible).concat(labs.filter(s=>s.visible)):[],pick:o=>{if(on||!o)pickEl(o)}};
  window.__ELEC_READY=true;
 }
 wait();
