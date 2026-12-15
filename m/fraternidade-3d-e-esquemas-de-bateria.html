@@ -1344,6 +1344,29 @@ function wSegue(o,pai,soCorte){o.material.userData.tr=o.material.transparent;o.m
  out.lista=vigias.map(v=>[+v.c.x.toFixed(2),+v.c.y.toFixed(2),+v.c.z.toFixed(2),v.cut,+(v.din*100).toFixed(1)]);
  window.__VIGIAS=out;if(walk)wRefresh();dirty=true})();
 /* fim ESCADA2 */
+/* 15/12/2026 CAMAROTE DO BELICHE DE BE fechado por cima (só nesta página; p11_camarote_be.py). Jorge: "isso aqui é fechado
+   inclusive tem um beliche aí" — tampo rente ao console sobre o poço do camarote, antepara de ré acima dele e saia no costado. */
+const W_CAM=/*CAMAROTE*/{tz:[-.605,-.585],
+ tampo:[[-4.36,-.99],[-3.31,-.99],[-3.31,-1.835],[-2.95,-1.835],[-2.95,-2.13],[-3.31,-2.115],[-4.36,-2.068]],
+ antepara:{x:[-4.37,-4.35],poli:[[-.99,-.605],[-.99,-.208],[-1.25,-.208],[-2.068,-.353],[-2.068,-.605]]},
+ saia:{a:[-4.36,-2.068],b:[-3.31,-2.115],t:.02,z:[-.605,-.352]},
+ fresta:{x:[-3.56,-3.31],y:[-1.025,-.985],z:[-2.80,-.607]}};
+(function wCamIni(){if(!(window.VIEWER_READY&&meshList.length&&window.__ESCADA2)){setTimeout(wCamIni,300);return}
+ const T=THREE,W=W_CAM,nm=o=>((o.userData&&o.userData.name)||'');
+ const forro=meshList.find(m=>/FRATERNIDADE 07-05-1 · cor 1$/.test(nm(m))),cons=meshList.find(m=>/^ACAB_CONSOLE.* · cor 1$/.test(nm(m)))||forro;
+ if(!forro){console.warn('CAMAROTE: forro não achado');return}
+ const plano=(pts,z0,z1)=>{const g=new T.ExtrudeGeometry(new T.Shape(pts.map(([x,y])=>new T.Vector2(x,y))),{depth:z1-z0,bevelEnabled:false});g.translate(0,0,z0);return g};
+ const poe=(g,pai,nome)=>{g.computeVertexNormals();const m=new T.Mesh(g,pai.material);m.name=nome;m.castShadow=m.receiveShadow=true;
+  pai.updateWorldMatrix(true,false);m.applyMatrix4(pai.matrixWorld.clone().invert());pai.add(m);wExtraB.push(m);return m};
+ const tampo=poe(plano(W.tampo,W.tz[0],W.tz[1]),cons,'tampo sobre o camarote do beliche de BE (15/12)');
+ const ga=new T.ExtrudeGeometry(new T.Shape(W.antepara.poli.map(([y,z])=>new T.Vector2(y,z))),{depth:W.antepara.x[1]-W.antepara.x[0],bevelEnabled:false});
+ ga.applyMatrix4(new T.Matrix4().set(0,0,1,W.antepara.x[0], 1,0,0,0, 0,1,0,0, 0,0,0,1));
+ const ante=poe(ga,forro,'antepara de ré do camarote do beliche de BE (15/12)');
+ const S=W.saia,dx=S.b[0]-S.a[0],dy=S.b[1]-S.a[1],L=Math.hypot(dx,dy),nx=dy/L*S.t,ny=-dx/L*S.t;
+ const saia=poe(plano([S.a,S.b,[S.b[0]+nx,S.b[1]+ny],[S.a[0]+nx,S.a[1]+ny]],S.z[0],S.z[1]),forro,'saia do costado sobre o camarote (15/12)');
+ const F=W.fresta,fresta=poe(plano([[F.x[0],F.y[0]],[F.x[1],F.y[0]],[F.x[1],F.y[1]],[F.x[0],F.y[1]]],F.z[0],F.z[1]),forro,'fresta entre a escada e o console (15/12)');
+ window.__CAMAROTE={tampo,ante,saia,fresta};if(walk)wRefresh();dirty=true})();
+/* fim CAMAROTE */
 /* 14/12/2026 RELIGAR COLISÃO: põe o boneco no ponto de piso livre mais perto (até 3 m) */
 function wAjeita(){const z=wFeet;
  for(const [h,dz] of [[.9,.6],[1.9,1.6]])for(const r of [0,.15,.3,.5,.75,1,1.5,2,3]){let best=null;
