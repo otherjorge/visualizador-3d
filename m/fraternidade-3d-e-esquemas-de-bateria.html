@@ -1228,6 +1228,122 @@ function wIr(i){const q=W_IR[i];if(!q||!walk)return false;wCol=true;const cb=wUI
    if(a<wEs-.0005){wEs=a;wCam();return}
    const n=wEs+(a-wEs)*(1-Math.exp(-dt*7));if(n-wEs>.001){wEs=n;wCam()}else if(wEs!==a){wEs=a;wCam()}}}})();
 /* fim IRPARA */
+/* 15/12/2026 ESCADA DA ENTRADA + VIGIAS DO PASSADIÇO (só nesta página; p10_escada_vigias.py).
+   Escada: Jorge "como eu pulo de um conves pra escada" — entram 2 degraus (-0,17 e -0,41) entre a soleira (0,086) e o degrau
+   -0,65 do modelo e um painel fecha a fresta para a cabine de ré acima do patamar -0,61; o passo na faixa cai para 0,32 m.
+   Vigias: Jorge "tem a vigias do passadiço também que tem que ter a abertura" — a pele de dentro é recortada no contorno de
+   cada vidro da casaria, entra o requadro de madeira e o vidro fica fumê translúcido. */
+const W_ESC2=/*ESCADA2*/{deg:[[-4.355,-4.22,-.61,-.17],[-4.22,-4.09,-.65,-.41]],y0:-1.01,y1:-.25,
+ painel:[-4.352,-4.342,-1.04,.41,-.61,-.20],cx:[-4.6,-1.2],cz:[.1,.7],prof:.25};
+let wExtraG=[],wExtraB=[];
+{const r0=wRefresh;wRefresh=function(){r0();const vis=o=>{for(let p=o;p;p=p.parent)if(p.visible===false)return false;return true};
+ for(const [L,A] of [[wExtraG,wGround],[wExtraB,wBlock]])for(const m of L)if(vis(m)){m.updateWorldMatrix(true,false);
+  m.userData.wbox=new THREE.Box3().setFromObject(m);A.push(m)}
+ wNC=null}}
+/* malha nova segue o material do pai (fantasma da Elétrica 3D e corte), como na ENTRADA */
+function wSegue(o,pai,soCorte){o.material.userData.tr=o.material.transparent;o.material.userData.op=o.material.opacity;
+ o.onBeforeRender=function(){const a=pai.material,b=this.material;b.clippingPlanes=a.clippingPlanes;if(soCorte)return;
+  const t=a.transparent||b.userData.tr,op=a.transparent?Math.min(a.opacity,b.userData.op):b.userData.op;
+  if(b.transparent!==t||b.opacity!==op||b.depthWrite!==a.depthWrite){b.transparent=t;b.opacity=op;b.depthWrite=a.depthWrite;b.needsUpdate=true;dirty=true}}}
+(function wEsc2Ini(){if(!(window.VIEWER_READY&&meshList.length&&window.__ENTRADA)){setTimeout(wEsc2Ini,250);return}
+ const T=THREE,nm=o=>((o.userData&&o.userData.name)||''),acha=re=>meshList.find(m=>re.test(nm(m)));
+ const m3=acha(/ACABAMENTO -R01-1 · cor 3$/),m1=acha(/ACABAMENTO -R01-1 · cor 1$/)||m3;if(!m3){console.warn('ESCADA2: sem ACAB cor 3');return}
+ const TOPO=m3.material,LADO=m1.material,W=W_ESC2,g=new T.Group();g.name='escada da entrada: 2 degraus e painel (15/12)';
+ for(const [x0,x1,z0,z1] of W.deg){const b=new T.Mesh(new T.BoxGeometry(x1-x0,W.y1-W.y0,z1-z0),[LADO,LADO,LADO,LADO,TOPO,LADO]);
+  b.position.set((x0+x1)/2,(W.y0+W.y1)/2,(z0+z1)/2);b.name='degrau novo '+z1.toFixed(2);g.add(b);wExtraG.push(b);wExtraB.push(b)}
+ const P=W.painel,pn=new T.Mesh(new T.BoxGeometry(P[1]-P[0],P[3]-P[2],P[5]-P[4]),LADO);pn.position.set((P[0]+P[1])/2,(P[2]+P[3])/2,(P[4]+P[5])/2);
+ pn.name='painel da antepara de ré (fresta acima do patamar)';g.add(pn);wExtraB.push(pn);
+ g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});
+ m3.updateWorldMatrix(true,false);g.applyMatrix4(m3.matrixWorld.clone().invert());m3.add(g);
+ W_ENT.dz=.32;window.__ESCADA2={grupo:g};if(walk)wRefresh();dirty=true})();
+(function wVigIni(){if(!(window.VIEWER_READY&&meshList.length)){setTimeout(wVigIni,300);return}
+ const T=THREE,nm=o=>((o.userData&&o.userData.name)||''),W=W_ESC2;
+ const vid=meshList.find(m=>/FRATERNIDADE 07-05-1 · cor 5$/.test(nm(m))),peles=meshList.filter(m=>/FRATERNIDADE 07-05-1 · cor [1-4]$/.test(nm(m)));
+ if(!vid||!peles.length){console.warn('VIGIAS: malhas não achadas');return}
+ const tri=(g,t,ix)=>[ix(3*t),ix(3*t+1),ix(3*t+2)],ixOf=g=>g.index?(k=>g.index.getX(k)):(k=>k),ntri=g=>(g.index?g.index.count:g.attributes.position.count)/3;
+ /* 1) vidros em peças ligadas (vértice em comum a 2 mm) */
+ vid.updateWorldMatrix(true,false);const GV=vid.geometry,PV=GV.attributes.position,ixv=ixOf(GV),NV=ntri(GV),MV=vid.matrixWorld;
+ const WP=[];for(let j=0;j<PV.count;j++)WP.push(new T.Vector3().fromBufferAttribute(PV,j).applyMatrix4(MV));
+ const par=new Int32Array(NV).map((_,i)=>i),f=i=>{while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i},key=new Map();
+ for(let t=0;t<NV;t++)for(const j of tri(GV,t,ixv)){const p=WP[j],k=Math.round(p.x*500)+','+Math.round(p.y*500)+','+Math.round(p.z*500);
+  if(key.has(k)){const a=f(key.get(k)),b=f(t);if(a!==b)par[a]=b}else key.set(k,t)}
+ const comp=new Map(),e1=new T.Vector3(),e2=new T.Vector3(),nn=new T.Vector3();
+ for(let t=0;t<NV;t++){const r=f(t);let c=comp.get(r);if(!c){c={t:[],b:new T.Box3(),n:new T.Vector3(),am:0};comp.set(r,c)}
+  const [a,b,cc]=tri(GV,t,ixv).map(j=>WP[j]);e1.subVectors(b,a);e2.subVectors(cc,a);nn.crossVectors(e1,e2);const ar=nn.length()/2;
+  c.t.push(t);c.b.expandByPoint(a);c.b.expandByPoint(b);c.b.expandByPoint(cc);if(ar>c.am){c.am=ar;c.n.copy(nn).normalize()}}
+ const C0=new T.Vector3(-3.0,0.1,0.0),Z=new T.Vector3(0,0,1),vigias=[];
+ for(const c of comp.values()){const ce=c.b.getCenter(new T.Vector3());
+  if(ce.x<W.cx[0]||ce.x>W.cx[1]||Math.abs(ce.y)>2.5||ce.z<W.cz[0]||ce.z>W.cz[1]||Math.abs(c.n.z)>.6)continue;
+  const n=c.n.clone();if(n.dot(ce.clone().sub(C0))<0)n.negate();
+  const U=new T.Vector3().crossVectors(Z,n).normalize(),V=new T.Vector3().crossVectors(n,U);
+  const js=new Set();for(const t of c.t)for(const j of tri(GV,t,ixv))js.add(j);
+  let dmin=9,dmax=-9;const pts=[];for(const j of js){const q=WP[j].clone().sub(ce),d=q.dot(n);dmin=Math.min(dmin,d);dmax=Math.max(dmax,d);pts.push([q.dot(U),q.dot(V)])}
+  /* contorno = casco convexo (monotone chain), anti-horário */
+  pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+  for(const p of pts){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=1e-9)lo.pop();lo.push(p)}
+  for(let i=pts.length-1;i>=0;i--){const p=pts[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=1e-9)up.pop();up.push(p)}
+  const H=lo.slice(0,-1).concat(up.slice(0,-1));if(H.length<3)continue;
+  vigias.push({c:ce,n,U,V,H,dmin,dmax,t:c.t,cut:0,din:0})}
+ /* 2) recorte da pele de dentro: triângulo menos o polígono (Sutherland–Hodgman por semiplano) */
+ const corta=(poly,a,b,fora)=>{const o=[],s=p=>{const v=(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);return fora?-v:v};
+  for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],sp=s(p),sq=s(q);if(sp>=0)o.push(p);
+   if((sp>=0)!==(sq>=0)){const k=sp/(sp-sq);o.push([p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k])}}return o};
+ const area2=pl=>{let a=0;for(let i=0;i<pl.length;i++){const p=pl[i],q=pl[(i+1)%pl.length];a+=p[0]*q[1]-q[0]*p[1]}return a/2};
+ const MAD=new T.MeshStandardMaterial({color:0x7a4a2a,roughness:.55,metalness:0,side:T.DoubleSide});
+ const VIDRO=new T.MeshStandardMaterial({color:0x6f8a99,roughness:.05,metalness:.1,transparent:true,opacity:.30,depthWrite:false,side:T.DoubleSide});
+ const out={cortados:0,pedacos:0,vigias:vigias.length,abertas:0,pele:{}};
+ for(const m of peles){m.updateWorldMatrix(true,false);const G=m.geometry,P=G.attributes.position,Nr=G.attributes.normal,ix=ixOf(G),NT=ntri(G),M=m.matrixWorld,Mi=M.clone().invert();
+  const pos=[],nor=[],pa=new T.Vector3(),pb=new T.Vector3(),pc=new T.Vector3(),nt=new T.Vector3(),tmp=new T.Vector3();let mexeu=0;
+  for(let t=0;t<NT;t++){const [ia,ib,ic]=tri(G,t,ix);pa.fromBufferAttribute(P,ia).applyMatrix4(M);pb.fromBufferAttribute(P,ib).applyMatrix4(M);pc.fromBufferAttribute(P,ic).applyMatrix4(M);
+   const cx=(pa.x+pb.x+pc.x)/3;if(cx<W.cx[0]-1||cx>W.cx[1]+1)continue;
+   e1.subVectors(pb,pa);e2.subVectors(pc,pa);nt.crossVectors(e1,e2);const ar=nt.length();if(ar<1e-10)continue;nt.divideScalar(ar);
+   /* pedaços em 3D no plano do triângulo; cada vigia que encosta tira o seu polígono de todos os pedaços */
+   let pec=[[pa.clone(),pb.clone(),pc.clone()]],usou=false;
+   for(const v of vigias){if(Math.abs(nt.dot(v.n))<.85)continue;const da=tmp.copy(pa).sub(v.c).dot(v.n),db=tmp.copy(pb).sub(v.c).dot(v.n),dc=tmp.copy(pc).sub(v.c).dot(v.n);
+    if(Math.max(da,db,dc)>v.dmin-.002||Math.min(da,db,dc)<-W.prof)continue;
+    const ve=nt.dot(v.n),sobe=q=>{const p=v.c.clone().addScaledVector(v.U,q[0]).addScaledVector(v.V,q[1]);return p.addScaledVector(v.n,-nt.dot(tmp.copy(p).sub(pa))/ve)};
+    const nov=[];let tocou=false;
+    for(const P3 of pec){const t2=P3.map(p=>{tmp.copy(p).sub(v.c);return [tmp.dot(v.U),tmp.dot(v.V)]});
+     let resto=t2;const pcs=[];for(let i=0;i<v.H.length&&resto.length>=3;i++){const a=v.H[i],b=v.H[(i+1)%v.H.length];
+      const fo=corta(resto,a,b,true);if(fo.length>=3&&Math.abs(area2(fo))>1e-8)pcs.push(fo);resto=corta(resto,a,b,false)}
+     if(resto.length<3||Math.abs(area2(resto))<1e-7){nov.push(P3);continue}
+     tocou=true;for(const pl of pcs)nov.push(pl.map(sobe))}
+    if(!tocou)continue;pec=nov;usou=true;v.cut++;v.din=Math.min(v.din,-nt.dot(tmp.copy(v.c).sub(pa))/ve)}
+   if(!usou)continue;
+   /* pedaços no referencial da malha; normal = média das normais do triângulo */
+   const nl=Nr?new T.Vector3().fromBufferAttribute(Nr,ia).add(tmp.fromBufferAttribute(Nr,ib)).add(new T.Vector3().fromBufferAttribute(Nr,ic)).normalize():null;
+   for(const pl of pec){const L=pl.map(p=>p.clone().applyMatrix4(Mi));for(let i=1;i<L.length-1;i++)for(const p of [L[0],L[i],L[i+1]]){pos.push(p.x,p.y,p.z);if(nl)nor.push(nl.x,nl.y,nl.z)}out.pedacos++}
+   /* triângulo original vira degenerado */
+   if(G.index){G.index.setX(3*t+1,ia);G.index.setX(3*t+2,ia)}else{P.setXYZ(ib,P.getX(ia),P.getY(ia),P.getZ(ia));P.setXYZ(ic,P.getX(ia),P.getY(ia),P.getZ(ia))}
+   mexeu++;out.cortados++}
+  out.pele[nm(m).replace(/^.*· /,'')]=mexeu;if(!mexeu)continue;
+  if(G.index)G.index.needsUpdate=true;else P.needsUpdate=true;G.computeBoundingSphere();G.userData.wg=undefined;delete m.userData.wbox;
+  const g2=new T.BufferGeometry();g2.setAttribute('position',new T.Float32BufferAttribute(pos,3));if(nor.length)g2.setAttribute('normal',new T.Float32BufferAttribute(nor,3));else g2.computeVertexNormals();
+  const pm=new T.Mesh(g2,m.material);pm.name='pele de dentro recortada nas vigias';pm.castShadow=pm.receiveShadow=true;m.add(pm);wExtraB.push(pm)}
+ /* 3) requadro de madeira + vidro fumê, por vigia aberta */
+ const gr=new T.Group();gr.name='vigias do passadiço: requadro de madeira (15/12)';const pos=[],posV=[];
+ const ponto=(v,u,w,d)=>v.c.clone().addScaledVector(v.U,u).addScaledVector(v.V,w).addScaledVector(v.n,d);
+ const quad=(A,B,Cq,D)=>{for(const p of [A,B,Cq,A,Cq,D])pos.push(p.x,p.y,p.z)};
+ for(const v of vigias){if(!v.cut)continue;out.abertas++;const d0=v.dmin-.001,d1=v.din-.002,H=v.H,nH=H.length;
+  for(let i=0;i<nH;i++){const a=H[i],b=H[(i+1)%nH];quad(ponto(v,a[0],a[1],d0),ponto(v,b[0],b[1],d0),ponto(v,b[0],b[1],d1),ponto(v,a[0],a[1],d1))}
+  /* moldura de 4 cm por dentro (offset em meia-esquadria), 1 cm de espessura */
+  const no=i=>{const a=H[i],b=H[(i+1)%nH],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return [dy/l,-dx/l]},E=[];
+  for(let i=0;i<nH;i++){const n1=no((i-1+nH)%nH),n2=no(i);let mx=n1[0]+n2[0],my=n1[1]+n2[1];const l=Math.hypot(mx,my)||1;mx/=l;my/=l;const k=.04/Math.max(.3,mx*n1[0]+my*n1[1]);E.push([H[i][0]+mx*k,H[i][1]+my*k])}
+  for(const dd of [d1,d1-.012])for(let i=0;i<nH;i++){const j=(i+1)%nH;quad(ponto(v,H[i][0],H[i][1],dd),ponto(v,H[j][0],H[j][1],dd),ponto(v,E[j][0],E[j][1],dd),ponto(v,E[i][0],E[i][1],dd))}
+  for(let i=0;i<nH;i++){const j=(i+1)%nH;quad(ponto(v,E[i][0],E[i][1],d1),ponto(v,E[j][0],E[j][1],d1),ponto(v,E[j][0],E[j][1],d1-.012),ponto(v,E[i][0],E[i][1],d1-.012))}
+  /* vidro: os triângulos do vidro do modelo passam para a malha fumê */
+  for(const t of v.t){const [ia,ib,ic]=tri(GV,t,ixv);for(const j of [ia,ib,ic])posV.push(PV.getX(j),PV.getY(j),PV.getZ(j));
+   if(GV.index){GV.index.setX(3*t+1,ia);GV.index.setX(3*t+2,ia)}else{PV.setXYZ(ib,PV.getX(ia),PV.getY(ia),PV.getZ(ia));PV.setXYZ(ic,PV.getX(ia),PV.getY(ia),PV.getZ(ia))}}}
+ if(out.abertas){const pele=peles.find(m=>/cor 1$/.test(nm(m)))||peles[0];pele.updateWorldMatrix(true,false);
+  const gm=new T.BufferGeometry();gm.setAttribute('position',new T.Float32BufferAttribute(pos,3));gm.computeVertexNormals();
+  const mm=new T.Mesh(gm,MAD);mm.name='requadro e moldura das vigias';mm.castShadow=mm.receiveShadow=true;gr.add(mm);wSegue(mm,pele);
+  gr.applyMatrix4(pele.matrixWorld.clone().invert());pele.add(gr);
+  if(GV.index)GV.index.needsUpdate=true;else PV.needsUpdate=true;GV.computeBoundingSphere();GV.userData.wg=undefined;delete vid.userData.wbox;
+  const gv=new T.BufferGeometry();gv.setAttribute('position',new T.Float32BufferAttribute(posV,3));gv.computeVertexNormals();
+  const mv=new T.Mesh(gv,VIDRO);mv.name='vidro fumê das vigias';mv.renderOrder=3;vid.add(mv);wSegue(mv,vid,true);wExtraB.push(mv)}
+ out.lista=vigias.map(v=>[+v.c.x.toFixed(2),+v.c.y.toFixed(2),+v.c.z.toFixed(2),v.cut,+(v.din*100).toFixed(1)]);
+ window.__VIGIAS=out;if(walk)wRefresh();dirty=true})();
+/* fim ESCADA2 */
 /* 14/12/2026 RELIGAR COLISÃO: põe o boneco no ponto de piso livre mais perto (até 3 m) */
 function wAjeita(){const z=wFeet;
  for(const [h,dz] of [[.9,.6],[1.9,1.6]])for(const r of [0,.15,.3,.5,.75,1,1.5,2,3]){let best=null;
