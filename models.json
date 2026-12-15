@@ -1230,5 +1230,21 @@
   "bytes": 2636948,
   "data": "2026-12-15T13:38:43.802866-03:00",
   "dataTexto": "15/12/2026, 13:38:43"
+ },
+ {
+  "slug": "arembepe-cameras-petrobras-popa-mezanino-v4",
+  "projeto": "Arembepe",
+  "sub": "cameras petrobras popa mezanino v4",
+  "arquivo": "m/arembepe-cameras-petrobras-popa-mezanino-v4.html",
+  "disciplinas": [
+   {
+    "label": "Cameras",
+    "n": 3
+   }
+  ],
+  "pecas": 3,
+  "bytes": 3014259,
+  "data": "2026-12-15T13:38:49.157693-03:00",
+  "dataTexto": "15/12/2026, 13:38:49"
  }
 ]
