@@ -6,7 +6,10 @@ import { gzipSync, gunzipSync, unzlibSync, inflateSync } from './lib/fflate/brow
 
 const BASE = new URL('.', import.meta.url).href;
 const EXT = { step: 'step', stp: 'step', iges: 'iges', igs: 'iges', brep: 'brep', ifc: 'ifc', glb: 'gltf', gltf: 'gltf',
-  obj: 'obj', stl: 'stl', html: 'html', htm: 'html', sldasm: 'sw', sldprt: 'sw', slddrw: 'sw' };
+  obj: 'obj', stl: 'stl', html: 'html', htm: 'html', sldasm: 'sw', sldprt: 'sw', slddrw: 'sw',
+  /* v1.4: eDrawings, DWG e PDF 3D só convertem no PC (o servidor do app chama o programa) */
+  eprt: 'edw', easm: 'edw', edrw: 'edw', dwg: 'dwg', pdf: 'pdf3d' };
+export const SO_NO_PC = new Set(['sw', 'edw', 'dwg', 'pdf3d']);
 export const formato = nome => EXT[nome.split('.').pop().toLowerCase()] || null;
 // unidade (metro por unidade do arquivo; null = deduzir) e eixo vertical de cada formato
 const PADRAO = { step: [0.001, 'Z'], iges: [0.001, 'Z'], brep: [0.001, 'Z'], ifc: [1, 'Y'], gltf: [1, 'Y'], obj: [null, 'Y'], stl: [null, 'Z'] };

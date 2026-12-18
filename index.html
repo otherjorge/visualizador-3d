@@ -1,54 +1,71 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HTML 3D</title>
-<meta name="description" content="Converte modelos 3D (STEP, IGES, IFC, STL, OBJ, GLB e HTML) em página com link para abrir no celular.">
+<meta name="description" content="Converte modelos 3D (STEP, IGES, IFC, STL, OBJ, GLB, SolidWorks, eDrawings e HTML) em página com link para abrir no celular.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Modelos 3D">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0c151c">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#030912">
 <script type="importmap">{"imports":{"three":"./lib/three/build/three.module.js"}}</script>
 <style>
-:root{color-scheme:dark;--bg:#0c151c;--panel:#111f28;--line:#293c48;--muted:#9eb0bc;--accent:#55e0b4;--warn:#e2ba77;--bad:#ef7d6d}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:14px 'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:#e8f0f4;padding-bottom:env(safe-area-inset-bottom)}
-button,input,select{font:inherit}button,select,.btn{background:#1a2c37;color:#e8f0f4;border:1px solid #38505e;border-radius:7px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
-button:hover,.btn:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}button.pri{background:#1f4a3f;border-color:var(--accent);color:#dffbf1}button.bad{color:var(--bad)}#verlista[aria-expanded=true]{background:#1f4a3f;border-color:var(--accent);color:#dffbf1}
-:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 20px 14px;border-bottom:1px solid var(--line)}
-h1{font-size:21px;margin:2px 0;font-weight:600;letter-spacing:.4px}h2{font-size:15px;margin:0 0 12px;font-weight:600}.eyebrow{color:var(--accent);font-size:10px;letter-spacing:2px;text-transform:uppercase}
-.badge{border:1px solid #355248;border-radius:30px;padding:5px 11px;color:var(--accent);font-size:11px;white-space:nowrap}.badge.off{color:var(--warn);border-color:#5a4a2c}
+:root{color-scheme:dark;--bg:#030912;--panel:#0A1624;--panel2:#0E1D30;--campo:#06111D;--line:#17314B;--line2:#24476B;--tinta:#D7E6F3;--muted:#8FA9C2;--primer:#3B8EF0;--primer2:#66A8F6;--frio:#0F2A4A;--sinal:#FF6A2B;--accent:#66A8F6;--warn:#FFC83D;--bad:#FF6A2B;--display:"Big Shoulders Stencil Display","Arial Narrow",Impact,sans-serif;--mono:"B612 Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:14px "Archivo","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tinta);padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit}button,select,.btn{background:var(--panel2);color:var(--tinta);border:1px solid var(--line2);border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+button:hover,.btn:hover{border-color:var(--primer2)}button:disabled{opacity:.45;cursor:default}button.pri,.btn.pri{background:var(--primer);border-color:var(--primer);color:#031225;font-weight:700}button.pri:hover,.btn.pri:hover{background:var(--primer2);border-color:var(--primer2)}button.bad{color:var(--bad)}#verlista[aria-expanded=true]{background:var(--frio);border-color:var(--primer2);color:var(--tinta)}
+:focus-visible{outline:2px solid var(--primer2);outline-offset:1px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 20px 12px;border-bottom:1px solid var(--line);border-top:4px solid var(--primer);background:var(--panel)}
+.marca{display:flex;align-items:center;gap:12px;min-width:0}.marca svg{width:46px;height:46px;flex:none}
+h1{font:800 26px/1 var(--display);margin:3px 0 0;letter-spacing:2px;text-transform:uppercase}h2{font:700 19px/1.1 var(--display);margin:0 0 12px;letter-spacing:1.5px;text-transform:uppercase}.eyebrow{color:var(--primer2);font:700 10px var(--mono);letter-spacing:2px;text-transform:uppercase}
+.badge{border:1px solid var(--line2);border-radius:30px;padding:5px 11px;color:var(--primer2);font:700 10px var(--mono);letter-spacing:1px;white-space:nowrap}.badge.off{color:var(--warn);border-color:#5a4a2c}
 main{max-width:1100px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:18px}
-section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
 .muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-.card{border:1px solid var(--line);border-radius:10px;padding:13px;background:#0f1c24;display:grid;gap:8px;min-width:0}
+.card{border:1px solid var(--line);border-left:3px solid var(--primer);border-radius:8px;padding:13px;background:var(--campo);display:grid;gap:8px;min-width:0}
 .card b{font-size:15px;overflow-wrap:anywhere}.card .meta{font-size:12px;color:var(--muted);line-height:1.5}.card .row button,.card .row .btn{padding:6px 10px;font-size:12px;min-height:32px}
-.ok{color:var(--accent)}.drop{border:1.5px dashed #3b5664;border-radius:10px;padding:22px;text-align:center;cursor:pointer;color:var(--muted)}.drop.on{border-color:var(--accent);color:var(--accent)}
-.files{display:grid;gap:8px;margin-top:12px}.file{display:grid;grid-template-columns:1fr minmax(120px,220px) auto;gap:8px;align-items:center;border-bottom:1px solid #22343f;padding-bottom:8px}
+.ok{color:var(--primer2)}.drop{border:1.5px dashed var(--line2);border-radius:8px;padding:24px;text-align:center;cursor:pointer;color:var(--muted);background:var(--campo)}.drop:hover,.drop.on{border-color:var(--primer2);color:var(--tinta)}.drop .grande{display:block;font:700 17px var(--display);letter-spacing:1.5px;text-transform:uppercase;color:var(--tinta);margin-bottom:10px}
+.fmts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 12px}.fmts i{font:700 10px var(--mono);font-style:normal;letter-spacing:1px;border:1px solid var(--line2);border-radius:4px;padding:3px 7px;color:var(--primer2)}.fmts i.sw{border-color:var(--sinal);color:var(--sinal)}.fmts i.breve{border-style:dashed;border-color:var(--linha);color:var(--tinta2)}
+.files{display:grid;gap:8px;margin-top:12px}.file{display:grid;grid-template-columns:1fr minmax(120px,220px) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
 .file .nm{overflow-wrap:anywhere;font-size:13px}.file .fmt{font-size:11px;color:var(--muted)}.file input{width:100%}
-input[type=text],input[type=password]{background:#0b171f;color:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:14px}.grid label{display:grid;gap:5px;font-size:11px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
-.grid select,.grid input{width:100%;text-transform:none;letter-spacing:0}
-#log{font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);white-space:pre-wrap;margin-top:12px;max-height:180px;overflow:auto}
-#result{display:none;gap:12px}#result.on{display:grid}#prev{width:100%;height:min(70vh,560px);border:1px solid var(--line);border-radius:10px;background:#0b161f}
+input[type=text],input[type=password]{background:var(--campo);color:#fff;border:1px solid var(--line2);border-radius:6px;padding:9px 10px;min-width:0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:14px}.grid label{display:grid;gap:5px;font:700 10px var(--mono);color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.grid select,.grid input{width:100%;text-transform:none;letter-spacing:0;font:14px "Archivo","Segoe UI",system-ui,sans-serif}
+#log{font:12px/1.5 var(--mono);color:var(--muted);white-space:pre-wrap;margin-top:12px;max-height:180px;overflow:auto}
+#result{display:none;gap:12px}#result.on{display:grid}#prev{width:100%;height:min(70vh,560px);border:1px solid var(--line);border-radius:8px;background:var(--campo)}
 .warn{color:var(--warn)}.err{color:var(--bad)}[hidden]{display:none!important}
-.desfazer{border:1px solid #5a4a2c;border-radius:10px;padding:10px 12px;background:#1b1a14;margin:0 0 12px;justify-content:space-between}
-dialog{background:var(--panel);color:#e8f0f4;border:1px solid var(--line);border-radius:12px;max-width:min(560px,calc(100vw - 32px));padding:18px}dialog::backdrop{background:#000a}
+.desfazer{border:1px solid #5a4a2c;border-radius:8px;padding:10px 12px;background:#1b1a14;margin:0 0 12px;justify-content:space-between}
+dialog{background:var(--panel);color:var(--tinta);border:1px solid var(--line2);border-top:4px solid var(--primer);border-radius:10px;max-width:min(560px,calc(100vw - 32px));padding:18px}dialog::backdrop{background:#000a}
 dialog ol{padding-left:20px;line-height:1.6}#qr svg{background:#fff;border-radius:8px;display:block;margin:10px auto;max-width:260px;height:auto}
-.link{font:12px ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:#0b171f;border:1px solid var(--line);border-radius:7px;padding:8px}
+.link{font:12px var(--mono);overflow-wrap:anywhere;background:var(--campo);border:1px solid var(--line);border-radius:6px;padding:8px}
+/* cartão de apresentação do navio */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;padding:0;overflow:hidden;border-color:var(--line2);background:linear-gradient(100deg,var(--panel) 0,var(--panel) 52%,var(--frio) 100%)}
+.hero .txt{padding:26px 26px 24px;display:grid;gap:12px;align-content:center}.hero h2{font-size:46px;line-height:.95;margin:0;letter-spacing:3px}.hero h2 small{display:block;font:700 15px var(--mono);letter-spacing:3px;color:var(--primer2);margin-top:10px;text-transform:uppercase}
+.hero p{margin:0;color:var(--muted);line-height:1.55;max-width:46ch}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font:700 10px var(--mono);letter-spacing:.8px;text-transform:uppercase;border:1px solid var(--line2);border-radius:4px;padding:4px 8px;color:var(--tinta);background:var(--campo)}.chips b{color:var(--primer2)}
+.hero .art{position:relative;min-height:230px;border-left:1px solid var(--line2)}.hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .selo{position:absolute;right:14px;bottom:12px;font:700 10px var(--mono);letter-spacing:2px;color:#0E3A66;text-transform:uppercase}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero .art{min-height:170px;border-left:0;border-top:1px solid var(--line2);order:-1}.hero h2{font-size:36px}.hero .txt{padding:20px}}
 @media (max-width:640px){header{padding-left:16px;padding-right:16px}header>.row{flex-wrap:wrap-reverse;justify-content:flex-end}h1{font-size:18px}.file{grid-template-columns:1fr auto}.file input{grid-column:1/-1;grid-row:2}.list{grid-template-columns:1fr}}
 </style></head>
 <body>
-<header><div><div class="eyebrow">Engenharia naval / modelos 3D</div><h1>HTML 3D</h1></div>
+<header><div class="marca"><svg viewBox="0 0 48 48" role="img" aria-label="Belov HTML 3D"><rect x="1" y="1" width="46" height="46" rx="9" fill="#F4F8FB" stroke="#9FB6C9" stroke-width="1.2"/><g transform="translate(6.5 6.5) scale(.73)"><polygon points="24,3.6 40.4,13 24,22.4 7.6,13" fill="#F2551D"/><polygon points="6,14.6 23,24.3 23,44 6,34.3" fill="#1B5FAA"/><polygon points="42,14.6 25,24.3 25,44 42,34.3" fill="#0A2342"/></g></svg><div><div class="eyebrow">Belov Engenharia · modelos 3D</div><h1>HTML 3D</h1></div></div>
 <div class="row"><span id="net" class="badge">ONLINE</span><button id="cfg" title="Configurar publicação">Publicação</button><button id="verlista" aria-expanded="false" aria-controls="caixalista" title="Mostrar ou esconder os modelos publicados">Modelos publicados</button></div></header>
 <main>
+<section id="hero" class="hero" aria-label="Navio completo">
+<div class="txt"><div class="eyebrow">Apresentação · navio completo</div>
+<h2>Arembepe<small>CN-038 · navio inteiro</small></h2>
+<p>Estrutura, acessórios, escadas, estrados e portas num só HTML 3D, com Realista, Medir e Caminhar. Abre direto no modo Caminhar, no PC e no celular.</p>
+<div class="chips" id="herochips"><span>Estrutura</span><span>Acessórios</span><span>Escadas, estrados e portas</span></div>
+<div class="row"><a id="heroabrir" class="btn pri" href="m/arembepe-navio-completo-estrutura-acessorios.html">Abrir navio completo</a><button id="herolink" type="button">Copiar link</button><span id="herometa" class="muted small"></span></div></div>
+<div class="art"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Desenho do navio"><rect width="480" height="300" fill="#D3E0EA"/><g stroke="#B7CBDB" stroke-width="1"><path d="M0 50H480M0 100H480M0 150H480M0 200H480M0 250H480M60 0V300M120 0V300M180 0V300M240 0V300M300 0V300M360 0V300M420 0V300"/></g><g fill="#1B5FAA"><polygon points="72,184 432,184 410,214 92,214"/><rect x="108" y="120" width="124" height="40"/><rect x="238" y="138" width="46" height="22"/><rect x="290" y="138" width="46" height="22"/><rect x="150" y="72" width="64" height="16"/></g><g fill="#0A2342"><polygon points="54,166 454,166 432,180 72,180"/><rect x="128" y="94" width="94" height="22"/><rect x="238" y="116" width="46" height="18" /><rect x="290" y="116" width="46" height="18"/><rect x="342" y="112" width="12" height="48"/><rect x="178" y="42" width="5" height="28"/></g><g stroke="#0A2342" stroke-width="6" stroke-linecap="square"><path d="M348 116L414 66"/></g><g fill="#D3E0EA"><rect x="124" y="130" width="14" height="9"/><rect x="146" y="130" width="14" height="9"/><rect x="168" y="130" width="14" height="9"/><rect x="190" y="130" width="14" height="9"/><rect x="164" y="76" width="10" height="7"/><rect x="180" y="76" width="10" height="7"/><rect x="196" y="76" width="10" height="7"/></g><path d="M92 218H410" stroke="#F2551D" stroke-width="3"/><g fill="none" stroke="#1B5FAA" stroke-width="2" opacity=".55"><path d="M40 236q15-8 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0"/><path d="M80 254q15-8 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0"/></g></svg><span class="selo">Arembepe · CN-038</span></div>
+</section>
 <section id="caixalista" hidden><div class="row" style="justify-content:space-between"><h2 style="margin:0">Modelos publicados</h2><button id="reload">Atualizar lista</button></div>
 <p class="muted small" id="dica">Toque em <b>Abrir</b> para ver o modelo. <b>Guardar offline</b> deixa o modelo neste aparelho para abrir sem sinal.</p>
 <div id="lista" class="list"><p class="muted">Carregando…</p></div>
 <div id="desfazer" class="desfazer row" hidden></div></section>
 
 <section id="conv"><h2>Converter e publicar</h2>
-<div id="drop" class="drop" tabindex="0" role="button">Solte aqui os arquivos ou toque para escolher<br><span class="small">STEP · IGES · BREP · IFC · STL · OBJ · GLB · GLTF · HTML<br>Pode soltar vários de uma vez (ou em seguida): todos saem num HTML só, cada um na posição da origem do seu arquivo, sem recentrar. Cada arquivo vira uma disciplina, que liga e desliga no visualizador.<br>O HTML sai com Realista, Medir e Caminhar. Um HTML sozinho sai com a interface dele e só ganha o link e o QR.</span></div>
-<input id="pick" type="file" multiple hidden accept=".step,.stp,.iges,.igs,.brep,.ifc,.stl,.obj,.glb,.gltf,.html,.htm,.sldasm,.sldprt">
+<div id="drop" class="drop" tabindex="0" role="button"><span class="grande">Solte aqui os arquivos ou toque para escolher</span><div class="fmts"><i>STEP</i><i>IGES</i><i>BREP</i><i>IFC</i><i>STL</i><i>OBJ</i><i>GLB</i><i>GLTF</i><i>HTML</i><i class="sw">SLDPRT</i><i class="sw">SLDASM</i><i class="sw">EPRT</i><i class="sw">EASM</i><i class="sw">EDRW</i><i class="breve" title="Ainda não converte neste PC: exporte STEP e solte o STEP">DWG · em breve</i><i class="breve" title="Ainda não converte neste PC: exporte STEP e solte o STEP">PDF 3D · em breve</i></div><span class="small">Pode soltar vários de uma vez (ou em seguida): todos saem num HTML só, cada um na posição da origem do seu arquivo, sem recentrar. Cada arquivo vira uma disciplina, que liga e desliga no visualizador.<br>O HTML sai com Realista, Medir e Caminhar. Um HTML sozinho sai com a interface dele e só ganha o link e o QR.</span></div>
+<input id="pick" type="file" multiple hidden accept=".step,.stp,.iges,.igs,.brep,.ifc,.stl,.obj,.glb,.gltf,.html,.htm,.sldasm,.sldprt,.eprt,.easm,.edrw,.dwg,.pdf">
 <div id="files" class="files"></div>
 <label id="convhtml" class="small row" hidden style="margin-top:10px;gap:8px"><input type="checkbox" id="converter"> Converter o HTML para a tela do HTML 3D (navio, movelaria, HVAC, elétrica, Codex, berço, Revit). Sem marcar, ele sai com a interface dele.</label>
 <div class="grid">

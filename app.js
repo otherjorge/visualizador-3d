@@ -1,5 +1,5 @@
 // Página do HTML 3D (era Visualizador 3D): lista dos modelos publicados, conversão no aparelho e publicação no GitHub Pages.
-import { formato, ler, lerHtml, bloco, padrao, montarHtml, textoHtml, manterInterface } from './conversor.js';
+import { formato, ler, lerHtml, bloco, padrao, montarHtml, textoHtml, manterInterface, SO_NO_PC } from './conversor.js';
 
 const $ = s => document.querySelector(s), fmtN = n => n.toLocaleString('pt-BR'), MB = b => (b / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' MB';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -46,7 +46,21 @@ let modelos = [];
 async function carregarLista() {
   try { if (LOCAL) { const l = await api('api/lista'); SEMCLONE = l === null; modelos = SEMCLONE ? await (await fetch(PUBLICO + 'models.json?t=' + Date.now(), { cache: 'no-store' })).json() : l } else { const r = await fetch('models.json?t=' + Date.now(), { cache: 'no-store' }); modelos = r.ok ? await r.json() : [] } }
   catch (e) { try { const r = await caches.match(new URL('models.json', SITE).href); modelos = r ? await r.json() : [] } catch (e2) { modelos = [] } }
-  renderLista();
+  renderDestaque(); renderLista();
+}
+/* cartão de apresentação do navio completo (tela principal): o slug em destaque; sem ele na lista, o cartão fica com o link padrão */
+const DESTAQUE = 'arembepe-navio-completo-estrutura-acessorios';
+function renderDestaque() {
+  const m = modelos.find(x => x.slug === DESTAQUE), a = $('#heroabrir'), mt = $('#herometa'), ch = $('#herochips');
+  if (!a) return;
+  const rel = m ? m.arquivo : 'm/' + DESTAQUE + '.html';
+  a.href = new URL(rel, SEMCLONE ? PUBLICO : SITE).href; if (SEMCLONE) { a.target = '_blank'; a.rel = 'noopener' }
+  if (m) {
+    const d = m.disciplinas || [];
+    if (d.length) ch.innerHTML = d.map(x => `<span>${esc(String(x.label).replace(/^\d+\s*-\s*/, ''))} <b>${fmtN(x.n || 0)}</b></span>`).join('');
+    mt.textContent = (m.pecas ? fmtN(m.pecas) + ' peças · ' : '') + MB(m.bytes || 0).trim() + (m.dataTexto ? ' · ' + m.dataTexto : '');
+  } else mt.textContent = '';
+  $('#herolink').onclick = async () => { const u = new URL(rel, PUBLICO).href; try { await navigator.clipboard.writeText(u); $('#herolink').textContent = 'Link copiado ✓' } catch (e) { prompt('Link do navio completo:', u) } setTimeout(() => $('#herolink').textContent = 'Copiar link', 2200) };
 }
 async function renderLista() {
   const box = $('#lista');
@@ -212,17 +226,64 @@ function mostrarDesfazer(m, bytes) {
 
 // ---------- conversão ----------
 let arquivos = [], gerado = null;
-const log = (t, cls) => { const p = document.createElement('div'); if (cls) p.className = cls; p.textContent = t; $('#log').append(p); $('#log').scrollTop = 1e9 };
+const log = (t, cls) => { const p = document.createElement('div'); if (cls) p.className = cls; p.textContent = t; $('#log').append(p); $('#log').scrollTop = 1e9; return p };
 const estado = t => { $('#estado').textContent = t };
 function addArquivos(lista) {
+  const pc = [];
   for (const f of lista) {
     const fmt = formato(f.name);
     if (!fmt) { log(f.name + ': formato não aceito.', 'err'); continue }
-    if (arquivos.some(a => a.f.name === f.name && a.f.size === f.size)) { log(f.name + ': já está na lista.', 'warn'); continue }
-    if (fmt === 'sw') { log(f.name + ': arquivo do SolidWorks não converte no navegador (precisa da licença). No PC: python publicar_pc.py "' + f.name + '" — ou exporte STEP no SolidWorks e solte o STEP aqui.', 'warn'); continue }
+    if (arquivos.some(a => a.f.name === f.name && a.f.size === f.size) || pc.some(a => a.f.name === f.name && a.f.size === f.size)) { log(f.name + ': já está na lista.', 'warn'); continue }
+    if (SO_NO_PC.has(fmt)) { pc.push({ f, fmt }); continue }
     arquivos.push({ f, fmt, label: f.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ') });
   }
   renderArquivos();
+  if (pc.length) converterNoPc(pc).catch(e => log('Conversão parou: ' + e.message, 'err'));
+}
+/* v1.4: SolidWorks, eDrawings, DWG e PDF 3D viram STEP/STL no PC (o servidor do app chama o programa e a página baixa o resultado).
+   Sem o app (site na internet) não há programa para chamar: a mensagem diz o caminho. */
+const ext = n => (n.split('.').pop() || '').toLowerCase();
+const NOME_PROG = { sw: 'SolidWorks', edw: 'eDrawings', dwg: 'DWG', pdf3d: 'PDF 3D' };
+let convRodando = false;
+async function converterNoPc(pc) {
+  const conv = (LOCAL && LOCAL.conv) || [];
+  const avisa = (f, fmt, porque) => log(f.name + ': ' + porque, 'warn');
+  if (!LOCAL) { for (const { f, fmt } of pc) avisa(f, fmt, 'o ' + NOME_PROG[fmt] + ' só converte no app HTML 3D do PC (no site não há programa para abrir). Abra o app no computador ou exporte STEP e solte o STEP aqui.'); return }
+  const asm = pc.some(x => ext(x.f.name) === 'sldasm');
+  const alvos = [], apoio = [];
+  for (const x of pc) {
+    const e = ext(x.f.name);
+    if (e === 'slddrw') { avisa(x.f, x.fmt, 'desenho do SolidWorks não tem modelo 3D. Solte a peça (.sldprt) ou a montagem (.sldasm).'); continue }
+    if (!conv.includes(e)) { avisa(x.f, x.fmt, 'este PC ainda não converte .' + e + ' aqui. Exporte STEP no programa e solte o STEP.'); continue }
+    if (x.fmt === 'sw' && asm && e === 'sldprt') apoio.push(x); else alvos.push(x);   // peça solta junto com montagem = referência da montagem
+  }
+  if (!alvos.length) return;
+  if (convRodando) { for (const x of alvos) avisa(x.f, x.fmt, 'espere a conversão atual terminar e solte de novo.'); return }
+  convRodando = true;
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
+  const sobe = async x => { const r = await fetch('api/conv/enviar?id=' + id + '&nome=' + encodeURIComponent(x.f.name), { method: 'POST', body: x.f, headers: { 'X-Vis3d': '1' } });
+    if (!r.ok) throw Error(((await r.json().catch(() => null)) || {}).erro || 'o app recusou o envio (HTTP ' + r.status + ')') };
+  try {
+    for (const x of [...apoio, ...alvos]) { const l = log(x.f.name + ': enviando ' + MB(x.f.size) + ' para o app…'); await sobe(x); l.textContent = x.f.name + ': enviado (' + MB(x.f.size) + ').' }
+    for (const x of alvos) {
+      const l = log(x.f.name + (x.fmt === 'edw' ? ': o eDrawings não guarda malha que se exporte; procurando o original para converter no SolidWorks deste PC…' : ': convertendo no ' + NOME_PROG[x.fmt] + ' deste PC — o primeiro leva cerca de 1 minuto…'));
+      await api('api/conv/iniciar', { method: 'POST', body: JSON.stringify({ id, arquivo: x.f.name }) });
+      let d; for (;;) { await new Promise(r => setTimeout(r, 1500)); d = await api('api/conv/estado?id=' + id);
+        l.textContent = x.f.name + ': ' + (d.passos[d.passos.length - 1] || 'convertendo…') + ' (' + d.segundos + ' s)';
+        if (d.estado !== 'rodando') break }
+      if (d.estado !== 'ok') { l.textContent = x.f.name + ': não converteu — ' + (d.erro || 'erro sem detalhe'); l.className = 'err'; for (const av of (d.avisos || [])) log(x.f.name + ': ' + av, 'warn'); continue }
+      const r = await fetch('api/conv/saida?id=' + id, { headers: { 'X-Vis3d': '1' } });
+      if (!r.ok) { l.textContent = x.f.name + ': converteu, mas o resultado não veio (HTTP ' + r.status + ')'; l.className = 'err'; continue }
+      const buf = await r.arrayBuffer(), nome = x.f.name.replace(/\.[^.]+$/, '') + '.step';
+      l.textContent = x.f.name + ': convertido em ' + d.segundos + ' s → ' + nome + ' (' + MB(buf.byteLength) + ').'; l.className = 'ok';
+      for (const av of (d.avisos || [])) log(x.f.name + ': ' + av, 'warn');
+      arquivos.push({ f: new File([buf], nome), fmt: 'step', label: x.f.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ') });
+      renderArquivos();
+    }
+  } finally {
+    convRodando = false;
+    api('api/conv/limpar', { method: 'POST', body: JSON.stringify({ id }) }).catch(() => { });   // apaga a pasta de trabalho do PC
+  }
 }
 /* v1.3: só um HTML SOZINHO pode sair com a interface dele; com mais de um arquivo, tudo vira disciplina de um HTML só */
 const manterHtml = () => arquivos.length === 1 && arquivos[0].fmt === 'html' && !$('#converter').checked;
