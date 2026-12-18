@@ -11,7 +11,7 @@
 :root{color-scheme:dark;--bg:#0c151c;--panel:#111f28;--line:#293c48;--muted:#9eb0bc;--accent:#55e0b4;--warn:#e2ba77;--bad:#ef7d6d}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:14px 'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:#e8f0f4;padding-bottom:env(safe-area-inset-bottom)}
 button,input,select{font:inherit}button,select,.btn{background:#1a2c37;color:#e8f0f4;border:1px solid #38505e;border-radius:7px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
-button:hover,.btn:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}button.pri{background:#1f4a3f;border-color:var(--accent);color:#dffbf1}button.bad{color:var(--bad)}
+button:hover,.btn:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}button.pri{background:#1f4a3f;border-color:var(--accent);color:#dffbf1}button.bad{color:var(--bad)}#verlista[aria-expanded=true]{background:#1f4a3f;border-color:var(--accent);color:#dffbf1}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 20px 14px;border-bottom:1px solid var(--line)}
 h1{font-size:21px;margin:2px 0;font-weight:600;letter-spacing:.4px}h2{font-size:15px;margin:0 0 12px;font-weight:600}.eyebrow{color:var(--accent);font-size:10px;letter-spacing:2px;text-transform:uppercase}
@@ -35,19 +35,19 @@ input[type=text],input[type=password]{background:#0b171f;color:#fff;border:1px s
 dialog{background:var(--panel);color:#e8f0f4;border:1px solid var(--line);border-radius:12px;max-width:min(560px,calc(100vw - 32px));padding:18px}dialog::backdrop{background:#000a}
 dialog ol{padding-left:20px;line-height:1.6}#qr svg{background:#fff;border-radius:8px;display:block;margin:10px auto;max-width:260px;height:auto}
 .link{font:12px ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:#0b171f;border:1px solid var(--line);border-radius:7px;padding:8px}
-@media (max-width:640px){header{padding-left:16px;padding-right:16px}h1{font-size:18px}.file{grid-template-columns:1fr auto}.file input{grid-column:1/-1;grid-row:2}.list{grid-template-columns:1fr}}
+@media (max-width:640px){header{padding-left:16px;padding-right:16px}header>.row{flex-wrap:wrap-reverse;justify-content:flex-end}h1{font-size:18px}.file{grid-template-columns:1fr auto}.file input{grid-column:1/-1;grid-row:2}.list{grid-template-columns:1fr}}
 </style></head>
 <body>
 <header><div><div class="eyebrow">Engenharia naval / modelos 3D</div><h1>HTML 3D</h1></div>
-<div class="row"><span id="net" class="badge">ONLINE</span><button id="cfg" title="Configurar publicação">Publicação</button></div></header>
+<div class="row"><span id="net" class="badge">ONLINE</span><button id="cfg" title="Configurar publicação">Publicação</button><button id="verlista" aria-expanded="false" aria-controls="caixalista" title="Mostrar ou esconder os modelos publicados">Modelos publicados</button></div></header>
 <main>
-<section><div class="row" style="justify-content:space-between"><h2 style="margin:0">Modelos publicados</h2><div class="row"><button id="reload" hidden>Atualizar lista</button><button id="verlista" aria-expanded="false" aria-controls="caixalista">Ver modelos publicados</button></div></div>
-<div id="caixalista" hidden><p class="muted small" id="dica">Toque em <b>Abrir</b> para ver o modelo. <b>Guardar offline</b> deixa o modelo neste aparelho para abrir sem sinal.</p>
-<div id="lista" class="list"><p class="muted">Carregando…</p></div></div>
+<section id="caixalista" hidden><div class="row" style="justify-content:space-between"><h2 style="margin:0">Modelos publicados</h2><button id="reload">Atualizar lista</button></div>
+<p class="muted small" id="dica">Toque em <b>Abrir</b> para ver o modelo. <b>Guardar offline</b> deixa o modelo neste aparelho para abrir sem sinal.</p>
+<div id="lista" class="list"><p class="muted">Carregando…</p></div>
 <div id="desfazer" class="desfazer row" hidden></div></section>
 
 <section id="conv"><h2>Converter e publicar</h2>
-<div id="drop" class="drop" tabindex="0" role="button">Solte aqui os arquivos ou toque para escolher<br><span class="small">STEP · IGES · BREP · IFC · STL · OBJ · GLB · GLTF · HTML<br>Cada arquivo vira uma disciplina, que pode ser ligada e desligada no visualizador. Um HTML sai com a interface dele e só ganha o link e o QR.</span></div>
+<div id="drop" class="drop" tabindex="0" role="button">Solte aqui os arquivos ou toque para escolher<br><span class="small">STEP · IGES · BREP · IFC · STL · OBJ · GLB · GLTF · HTML<br>Pode soltar vários de uma vez (ou em seguida): todos saem num HTML só, cada um na posição da origem do seu arquivo, sem recentrar. Cada arquivo vira uma disciplina, que liga e desliga no visualizador.<br>O HTML sai com Realista, Medir e Caminhar. Um HTML sozinho sai com a interface dele e só ganha o link e o QR.</span></div>
 <input id="pick" type="file" multiple hidden accept=".step,.stp,.iges,.igs,.brep,.ifc,.stl,.obj,.glb,.gltf,.html,.htm,.sldasm,.sldprt">
 <div id="files" class="files"></div>
 <label id="convhtml" class="small row" hidden style="margin-top:10px;gap:8px"><input type="checkbox" id="converter"> Converter o HTML para a tela do HTML 3D (navio, movelaria, HVAC, elétrica, Codex, berço, Revit). Sem marcar, ele sai com a interface dele.</label>

@@ -229,14 +229,19 @@ export async function bloco(d, prog) {
   let o = 4 + head.length + hp; for (const p of parts) { payload.set(p, o); o += p.byteLength }
   const gz = gzipSync(payload, { level: 6, mtime: 0 });
   // caixa do conjunto (para conferir unidade e eixo antes de publicar)
-  const bb = new THREE.Box3(), gb = new Map();
+  const bb = new THREE.Box3(), gb = new Map(), escs = new Map(), pors = new Map();
   for (let k = 0; k < I.n.length; k++) {
     const m = meshes[I.m[k]]; let b = gb.get(I.m[k]);
     if (!b) { b = new THREE.Box3(new THREE.Vector3(m.b[0], m.b[1], m.b[2]), new THREE.Vector3(m.b[0] + m.b[3] * 65535, m.b[1] + m.b[4] * 65535, m.b[2] + m.b[5] * 65535)); gb.set(I.m[k], b) }
-    const a = I.t.slice(k * 13, k * 13 + 13); M.set(a[0], a[3], a[6], a[9], a[1], a[4], a[7], a[10], a[2], a[5], a[8], a[11], 0, 0, 0, 1); bb.union(b.clone().applyMatrix4(M));
+    const a = I.t.slice(k * 13, k * 13 + 13); M.set(a[0], a[3], a[6], a[9], a[1], a[4], a[7], a[10], a[2], a[5], a[8], a[11], 0, 0, 0, 1);
+    const bk = b.clone().applyMatrix4(M); bb.union(bk);
+    escadaPorta(src.inst[k], bk, escs, pors);
   }
   const tam = bb.isEmpty() ? [0, 0, 0] : bb.getSize(new THREE.Vector3()).toArray();
-  return { key, label, n: I.n.length, tri, b64: base64(gz), bruto: payload.length, red, tam };
+  /* v1.3: caixa em metro, na posição da origem do arquivo (nada é recentrado), para conferir vários modelos juntos */
+  const cx = bb.isEmpty() ? null : [bb.min.toArray(), bb.max.toArray()];
+  const { lad, door } = listasEscadaPorta(escs, pors);
+  return { key, label, n: I.n.length, tri, b64: base64(gz), bruto: payload.length, red, tam, cx, lad, door };
 }
 
 export function base64(u8) {
@@ -259,7 +264,65 @@ export function montarHtml(molde, discs, meta) {
   s = s.replace('<script type="application/json" id="meta">{}</script>', () => '<script type="application/json" id="meta">' + JSON.stringify(meta).replace(/</g, '\\u003c') + '</script>');
   // data-off: a disciplina abre desligada (liga pela lista), p.ex. a 2ª configuração do berço, que se sobrepõe à 1ª
   const blocos = discs.map(d => `<script class="disc" type="application/octet-stream" data-k="${esc(d.key)}" data-label="${esc(d.label)}" data-n="${d.n}" data-tri="${d.tri}"${d.cor ? ` data-c="${d.cor}"` : ''}${d.off ? ' data-off="1"' : ''}>${d.b64}</script>`).join('');
-  return s.replace('<!--DISCIPLINAS-->', () => blocos);
+  return caminharListas(s, discs).replace('<!--DISCIPLINAS-->', () => blocos);
+}
+
+/* v1.3 — Caminhar v2 (o mesmo do PC: HTML 3D - COD\pacote\caminhar.js): piso, obstáculo e projeção saem das disciplinas.
+   Mesma regra do pacote_vista.py, olhando a chave e também o nome (no site a chave é d0, d1…). Sem piso, o Caminhar
+   anda num chão virtual na base do modelo. A partida (SPAWN) é achada pela própria página ao entrar. */
+const PISO_K = /^(piso|estrutura|escada|estrado|degrau)|^est[CIP]?(_\d+)?$/i;
+const PISO_N = /(^|[^a-z])(piso|estrutura|escada|estrado|degrau|conves|deck|pavimento|laje|plataforma)/;
+const NAO_OBST_K = /^(piso|estrado|teto|isoteto|forro|bottom)|pessoa|hoje|propost|^conf$|^crit$|recorte|^tampa$|^sai$/i;
+const NAO_OBST_N = /(^|[^a-z])(piso|estrado|teto|forro)/;
+const PROJ_K = /^(qep|paineis|ele_outros|acab_outros|mec)(_\d+)?$/;
+const semAcento = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+export function caminharListas(s, discs) {
+  const lista = f => '[' + discs.filter(f).map(d => "'" + String(d.key).replace(/[^\w-]/g, '') + "'").join(',') + ']';
+  const piso = d => PISO_K.test(d.key) || PISO_N.test(semAcento(d.label));
+  const obst = d => !NAO_OBST_K.test(d.key) && !NAO_OBST_N.test(semAcento(d.label));
+  return s.replace(/\/\*GROUND\*\/\[[^\]]*\]/, () => '/*GROUND*/' + lista(piso))
+    .replace(/\/\*BLOCK\*\/\[[^\]]*\]/, () => '/*BLOCK*/' + lista(obst))
+    .replace(/\/\*PD\*\/\[[^\]]*\]/, () => '/*PD*/' + lista(d => PROJ_K.test(d.key)))
+    .replace(/\/\*SPAWN\*\/(null|\{[^}]*\})/, '/*SPAWN*/null')
+    .replace('/*LAD*/[]', () => '/*LAD*/[' + junta(discs, 'lad') + ']')
+    .replace('/*DOOR*/[]', () => '/*DOOR*/[' + junta(discs, 'door') + ']');
+}
+const junta = (discs, k) => [...new Set(discs.map(d => d[k]).filter(Boolean))].join(',');
+
+/* v1.3 (16/12) — escada vertical e soleira de porta do Caminhar, como na página de acessórios do Arembepe
+   (l1_escada_vertical.py de 14/12): a caixa sai do NOME da peça ou da montagem em que ela está.
+   Escada vertical = trecho do caminho que começa por ESCADA VERTICAL / ESCADA_VERTICAL / ESCADA-n, com mais de 1,5 m
+   de altura (ESCADA-n só se tiver até 1 m de lado: escada inclinada não entra). Porta = trecho com PORTA (sem VISITA);
+   a caixa alarga 0,7 m para os lados e 1 m para baixo: perto dela o passo vai até 0,85 m (soleira de porta estanque). */
+const ESC_RX = /^(ESCADA_VERTICAL|ESCADA VERTICAL|ESCADA-\d)/i;
+function escadaPorta(it, b, escs, pors) {
+  if (!it) return;
+  const segs = [...String(it.group || '').split('/').filter(Boolean), it.name || ''];
+  const n = segs.findIndex(x => ESC_RX.test(x));
+  if (n >= 0) { const k = segs.slice(0, n + 1).join('/'); const e = escs.get(k); if (e) e.b.union(b); else escs.set(k, { n: segs[n], b: b.clone() }) }
+  for (let i = 0; i < segs.length; i++) if (/PORTA/i.test(segs[i]) && !/VISITA/i.test(segs[i])) {
+    const k = segs.slice(0, /^MONT_PORTAS/i.test(segs[i]) && i + 1 < segs.length ? i + 2 : i + 1).join('/');
+    const p = pors.get(k); if (p) p.union(b); else pors.set(k, b.clone()); break;
+  }
+}
+function listasEscadaPorta(escs, pors) {
+  const f = x => x.toFixed(3), lad = [], door = [];
+  for (const { n, b } of escs.values()) {
+    const s = b.getSize(new THREE.Vector3());
+    if (s.z <= 1.5 || (!/VERTICAL/i.test(n) && Math.max(s.x, s.y) > 1)) continue;
+    lad.push(`{n:${JSON.stringify(n)},x0:${f(b.min.x)},x1:${f(b.max.x)},y0:${f(b.min.y)},y1:${f(b.max.y)},z0:${f(b.min.z)},z1:${f(b.max.z)}}`);
+  }
+  for (const b of pors.values()) door.push(`[${f(b.min.x - .7)},${f(b.max.x + .7)},${f(b.min.y - .7)},${f(b.max.y + .7)},${f(b.min.z - 1)},${f(b.max.z + .3)}]`);
+  return { lad: lad.join(','), door: door.join(',') };
+}
+// lista de um HTML já gerado (/*LAD*/[...] ou /*DOOR*/[...]), em texto, com colchete dentro respeitado
+function listaCrua(t, marca) {
+  let i = t.indexOf(marca); if (i < 0) return ''; i += marca.length; if (t[i] !== '[') return '';
+  let dep = 0, str = false;
+  for (let j = i; j < t.length; j++) { const c = t[j];
+    if (str) { if (c === '\\') j++; else if (c === '"') str = false; continue }
+    if (c === '"') str = true; else if (c === '[') dep++; else if (c === ']' && --dep === 0) return t.slice(i + 1, j).trim() }
+  return '';
 }
 
 // malha única com cor por vértice (HTML do Codex) -> uma peça por parte conexa, agrupada pela cor
@@ -389,8 +452,10 @@ export function lerHtml(texto, nome) {
   const doc = new DOMParser().parseFromString(texto, 'text/html'), base = nome.replace(/\.html?$/i, '');
   const titulo = (doc.querySelector('title')?.textContent || base).trim();
   const discs = [...doc.querySelectorAll('script.disc')];
-  if (discs.length)   // formato do navio: os blocos já estão no formato final
-    return discs.map(el => ({ label: el.dataset.label, src: { bloco: { key: el.dataset.k, label: el.dataset.label, n: +el.dataset.n, tri: +el.dataset.tri, b64: el.textContent.trim(), red: [], bruto: 0 } } }));
+  if (discs.length) {   // formato do navio: os blocos já estão no formato final; escadas verticais e portas vão no 1º
+    const lad = listaCrua(texto, '/*LAD*/'), door = listaCrua(texto, '/*DOOR*/');
+    return discs.map((el, i) => ({ label: el.dataset.label, src: { bloco: { key: el.dataset.k, label: el.dataset.label, n: +el.dataset.n, tri: +el.dataset.tri, b64: el.textContent.trim(), red: [], bruto: 0, lad: i ? '' : lad, door: i ? '' : door } } }));
+  }
   const md = doc.getElementById('modeldata');
   if (md && md.textContent.trim().length > 50) {   // formato movelaria/HVAC/elétrica: um bloco, floats soltos (ou indexados)
     const bin = abrir(b64bytes(md.textContent)), dv = new DataView(bin.buffer, bin.byteOffset, bin.byteLength), hl = dv.getUint32(0, true);

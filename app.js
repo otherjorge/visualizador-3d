@@ -50,7 +50,7 @@ async function carregarLista() {
 }
 async function renderLista() {
   const box = $('#lista');
-  if (!modelos.length) { box.innerHTML = '<p class="muted">Nenhum modelo publicado ainda. Converta um arquivo abaixo.</p>'; return }
+  if (!modelos.length) { box.innerHTML = '<p class="muted">Nenhum modelo publicado ainda.</p>'; return }
   const ord = [...modelos].sort((a, b) => (b.data || '').localeCompare(a.data || ''));
   box.replaceChildren(...await Promise.all(ord.map(async m => {
     const url = new URL(m.arquivo, SEMCLONE ? PUBLICO : SITE).href, off = !LOCAL && await emCache(url), c = document.createElement('div'); c.className = 'card';
@@ -71,12 +71,13 @@ async function renderLista() {
   })));
 }
 $('#reload').onclick = carregarLista;
-// a lista vem fechada e só aparece quando pedida (Jorge 30/10: "quero só ver se eu pedir pra ver a lista")
-$('#verlista').onclick = () => {
-  const abre = $('#caixalista').hidden;
-  $('#caixalista').hidden = $('#reload').hidden = !abre;
-  $('#verlista').textContent = abre ? 'Fechar lista' : 'Ver modelos publicados'; $('#verlista').setAttribute('aria-expanded', abre);
+// a tela é só a conversão; o botão "Modelos publicados" do canto de cima mostra a lista e,
+// clicado de novo, esconde (Jorge 30/10 e 16/12). A conversão fica sempre na tela.
+const verLista = abre => {
+  $('#caixalista').hidden = !abre; $('#verlista').setAttribute('aria-expanded', abre);
+  if (abre) scrollTo(0, 0);
 };
+$('#verlista').onclick = () => verLista($('#caixalista').hidden);
 
 // ---------- QR ----------
 function mostrarQr(titulo, url) {
@@ -223,11 +224,12 @@ function addArquivos(lista) {
   }
   renderArquivos();
 }
-const manterHtml = () => arquivos.some(a => a.fmt === 'html') && !$('#converter').checked;
+/* v1.3: só um HTML SOZINHO pode sair com a interface dele; com mais de um arquivo, tudo vira disciplina de um HTML só */
+const manterHtml = () => arquivos.length === 1 && arquivos[0].fmt === 'html' && !$('#converter').checked;
 $('#converter').onchange = () => renderArquivos();
 function renderArquivos() {
   const box = $('#files'); box.replaceChildren();
-  $('#convhtml').hidden = !arquivos.some(a => a.fmt === 'html');
+  $('#convhtml').hidden = !(arquivos.length === 1 && arquivos[0].fmt === 'html');
   arquivos.forEach((a, i) => {
     const r = document.createElement('div'); r.className = 'file';
     r.innerHTML = `<div><div class="nm">${esc(a.f.name)}</div><div class="fmt">${a.fmt.toUpperCase()} · ${MB(a.f.size)}${a.fmt === 'html' ? (manterHtml() ? ' · interface do próprio HTML (só ganha link e QR)' : ' · disciplinas do próprio HTML') : ''}</div></div>
@@ -246,6 +248,18 @@ drop.ondragover = e => { e.preventDefault(); drop.classList.add('on') }; drop.on
 drop.ondrop = e => { e.preventDefault(); drop.classList.remove('on'); addArquivos(e.dataTransfer.files) };
 
 const tick = () => new Promise(r => setTimeout(r, 30));
+/* v1.3 (Jorge 16/12: "tudo tem origem"): vários arquivos entram cada um na origem do seu arquivo, nada é recentrado.
+   Disciplina longe de todas as outras costuma ser unidade ou eixo trocado: avisa, mas não mexe. */
+function conferirOrigem(discs) {
+  log('Posição: cada arquivo entrou pela origem dele (nada foi recentrado).', 'ok');
+  const cx = discs.filter(d => d.cx), une = l => l.reduce((b, d) => [b[0].map((v, i) => Math.min(v, d.cx[0][i])), b[1].map((v, i) => Math.max(v, d.cx[1][i]))], [[1e9, 1e9, 1e9], [-1e9, -1e9, -1e9]]);
+  if (cx.length < 2) return;
+  for (const d of cx) {
+    const o = une(cx.filter(x => x !== d)), tam = Math.max(...[0, 1, 2].map(i => o[1][i] - o[0][i]), ...[0, 1, 2].map(i => d.cx[1][i] - d.cx[0][i]));
+    const dist = Math.hypot(...[0, 1, 2].map(i => Math.max(0, o[0][i] - d.cx[1][i], d.cx[0][i] - o[1][i])));
+    if (dist > Math.max(5, tam)) log(`  ${d.label}: está a ${dist.toFixed(1)} m dos outros modelos. Se era para ficar junto, confira a unidade e o eixo desse arquivo (ou a origem dele no programa de onde saiu).`, 'warn');
+  }
+}
 const metaDe = (origem, nota) => ({ titulo: ($('#projeto').value || 'Modelo') + ' • ' + ($('#sub').value || '3D'), projeto: $('#projeto').value || 'MODELO', sub: $('#sub').value || 'modelo 3D',
   origem, nota, gerado: new Date().toLocaleString('pt-BR') });
 function pronto(g, t0, oque) {   // g = {html, meta, discs, pecas, interface?}: resumo, prévia e botão de publicar
@@ -288,6 +302,7 @@ $('#go').onclick = async () => {
     }
     const usadas = new Set();   // chave de disciplina única (dois HTMLs do navio trazem as mesmas chaves)
     for (const d of discs) { let k = d.key, i = 2; while (usadas.has(k)) k = d.key + '_' + i++; usadas.add(k); d.key = k }
+    if (arquivos.length > 1) conferirOrigem(discs);
     estado('Montando o HTML…'); await tick();
     const meta = metaDe([...new Set(origens)].join(' + '), 'Cores originais do arquivo. Convertido pelo HTML 3D.'), pecas = discs.reduce((s, d) => s + d.n, 0);
     pronto({ html: montarHtml(molde, discs, meta), meta, discs: discs.map(d => ({ label: d.label, n: d.n })), pecas }, t0, `${discs.length} disciplina(s) · ${fmtN(pecas)} peças`);
