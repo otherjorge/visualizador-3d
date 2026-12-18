@@ -1246,5 +1246,145 @@
   "bytes": 3014259,
   "data": "2026-12-15T13:38:49.157693-03:00",
   "dataTexto": "15/12/2026, 13:38:49"
+ },
+ {
+  "slug": "arembepe-navio-completo-tubulacao",
+  "projeto": "AREMBEPE",
+  "sub": "navio completo tubulacao",
+  "arquivo": "m/arembepe-navio-completo-tubulacao.html",
+  "disciplinas": [
+   {
+    "label": "01 Estrutura",
+    "n": 1567
+   },
+   {
+    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
+    "n": 138
+   },
+   {
+    "label": "05 Tubulação · Esgoto de porão",
+    "n": 102
+   },
+   {
+    "label": "05 Tubulação · Lastro e incêndio",
+    "n": 248
+   },
+   {
+    "label": "05 Tubulação · Arrefecimento (waterjet / PM)",
+    "n": 269
+   },
+   {
+    "label": "02 Escadas, estrados e portas (acessórios, só para caminhar)",
+    "n": 199
+   }
+  ],
+  "pecas": 2523,
+  "bytes": 11369570,
+  "data": "2026-12-18T16:36:09.927978-03:00",
+  "dataTexto": "18/12/2026, 16:36:09"
+ },
+ {
+  "slug": "arembepe-duplo-fundo-pm-tubulacao",
+  "projeto": "AREMBEPE",
+  "sub": "duplo fundo pm tubulacao",
+  "arquivo": "m/arembepe-duplo-fundo-pm-tubulacao.html",
+  "disciplinas": [
+   {
+    "label": "01 Estrutura",
+    "n": 937
+   },
+   {
+    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
+    "n": 99
+   },
+   {
+    "label": "05 Tubulação · Esgoto de porão",
+    "n": 102
+   },
+   {
+    "label": "05 Tubulação · Lastro e incêndio",
+    "n": 153
+   },
+   {
+    "label": "05 Tubulação · Arrefecimento (waterjet / PM)",
+    "n": 265
+   }
+  ],
+  "pecas": 1556,
+  "bytes": 6169676,
+  "data": "2026-12-18T16:36:09.927978-03:00",
+  "dataTexto": "18/12/2026, 16:36:09"
+ },
+ {
+  "slug": "arembepe-conves-principal-tubulacao",
+  "projeto": "AREMBEPE",
+  "sub": "conves principal tubulacao",
+  "arquivo": "m/arembepe-conves-principal-tubulacao.html",
+  "disciplinas": [
+   {
+    "label": "01 Estrutura",
+    "n": 391
+   },
+   {
+    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
+    "n": 21
+   },
+   {
+    "label": "05 Tubulação · Lastro e incêndio",
+    "n": 59
+   },
+   {
+    "label": "05 Tubulação · Arrefecimento (waterjet / PM)",
+    "n": 11
+   }
+  ],
+  "pecas": 482,
+  "bytes": 2324002,
+  "data": "2026-12-18T16:36:09.927978-03:00",
+  "dataTexto": "18/12/2026, 16:36:09"
+ },
+ {
+  "slug": "arembepe-conves-castelo-tubulacao",
+  "projeto": "AREMBEPE",
+  "sub": "conves castelo tubulacao",
+  "arquivo": "m/arembepe-conves-castelo-tubulacao.html",
+  "disciplinas": [
+   {
+    "label": "01 Estrutura",
+    "n": 537
+   },
+   {
+    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
+    "n": 16
+   },
+   {
+    "label": "05 Tubulação · Lastro e incêndio",
+    "n": 44
+   }
+  ],
+  "pecas": 597,
+  "bytes": 1693068,
+  "data": "2026-12-18T16:36:09.927978-03:00",
+  "dataTexto": "18/12/2026, 16:36:09"
+ },
+ {
+  "slug": "arembepe-passadico-tijupa-tubulacao",
+  "projeto": "AREMBEPE",
+  "sub": "passadico tijupa tubulacao",
+  "arquivo": "m/arembepe-passadico-tijupa-tubulacao.html",
+  "disciplinas": [
+   {
+    "label": "01 Estrutura",
+    "n": 36
+   },
+   {
+    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
+    "n": 15
+   }
+  ],
+  "pecas": 51,
+  "bytes": 1208878,
+  "data": "2026-12-18T16:36:09.927978-03:00",
+  "dataTexto": "18/12/2026, 16:36:09"
  }
 ]
