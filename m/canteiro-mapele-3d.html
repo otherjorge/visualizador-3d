@@ -2760,6 +2760,18 @@ function britaPortaria(){const g=new T.Group();g.name='Pátio da portaria · bri
  const NS=10,NT=4,L=acc();const pt=(i,j)=>{const q=Q(-3+18*i/NS,.3+8.7*j/NT);const h=altura(q[0],q[1]);return[q[0],q[1],(h==null?.6:h)+.025]};
  for(let i=0;i<NS;i++)for(let j=0;j<NT;j++)quad4(L,pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1),[0,0],[1,0],[1,1],[0,1]);
  const m=malhaL(L,new T.MeshStandardMaterial({map:tx,roughness:1,metalness:0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),'Brita do pátio da portaria',g);if(m){m.receiveShadow=true}}
+function extrasV33(){const g=new T.Group();g.name='Extras v33 · fotos 12/13/20';S.add(g);
+ const M=(c,r,m)=>new T.MeshStandardMaterial({color:c,roughness:r==null?.7:r,metalness:m||0}),my=M(0xe3c62a,.55,.25),ms=M(0x4a3a30,.7,.5);
+ const gz=(x,y)=>{const h=altura(x,y);return h==null?0.8:h};
+ const add=(geo,mat,x,y,z,nome,rz)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);if(rz)m.rotation.z=rz;m.name=nome;m.castShadow=!PHONE;m.receiveShadow=true;g.add(m);return m};
+ /* foto 12: viga/passarela amarela (treliça com escada) apoiada em cavaletes de aço — posição lida da ortofoto (duas vigas no cais) */
+ for(const[cx,cy,L,a]of[[-20,-28,12.5,-.16],[2,-3,12,0]]){const z=gz(cx,cy),ca=Math.cos(a),sa=Math.sin(a);
+  add(new T.BoxGeometry(L,.5,.5),my,cx,cy,z+1.15,'Viga amarela sobre cavaletes',a);
+  add(new T.BoxGeometry(L,.06,.06),my,cx,cy+.2,z+1.55,'Viga amarela · corrimão',a);
+  for(const u of[-.42,0,.42]){const px=cx+u*L*ca,py=cy+u*L*sa;
+   for(const sd of[-1,1]){add(new T.BoxGeometry(.06,.06,1.25),ms,px,py+sd*.25,z+.6,'Cavalete · perna').rotation.x=sd*.35}
+   add(new T.BoxGeometry(.08,.7,.08),ms,px,py,z+.95,'Cavalete · travessa',a)}}
+}
 function extrasV27(){const g=new T.Group();g.name='Extras v27 · fotos de 18/12';S.add(g);
  const M=(c,r,m)=>new T.MeshStandardMaterial({color:c,roughness:r==null?.8:r,metalness:m||0}),mc=M(0x9a9a94,.95),mm=M(0x8a5a2b,.9),mz=M(0x2d5f8c,.6,.35),mv=M(0x1f8f4a,.7),mf=M(0x6c7378,.5,.7),mt=M(0x2f353b,.6,.4);
  const put=(geo,mat,x,y,z,nome,rx,ry)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);if(rx)m.rotation.x=rx;if(ry)m.rotation.y=ry;m.name=nome;m.castShadow=!PHONE;m.receiveShadow=true;g.add(m);return m};
@@ -2987,7 +2999,7 @@ function platoE42(){const g=new T.Group();g.name='Almoxarifado 300 m² · passei
  malhaL(Ly,D2({color:0xe7bf1c,roughness:.6}),'Passeio nordeste · traços amarelos',g);
  const r=malhaL(Lr,D2({color:0x1d4fb4,roughness:.45,metalness:.35}),'Guarda-corpo azul do platô (foto 01)',g);if(r)blocoF.push(r)}
 function platRefAntigo(p){const MN=matsNovo(),g=new T.Group();g.name='Refeitório antigo · plataforma, contêineres e escadas';gP.add(g);
- try{taludeNorte()}catch(e){console.warn('talude norte',e)}try{extrasV27()}catch(e){console.warn('extras v27',e)}try{britaPortaria()}catch(e){console.warn('brita portaria',e)}try{galpaoDieselA15()}catch(e){console.warn('A15 diesel',e)}
+ try{taludeNorte()}catch(e){console.warn('talude norte',e)}try{extrasV27()}catch(e){console.warn('extras v27',e)}try{britaPortaria()}catch(e){console.warn('brita portaria',e)};try{extrasV33()}catch(e){console.warn('extras v33',e)}try{galpaoDieselA15()}catch(e){console.warn('A15 diesel',e)}
  try{jardimOeste(p.base+.27)}catch(e){console.warn('jardim oeste',e)}
  try{platoE42()}catch(e){console.warn('platô E42',e)}
  if(!MN.conc2){MN.conc2=MN.conc.clone();MN.conc2.side=T.DoubleSide}
