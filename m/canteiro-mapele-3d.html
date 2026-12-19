@@ -1787,7 +1787,7 @@ function portaria(p){
    const cc=[n1.clone().add(n2),n1.clone().sub(n2),n1.clone().negate().sub(n2),n1.clone().negate().add(n2)];
    for(let i=0;i<4;i++){const p0=cc[i],p1=cc[(i+1)%4];quad4(Ltr,A3.clone().add(p0).toArray(),A3.clone().add(p1).toArray(),B3.clone().add(p1).toArray(),B3.clone().add(p0).toArray(),[0,0],[1,0],[1,1],[0,1])}};
   for(const x of[12.67,14.57])ROD([x,-dp+.15,zt(x)],[x,-.02,4.2],.022);
-  BX(Lr,16.45,17.65,-.3,4.75,2.88,3.0,.5);for(const y of[1.32,4.27])ROD([17.5,y,3.0],[16.47,y,4.2],.02)}
+  BX(Lmq,16.45,17.65,-.3,4.75,2.88,3.0,.5);/* v32: cobertura das catracas AZUL (foto 03) */for(const y of[1.32,4.27])ROD([17.5,y,3.0],[16.47,y,4.2],.02)}
  // folhas de porta abertas
  QX(Lpo,12.79,.15,1.0,0,2.1);   // DWG-021-03: a abertura da fachada B é a passagem das catracas (sem folha de porta)
  for(const z of[0,ZU])QX(Lpm,12.43,10.08,10.95,z,z+2.1);
@@ -2751,6 +2751,15 @@ function gramaTex(){if(gramaTex.t)return gramaTex.t;const c=document.createEleme
  for(let i=0;i<2600;i++){const v=r();x.fillStyle=v<.4?'#4a6323':v<.75?'#6f8e38':v<.92?'#84a148':'#8c874a';x.fillRect(r()*128,r()*128,1+r()*1.5,2+r()*3)}
  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;if(T.SRGBColorSpace)t.colorSpace=T.SRGBColorSpace;return gramaTex.t=t}
 /* ---------- v27 (Jorge 18/12, fotos 14 e 16): poço de concreto, balanço de madeira, container BELOV SEGURANÇA, torre d'água metálica, banheiro químico. Posições APROXIMADAS pelas fotos (sem coordenada de levantamento). ---------- */
+/* v32 (Jorge 18/12, foto 03): o pátio entre os portões e a portaria é BRITA (pedra cinza solta), não asfalto. Faixa ao longo da fachada oeste do E41, assentada no terreno. */
+function britaPortaria(){const g=new T.Group();g.name='Pátio da portaria · brita';gP.add(g);
+ const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#8d8b85';x.fillRect(0,0,256,256);let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let i=0;i<5200;i++){const v=r();x.fillStyle=v<.3?'#6f6d68':v<.6?'#a6a49d':v<.85?'#7d7a74':'#bdbab2';x.beginPath();x.arc(r()*256,r()*256,.8+r()*1.9,0,7);x.fill()}
+ const tx=new T.CanvasTexture(c);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(9,9);if(T.SRGBColorSpace)tx.colorSpace=T.SRGBColorSpace;
+ const B=[-102.6,29.4],d=[.476,.881],nw=[-.881,.476],Q=(s_,t)=>[B[0]+d[0]*s_+nw[0]*t,B[1]+d[1]*s_+nw[1]*t];
+ const NS=10,NT=4,L=acc();const pt=(i,j)=>{const q=Q(-3+18*i/NS,.3+8.7*j/NT);const h=altura(q[0],q[1]);return[q[0],q[1],(h==null?.6:h)+.025]};
+ for(let i=0;i<NS;i++)for(let j=0;j<NT;j++)quad4(L,pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1),[0,0],[1,0],[1,1],[0,1]);
+ const m=malhaL(L,new T.MeshStandardMaterial({map:tx,roughness:1,metalness:0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),'Brita do pátio da portaria',g);if(m){m.receiveShadow=true}}
 function extrasV27(){const g=new T.Group();g.name='Extras v27 · fotos de 18/12';S.add(g);
  const M=(c,r,m)=>new T.MeshStandardMaterial({color:c,roughness:r==null?.8:r,metalness:m||0}),mc=M(0x9a9a94,.95),mm=M(0x8a5a2b,.9),mz=M(0x2d5f8c,.6,.35),mv=M(0x1f8f4a,.7),mf=M(0x6c7378,.5,.7),mt=M(0x2f353b,.6,.4);
  const put=(geo,mat,x,y,z,nome,rx,ry)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);if(rx)m.rotation.x=rx;if(ry)m.rotation.y=ry;m.name=nome;m.castShadow=!PHONE;m.receiveShadow=true;g.add(m);return m};
@@ -2804,6 +2813,8 @@ function taludeNorte(){const D=AMB.taludeNorte;if(!D||!D.xq)return;const g=new T
    quad4(Ls_,c0,c1,[q1[0],q1[1],q1[2]-.02],[q0[0],q0[1],q0[2]-.02],[ac/4,0],[(ac+dl)/4,0],[(ac+dl)/4,1],[ac/4,1])}
   else quad4(Lt,w0,w1,[q1[0],q1[1],q1[2]-.02],[q0[0],q0[1],q0[2]-.02],[ac/1.2,0],[(ac+dl)/1.2,0],[(ac+dl)/1.2,1.8],[ac/1.2,1.8]);ac+=dl}
  const P=[];for(let i=0;i<n;i++){if(corr(D.xq[i],D.yq[i]))break;P.push([D.xq[i],D.yq[i],D.zq[i]])}
+ /* v32 (Jorge 15/12 + 19/12: linha vermelha em L): o guarda-corpo azul faz canto de 90° colado ao prédio — corre paralelo à fachada norte e vira para o sul ao longo da empena oeste (canto a 2,6 m do canto NO do E41), em vez de cortar o canto na diagonal */
+ if(P.length&&E41){const z0=P[0][2],Cn=[-71.67,41.67];P.unshift([Cn[0],Cn[1],z0]);P.unshift([Cn[0]-.364*6,Cn[1]-.931*6,z0])}
  // hidrante de coluna vermelho na quina nordeste do refeitório antigo, no alto do talude (foto 4 de 16/12)
  {const Lh=acc(),c0=[-48.4,26.7],sh0=hidShift(c0),c=[c0[0]+sh0[0],c0[1]+sh0[1]],u=[.92,-.39],z=zb41+.27;caixa(Lh,c,u,.18,.18,z,.75);caixa(Lh,c,u,.26,.26,z+.75,.08);caixa(Lh,c,u,.12,.12,z+.83,.12);
   for(const sd of[-1,1])caixa(Lh,[c[0]+u[0]*sd*.15,c[1]+u[1]*sd*.15],u,.12,.1,z+.45,.1);
@@ -2976,7 +2987,7 @@ function platoE42(){const g=new T.Group();g.name='Almoxarifado 300 m² · passei
  malhaL(Ly,D2({color:0xe7bf1c,roughness:.6}),'Passeio nordeste · traços amarelos',g);
  const r=malhaL(Lr,D2({color:0x1d4fb4,roughness:.45,metalness:.35}),'Guarda-corpo azul do platô (foto 01)',g);if(r)blocoF.push(r)}
 function platRefAntigo(p){const MN=matsNovo(),g=new T.Group();g.name='Refeitório antigo · plataforma, contêineres e escadas';gP.add(g);
- try{taludeNorte()}catch(e){console.warn('talude norte',e)}try{extrasV27()}catch(e){console.warn('extras v27',e)}try{galpaoDieselA15()}catch(e){console.warn('A15 diesel',e)}
+ try{taludeNorte()}catch(e){console.warn('talude norte',e)}try{extrasV27()}catch(e){console.warn('extras v27',e)}try{britaPortaria()}catch(e){console.warn('brita portaria',e)}try{galpaoDieselA15()}catch(e){console.warn('A15 diesel',e)}
  try{jardimOeste(p.base+.27)}catch(e){console.warn('jardim oeste',e)}
  try{platoE42()}catch(e){console.warn('platô E42',e)}
  if(!MN.conc2){MN.conc2=MN.conc.clone();MN.conc2.side=T.DoubleSide}
