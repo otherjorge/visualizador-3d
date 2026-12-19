@@ -1386,5 +1386,21 @@
   "bytes": 1208878,
   "data": "2026-12-18T16:36:09.927978-03:00",
   "dataTexto": "18/12/2026, 16:36:09"
+ },
+ {
+  "slug": "canteiro-mapele-3d",
+  "projeto": "Canteiro Mapele",
+  "sub": "3D",
+  "arquivo": "m/canteiro-mapele-3d.html",
+  "disciplinas": [
+   {
+    "label": "Canteiro completo",
+    "n": 370
+   }
+  ],
+  "pecas": 370,
+  "bytes": 22176309,
+  "data": "2026-12-19T16:43:58.483260-03:00",
+  "dataTexto": "19/12/2026, 16:43:58"
  }
 ]
