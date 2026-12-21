@@ -974,13 +974,14 @@ function wRefresh(){wGround=meshList.filter(m=>m.visible&&W_GROUND.has(m.userDat
  wNC=null;window.__wl=false}
 /* só testa raios contra o que está a menos de 2,4 m (refeito ao andar 0,5 m): não varre a sala inteira a cada raio */
 function wNear(x,y){if(wNC&&Math.abs(x-wNC.x)<.5&&Math.abs(y-wNC.y)<.5)return;wNC={x,y};const R=2.4,nr=m=>{const b=m.userData.wbox;return b.max.x>x-R&&b.min.x<x+R&&b.max.y>y-R&&b.min.y<y+R};wNB=wBlock.filter(nr);wNG=wGround.filter(nr)}
-function wEye(){return new THREE.Vector3(wX,wY,wFeet+W_EYE)}
+function wEyeH(){if(typeof wInDoor!=='function'||!wInDoor(wX,wY,wFeet+.5))return W_EYE;wNear(wX,wY);for(let h=W_EYE;h>=1.0;h-=.1){let bate=false;for(let k=0;k<8&&!bate;k++){const a=k*Math.PI/4;wRay.set(new THREE.Vector3(wX,wY,wFeet+h),new THREE.Vector3(Math.cos(a),Math.sin(a),0));wRay.near=0;wRay.far=.14;if(wRay.intersectObjects(wNB,false).length)bate=true}if(!bate)return h}return 1.0}
+function wEye(){return new THREE.Vector3(wX,wY,wFeet+wEyeH())}
 function wCam(){const e=wEye(),cp=Math.cos(wPitch);camera.position.copy(e);camera.lookAt(e.x+cp*Math.cos(wYaw),e.y+cp*Math.sin(wYaw),e.z+Math.sin(wPitch));camera.near=.05;camera.far=300;camera.updateProjectionMatrix();dirty=true}
 /* v35b: pé com 25 cm (mediana de 5 pontos): não cai na fresta entre as chapas do estrado */
-function wFloor(x,y,z0){wNear(x,y);const zs=[];for(const [ox,oy] of [[0,0],[.12,0],[-.12,0],[0,.12],[0,-.12]]){wRay.set(new THREE.Vector3(x+ox,y+oy,z0),new THREE.Vector3(0,0,-1));wRay.near=0;wRay.far=1.3;const h=wRay.intersectObjects(wNG,false);zs.push(h.length?h[0].point.z:-1e9)}if(zs[0]<-1e8&&zs.every(v=>v<-1e8))return wVF;const c0=zs[0];zs.sort((p,q)=>p-q);const m=Math.max(c0,zs[2]);return m<-1e8?zs.filter(v=>v>-1e8).pop():m}
+function wFloor(x,y,z0){wNear(x,y);const zs=[];for(const [ox,oy] of [[0,0],[.12,0],[-.12,0],[0,.12],[0,-.12]]){wRay.set(new THREE.Vector3(x+ox,y+oy,z0),new THREE.Vector3(0,0,-1));wRay.near=0;wRay.far=1.3;const h=wRay.intersectObjects(wNG,false);zs.push(h.length?h[0].point.z:-1e9)}if(zs[0]<-1e8&&zs.every(v=>v<-1e8))return wVF;const c0=zs[0];zs.sort((p,q)=>p-q);let m=Math.max(c0,zs[2]);if(m<-1e8)return zs.filter(v=>v>-1e8).pop();for(const v of zs)if(v>m&&v-m<=.15)m=v;return m}
 /* corpo = 3 raios horizontais (centro e lados) em 2 alturas; devolve true se algo está mais perto que o raio do corpo */
 /* v35 R154: corpo em 4 alturas, a de cima acima do olho (1,6) para a cabeça não entrar em viga */
-const W_HS=[.35,.8,1.0,1.2,1.4,1.62];let wHmin=0,wHmax=9;
+const W_HS=[.28,.8,1.0,1.2,1.4,1.62];let wHmin=0,wHmax=9;
 function wBlocked(x,y,z,vx,vy,len){
  wNear(x,y);
  const l=Math.hypot(vx,vy);if(l<1e-9)return false;const dx=vx/l,dy=vy/l,px=-dy,py=dx;
@@ -1001,8 +1002,9 @@ function wStep(mx,my){
  // tenta mover; devolve true se andou
  const z=wFeet;
  if(!wCol){wX+=mx;wY+=my;const f=wFloor(wX,wY,z+W_STEP+.1);if(f!==null&&f!==wVF&&Math.abs(f-z)<=W_STEP+.06)wFeet+=(f-wFeet)*.6;return true}
- const WS=W_STEP+.06,ok=(ax,ay,livre)=>{const L=Math.hypot(ax,ay);if(L<1e-9)return null;if(!livre&&wBlocked(wX,wY,z,ax,ay,L))return null;
+ const WS=W_STEP+.06,ok=(ax,ay,livre)=>{const L=Math.hypot(ax,ay);if(L<1e-9)return null;if(!livre&&wBlocked(wX,wY,z,ax,ay,L))return null;if(livre){for(const h of W_HS){wRay.set(new THREE.Vector3(wX,wY,z+h),new THREE.Vector3(ax/L,ay/L,0));wRay.near=0;wRay.far=L+.03;if(wRay.intersectObjects(wNB,false).length)return null}}
   let f=wFloor(wX+ax,wY+ay,z+WS+.05);
+  if((f===null||f===wVF)&&(wInDoor(wX,wY,z+.5)||wInDoor(wX+ax,wY+ay,z+.5))){const g=wFloor(wX+ax,wY+ay,z+.3);if(g!==null&&g!==wVF&&z-g>WS&&z-g<=1.0){wRay.set(new THREE.Vector3(wX+ax,wY+ay,g+.1),new THREE.Vector3(0,0,1));wRay.near=0;wRay.far=1.75;if(!wRay.intersectObjects(wNB.concat(wNG),false).length)return {x:wX+ax,y:wY+ay,f:g}}}
   if(f===null||Math.abs(f-z)>WS){let fr=false;
    if(f===null)for(const d of [.12,.22,.32]){const g=wFloor(wX+ax/L*d,wY+ay/L*d,z+.3);if(g!==null&&g!==wVF&&Math.abs(g-z)<.08){fr=true;break}}
    if(!fr)return null;f=z}
@@ -1016,10 +1018,10 @@ function wStep(mx,my){
  if(!r)return false;wX=r.x;wY=r.y;wFeet=r.f;wEmpurra();return true;
 }
 /* v35b: afasta o corpo da parede (olho e cintura) para a cabeça não entrar na peça ao deslizar */
-function wEmpurra(){wNC=null;wNear(wX,wY);let px=0,py=0;
+function wEmpurra(){const naPorta=typeof wInDoor==='function'&&wInDoor(wX,wY,wFeet+.5);wNC=null;wNear(wX,wY);let px=0,py=0;
  for(const h of [.8,1.62])for(let j=0;j<8;j++){const a=j*Math.PI/4,dx=Math.cos(a),dy=Math.sin(a);wRay.set(new THREE.Vector3(wX,wY,wFeet+h),new THREE.Vector3(dx,dy,0));wRay.near=0;wRay.far=W_R;
   const q=wRay.intersectObjects(wNB,false)[0];if(q){px-=dx*(W_R-q.distance)/2;py-=dy*(W_R-q.distance)/2}}
- const L=Math.hypot(px,py);if(L<.005)return;if(L>.08){px*=.08/L;py*=.08/L}
+ if(naPorta){const fx=Math.cos(wYaw),fy=Math.sin(wYaw),d=px*fx+py*fy;px-=d*fx;py-=d*fy}const L=Math.hypot(px,py);if(L<.005)return;if(L>.08){px*=.08/L;py*=.08/L}
  if(wBlocked(wX,wY,wFeet,px,py,Math.hypot(px,py)))return;
  const f=wFloor(wX+px,wY+py,wFeet+W_STEP+.06);if(f===null||f===wVF||Math.abs(f-wFeet)>W_STEP)return;wX+=px;wY+=py;wFeet=f}
 /* fim MOVIMENTO v3 */
