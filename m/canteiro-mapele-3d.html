@@ -2780,8 +2780,7 @@ function extrasV27(){const g=new T.Group();g.name='Extras v27 · fotos de 18/12'
  for(const[sx,sy,sr]of[[-41.6,25.6,4.6],[-37.5,28.5,3.2]]){const m=put(new T.CircleGeometry(sr,28),Object.assign(M(0xcfae80,1),{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),sx,sy,gz(sx,sy)+.45,'Areia do pé do talude');m.castShadow=false}
  /* talude da foto 14 — pátio ao pé da face leste: poço de concreto (Ø 1,3 m, aro + tampa) e balanço de madeira (pórtico de 2 pés com travessa e assento) */
  {const x=-40.5,y=24.2,z=gz(x,y);put(new T.CylinderGeometry(.65,.65,.55,24),mc,x,y,z+.27,'Poço de concreto (aro)',Math.PI/2);put(new T.CylinderGeometry(.55,.55,.08,24),M(0x5d5f60,.9),x,y,z+.57,'Poço de concreto (tampa)',Math.PI/2)}
- {const x=-43.2,y=27.6,z=gz(x,y),a=.35;for(const sd of[-1,1]){put(new T.BoxGeometry(.07,.07,2.3),mm,x+sd*1.1,y+.35,z+1.1,'Balanço de madeira · pé',0,0).rotation.set(0,0,0);put(new T.BoxGeometry(.07,.07,2.3),mm,x+sd*1.1,y-.35,z+1.1,'Balanço de madeira · pé');}
-  put(new T.BoxGeometry(2.4,.09,.09),mm,x,y,z+2.2,'Balanço de madeira · travessa');for(const sd of[-.25,.25])put(new T.BoxGeometry(.015,.015,1.5),mt,x+sd,y,z+1.45,'Balanço · corrente');put(new T.BoxGeometry(.6,.2,.04),mm,x,y,z+.7,'Balanço · assento')}
+ /* v35 (Jorge 21/12: "não existe parquinho aqui"): balanço de madeira REMOVIDO — era leitura errada da foto 14 */
  /* container BELOV SEGURANÇA (cinza-azulado, 6 m) e torre d'água metálica de 4 pernas com reservatório cilíndrico */
  {const x=-33.5,y=30.5,z=gz(x,y);put(new T.BoxGeometry(6.06,2.44,2.59),mz,x,y,z+1.3,'Container BELOV SEGURANÇA');
   const c=document.createElement('canvas');c.width=512;c.height=128;const cx=c.getContext('2d');cx.fillStyle='rgba(0,0,0,0)';cx.fillRect(0,0,512,128);cx.fillStyle='#fff';cx.font='bold 54px sans-serif';cx.textAlign='center';cx.fillText('BELOV',256,60);cx.font='bold 26px sans-serif';cx.fillText('SEGURANÇA',256,100);
@@ -3321,24 +3320,41 @@ function subestacao2(MN){const c=[-72.7,-84.35],u=[.781,-.624],w=[.624,.781],L=1
 // Jorge 16/12: "a balança que fica na frente do container do sms ao lado do refeitório antigo" — é a faixa de concreto
 // de 18,4 x 3,1 m da ortofoto (3 módulos com juntas, bordas zebradas), balança rodoviária com rampa de acesso em cada ponta
 function balancaRodo(g,MN,zp){const O=[-74.44,9.97],u=[.870,-.493],w=[.493,.870],W=1.55,L=18.4,zt=zp+.12;
- const P=(s,t,z)=>[O[0]+u[0]*s+w[0]*t,O[1]+u[1]*s+w[1]*t,z],C=(s,t)=>[O[0]+u[0]*s+w[0]*t,O[1]+u[1]*s+w[1]*t];
- const Ld={P:[],U:[]},Lj={P:[],U:[]},Lz={P:[],U:[]},Lc={P:[],U:[]};
+ /* v35 (Jorge 21/12, foto 04 "essa balança tá errada"): rampas SEGUEM O TERRENO (antes ficavam a zp+.01 e flutuavam sobre o declive, com uma lâmina inclinada solta no fim);
+    guias = meios-fios zebrados grossos (0,42 x 0,30 m) em todo o comprimento, e o pátio em volta é BRITA como na foto. */
+ const C=(s_,t)=>[O[0]+u[0]*s_+w[0]*t,O[1]+u[1]*s_+w[1]*t],P=(s_,t,z)=>{const q=C(s_,t);return[q[0],q[1],z]};
+ const hT=(s_,t)=>{const q=C(s_,t),h=altura(q[0],q[1]);return h==null?zp:h};
+ const Ld={P:[],U:[]},Lj={P:[],U:[]},Lz={P:[],U:[]},Lc={P:[],U:[]},Lb={P:[],U:[]};
  quad4(Ld,P(0,-W,zt),P(L,-W,zt),P(L,W,zt),P(0,W,zt),[0,0],[L/3,0],[L/3,1],[0,1]);
- for(const t of[-W,W])quad4(Ld,P(0,t,zp-.05),P(L,t,zp-.05),P(L,t,zt),P(0,t,zt),[0,0],[L/3,0],[L/3,.1],[0,.1]);
- // rampas de acesso: 6 m no lado do SMS, 5 m no outro
- quad4(Ld,P(-6,-W,zp+.01),P(0,-W,zt),P(0,W,zt),P(-6,W,zp+.01),[0,0],[2,0],[2,1],[0,1]);
- quad4(Ld,P(L,-W,zt),P(L+5,-W,zp+.01),P(L+5,W,zp+.01),P(L,W,zt),[0,0],[5/3,0],[5/3,1],[0,1]);
- // juntas dos 3 módulos e das rampas
- for(const s of[0,L/3,2*L/3,L])quad4(Lj,P(s-.04,-W,zt+.004),P(s+.04,-W,zt+.004),P(s+.04,W,zt+.004),P(s-.04,W,zt+.004),[0,0],[1,0],[1,1],[0,1]);
- // guias zebradas dos dois lados, ao longo de rampas e tabuleiro
- for(const t of[-W-.12,W+.12])for(const[a,b]of[[-6,0],[0,L],[L,L+5]])caixa(Lz,C((a+b)/2,t),u,b-a,.24,zp-.05,a===0?.30:.22,1);
+ for(const t of[-W,W])quad4(Ld,P(0,t,zt-.3),P(L,t,zt-.3),P(L,t,zt),P(0,t,zt),[0,0],[L/3,0],[L/3,.1],[0,.1]);
+ // rampas de acesso com comprimento proporcional ao desnível (inclinação máx. ~1:9) e cota sempre >= terreno
+ const rampa=dir=>{const s0=dir<0?0:L,hE=hT(s0+dir*6,0),len=Math.min(14,Math.max(3,Math.abs(zt-hE)*9)),N=8;
+  const hEnd=hT(s0+dir*len,0)+.05,zl=(i,t)=>{const sx=s0+dir*len*i/N;return Math.min(zt+.4,Math.max(zt+(hEnd-zt)*i/N,hT(sx,t)+.05))};
+  for(let i=0;i<N;i++){const sa=s0+dir*len*i/N,sb=s0+dir*len*(i+1)/N;
+   quad4(Ld,P(sa,-W,zl(i,-W)),P(sb,-W,zl(i+1,-W)),P(sb,W,zl(i+1,W)),P(sa,W,zl(i,W)),[0,0],[len/N/3,0],[len/N/3,1],[0,1]);
+   for(const t of[-W-.21,W+.21]){const zm=(zl(i,Math.sign(t)*W)+zl(i+1,Math.sign(t)*W))/2;caixa(Lz,C((sa+sb)/2,t),u,len/N+.04,.42,zm-.12,.42,1)}}
+  return len};
+ const l1=rampa(-1),l2=rampa(1);
+ for(const s_ of[0,L/3,2*L/3,L])quad4(Lj,P(s_-.04,-W,zt+.004),P(s_+.04,-W,zt+.004),P(s_+.04,W,zt+.004),P(s_-.04,W,zt+.004),[0,0],[1,0],[1,1],[0,1]);
+ // meios-fios zebrados do tabuleiro (a foto mostra cunha de concreto zebrada, larga, nos dois lados)
+ for(const t of[-W-.21,W+.21])caixa(Lz,C(L/2,t),u,L,.42,zt-.25,.55,1);
  // indicador de peso no lado do SMS
  const pc=C(-1.2,W+1.1);caixa(Lc,pc,u,.12,.12,zp,1.3,1);caixa(Lc,pc,u,.55,.16,zp+1.3,.38,1);
+ // pátio de brita em volta (fora do tabuleiro e das rampas)
+ const faixa=(s0,s1,t0,t1,ns,nt)=>{const pt=(i,j)=>{const s_=s0+(s1-s0)*i/ns,t=t0+(t1-t0)*j/nt;return P(s_,t,hT(s_,t)+.03)};
+  for(let i=0;i<ns;i++)for(let j=0;j<nt;j++)quad4(Lb,pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1),[0,0],[1,0],[1,1],[0,1])};
+ faixa(-l1-.2,L+l2+.2,-W-7,-W-.45,12,3);faixa(-l1-.2,L+l2+.2,W+.45,W+3,12,2);faixa(-l1-12,-l1,-W-7,W+3,5,5);faixa(L+l2,L+l2+12,-W-7,W+3,5,5);
+ if(!MN.brita){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#8d8b85';x.fillRect(0,0,256,256);let sd=17;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let i=0;i<5200;i++){const v=r();x.fillStyle=v<.3?'#6f6d68':v<.6?'#a6a49d':v<.85?'#7d7a74':'#bdbab2';x.beginPath();x.arc(r()*256,r()*256,.8+r()*1.9,0,7);x.fill()}
+  const tx=new T.CanvasTexture(c);tx.wrapS=tx.wrapT=T.RepeatWrapping;if(T.SRGBColorSpace)tx.colorSpace=T.SRGBColorSpace;
+  MN.brita=new T.MeshStandardMaterial({map:tx,roughness:1,metalness:0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})}
+ for(const q of Lb.U.keys())if(q%2===0){Lb.U[q]*=2.2;Lb.U[q+1]*=2.2}
  if(!MN.conc2){MN.conc2=MN.conc.clone();MN.conc2.side=T.DoubleSide}
  if(!MN.junta)MN.junta=new T.MeshStandardMaterial({color:0x2e2f31,roughness:.9});
  const d=malhaL(Ld,MN.conc2,'Balança rodoviária · tabuleiro 18 x 3 m e rampas',g);if(d){d.receiveShadow=true;chaoF.push(d)}
  malhaL(Lj,MN.junta,'Balança rodoviária · juntas dos módulos',g);
- malhaL(Lz,MN.zeb,'Balança rodoviária · guias zebradas',g);
+ malhaL(Lz,MN.zeb,'Balança rodoviária · meios-fios zebrados',g);
+ const mb=malhaL(Lb,MN.brita,'Balança rodoviária · pátio de brita',g);if(mb)mb.receiveShadow=true;
  malhaL(Lc,MN.inox||MN.amar,'Balança rodoviária · indicador de peso',g)}
 
 /* -------- Jorge 14/12: Galpão Eletromecânica (planta 01.BEL.1818-DW.ARQ.008 R00, 2019) nos 3 prédios E18/E25/E24:
@@ -4369,6 +4385,7 @@ function v19Carros(){if(window.__v19c)return;window.__v19c=1;const C=AMB.carros|
  // lote de trás (ortofoto): fileira de frente para o muro a 3 m + fileira em paralelo à via férrea a ~10 m
  for(let t=4;t<56;t+=2.7){if(R()<.14)continue;const x=A[0]+D[0]*t+N[0]*3,y=A[1]+D[1]*t+N[1]*3;if(v19DistPol([x,y],FE)<4)continue;C.push([x,y,Z(x,y),Math.atan2(N[1],N[0])+gira(),cor()])}
  for(let t=1;t<56;t+=5.8){if(R()<.22)continue;const x=A[0]+D[0]*t+N[0]*10.2,y=A[1]+D[1]*t+N[1]*10.2;if(v19DistPol([x,y],FE)<3.8)continue;C.push([x,y,Z(x,y),Math.atan2(D[1],D[0])+gira(),cor()])}}
+const V19_SEM_VIA=true;
 function v19Arvores(L){const FE=AMB.ferrovia||[];return L.filter(a=>v19DistPol(a,V19.estrada)>5.5&&!v19Dentro(a,V19.pista)&&!(Math.hypot(a[0]+128,a[1]-57)<5)
   // Jorge 16/12 (foto galpao_blocos_portao_trilho: entre o trilho e a carpintaria só chão de terra e capim baixo; foto vence ortofoto)
   &&!(a[0]>-163&&a[0]<-145&&a[1]>9&&a[1]<30)).map(a=>{
@@ -4392,7 +4409,8 @@ function v19Cenario(MN){const g=new T.Group();g.name='v19 · estacionamentos, vi
  v19Manta(V19.pista,.5,.04,M({map:v19Textura('#3d3f42',['#2b2c2e','#55575a','#46484b'],77),roughness:.92,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),'Pista de asfalto · estacionamento junto do muro',g);
  // ---- 3. via de acesso de terra (ortofoto: sai da travessia da portaria e sobe para a cidade a noroeste da via férrea)
  // Jorge 16/12 v24 ("essas vias aí também estão erradas"): a via de terra saía em degraus (grade de 0,75 m); agora é faixa contínua, borda lisa
- {const P=V19.estrada,Lr=acc();let Lt=0;for(let i=0;i<P.length-1;i++)Lt+=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);
+ /* v35 (Jorge 21/12: "essa parte da estrada também" — trapézio marrom riscado perto do A09 + ônibus/ponto): via de terra e ponto de ônibus REMOVIDOS; local real da via ainda a confirmar */
+ if(!V19_SEM_VIA){{const P=V19.estrada,Lr=acc();let Lt=0;for(let i=0;i<P.length-1;i++)Lt+=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);
   const sec=s=>{const a=v19Ao(P,Math.min(s,Lt-.01));return[-3.6,0,3.6].map(t=>{const q=[a.p[0]+a.n[0]*t,a.p[1]+a.n[1]*t];return[q[0],q[1],(altura(q[0],q[1])??0)+.05]})};
   let ant=sec(0);for(let s=1.5;s<=Lt+.01;s+=1.5){const E=sec(s);for(let k=0;k<2;k++)quad4(Lr,ant[k],E[k],E[k+1],ant[k+1],[ant[k][0]/4,ant[k][1]/4],[E[k][0]/4,E[k][1]/4],[E[k+1][0]/4,E[k+1][1]/4],[ant[k+1][0]/4,ant[k+1][1]/4]);ant=E}
   const m=malhaL(Lr,M({map:v19Textura('#9a8466',['#86704f','#ad9877','#7a6646'],91),roughness:1,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),'Via de acesso (terra) · para a cidade',g);if(m){m.receiveShadow=true;chaoF.push(m)}}
@@ -4413,6 +4431,7 @@ function v19Cenario(MN){const g=new T.Group();g.name='v19 · estacionamentos, vi
   add(Lc,M({color:0xf2f2ef,roughness:.35,metalness:.3}),'Ônibus de linha · carroceria');add(Lj,M({color:0x1b2731,roughness:.08,metalness:.85,envMapIntensity:1.8}),'Ônibus de linha · vidros');
   add(Lf,M({color:0x1f4e9c,roughness:.4,metalness:.3}),'Ônibus de linha · faixa azul');add(Ls,M({color:0x2a2b2d,roughness:.7}),'Ônibus de linha · saia');add(Ld,M({color:0xffb020,emissive:0x6a4200,roughness:.4}),'Ônibus de linha · letreiro');
   const rg=new T.CylinderGeometry(.5,.5,.32,20),rm=M({color:0x141414,roughness:.85});for(const s of[3.9,-3.4])for(const t of[-1.12,1.12]){const r=new T.Mesh(rg,rm),q=P(s,t);r.position.set(q[0],q[1],z+.5);r.rotation.z=Math.atan2(n[1],n[0])-Math.PI/2;r.castShadow=!PHONE;r.name='Ônibus de linha · roda';g.add(r)}}
+ }
  // ---- 5. margem do cais vista do mar (foto s181): enrocamento na linha d'água e mato verde logo acima
  {const R=v19Rnd(4242),st=PHONE?2.2:1.3,PR=(AMB.predios||[]).map(p=>p.pts).filter(Boolean),pts=[],arb=[];
   for(let x=-60;x<=140;x+=st)for(let y=-165;y<=140;y+=st){  /* 16/12: até a margem sul do mangue (foto s181) */const xx=x+(R()-.5)*st*.8,yy=y+(R()-.5)*st*.8,h=altura(xx,yy);if(h==null)continue;
@@ -4811,6 +4830,36 @@ function navioSeparado(){
 (function escondeComandos(){try{const PC=matchMedia('(pointer:fine)').matches&&!matchMedia('(pointer:coarse)').matches;
  const RXA=/^(▲ ?Subir convés|▼ ?Descer convés|▲ ?Subir convés ?▼ ?Descer convés)$/,RXB=/^(Pular|Agachar|Pular ?Agachar|A vista segue o mouse.*)$/;
  setInterval(()=>{if(!window.__walk)return;for(const e of document.querySelectorAll('button,div')){if(e.dataset.jh||e.closest('#mpEsc')||e.children.length>3)continue;const t=(e.textContent||'').trim().replace(/\s+/g,' ');if(t.length>90)continue;if(RXA.test(t)||(PC&&RXB.test(t))){e.style.display='none';e.dataset.jh='1'}}},400)}catch(e){console.warn('esconde',e)}})();
+
+/* v35 (Jorge 21/12: "o medir não está funcionando"): o Medir só enxergava as 370 peças do modelo; chão, galpões, prédios e props do canteiro
+   (1100+ malhas montadas aqui) não estavam na lista dele e o clique caía "no nada". Agora, SÓ com o Medir ligado (botão #measure.on),
+   o raio também testa essas malhas visíveis. Não mexe na colisão do Caminhar nem na seleção normal. */
+(function medx(){try{
+ const V=window.__VV;if(!V||!V.THREE){setTimeout(medx,400);return}const T=V.THREE,RP=T.Raycaster.prototype,orig=RP.intersectObjects;if(window.__medExtras)return;
+ let cache=null,tc=0;
+ const NEG=/^(c[ée]u|ceu)|corpo|boneco|avatar|sombra|\bmar\b|[áa]gua do mar|oceano|r[óo]tulo|label|zona|nome|halo|seta/i;
+ function extras(){const n=performance.now();if(cache&&n-tc<1200)return cache;tc=n;
+  const ml=new Set(V.meshList),out=[];
+  V.scene.traverse(o=>{
+   if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||ml.has(o))return;
+   const g=o.geometry;if(!g||!g.attributes||!g.attributes.position||g.attributes.position.count<3)return;
+   if(o.userData&&(o.userData.ghost||o.userData.noMed))return;
+   let p=o;while(p){if(!p.visible)return;p=p.parent}
+   const m=o.material;if(m&&!Array.isArray(m)&&(m.visible===false||(m.transparent&&m.opacity<.05)))return;
+   const nm=(o.name||'')+'|'+((o.parent&&o.parent.name)||'');if(NEG.test(o.name||''))return;
+   if(!o.userData.name)o.userData.name=(o.name&&o.name!=='')?o.name:((o.parent&&o.parent.name)||'Canteiro');
+   out.push(o)});
+  cache=out;return out}
+ RP.intersectObjects=function(objs,rec,res){
+  try{if(Array.isArray(objs)&&objs.length&&objs[0]&&objs[0].userData&&V.meshList&&V.meshList.indexOf(objs[0])>=0&&!rec){
+    const mb=document.getElementById('measure');if(mb&&mb.classList.contains('on')){objs=objs.concat(extras())}}}catch(e){}
+  return orig.call(this,objs,rec,res)};
+ window.__medExtras=extras;
+}catch(e){console.warn('medir extras',e)}})();
+
+/* v35 (Jorge 21/12: "não teve os comando que pedi para voltar na tela superior"): em tela média (barra lateral ocupa 300 px) a barra superior quebrava em 5 linhas e as de baixo ficavam sumidas.
+   Aqui os botões encolhem, as duas barras ficam coladas e, se ainda assim passar da tela, a barra rola em vez de cortar. Nada é escondido. */
+(function barraSuperior(){try{const st=document.createElement('style');st.textContent='@media(max-width:1250px){.toolbar{gap:4px;max-height:calc(100vh - 24px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}.toolbar button{padding:5px 8px!important;font-size:11px!important}.tools-right{flex-wrap:wrap;gap:4px;margin-left:0}.tools-left,.tools-right{align-items:center}}';document.head.append(st)}catch(e){console.warn('barraSup',e)}})();
 </script><script>/* Canteiro Marítimo de Mapele: camada de ZONAS + tabela de MATERIAIS por zona + ortofoto no chão (10/12/2026).
    Entra no HTML 3D pelo montar_canteiro.py; usa window.__V (cor_molde). Dados de zona e materiais embutidos;
    o que o usuário edita (nome de zona, materiais) fica salvo no aparelho (localStorage) e sai/entra por CSV. */
