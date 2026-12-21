@@ -4587,7 +4587,7 @@ function lugares(){if(LUG)return LUG;LUG=[];const ray=new T.Raycaster(),blq=(win
     let abre=0;if(BL.length){ray.set(new T.Vector3(e[0],e[1],h+1.3),new T.Vector3(-n[0],-n[1],0));ray.far=6.7;const r=ray.intersectObjects(BL,false)[0];abre=r?0:1}
     cd.push({e,n,sc:abre*3+dir-Math.abs(f-.5)*.3})}}
   if(!cd.length)return null;cd.sort((a,b)=>b.sc-a.sc);const c=cd[0];return{x:c.e[0],y:c.e[1],yaw:Math.atan2(-c.n[1],-c.n[0])}};
- const add=(nome,P)=>{const k=nome.toLowerCase().replace(/\s*\(.*\)$/,'').trim();if(!nome||vist.has(k))return;const en=entrada(P);if(!en)return;vist.add(k);LUG.push({nome,P,...en})};
+ window.__entradaP=entrada;const add=(nome,P)=>{const k=nome.toLowerCase().replace(/\s*\(.*\)$/,'').trim();if(!nome||vist.has(k))return;const en=entrada(P);if(!en)return;vist.add(k);LUG.push({nome,P,...en})};
  for(const p of AMB.predios)if(p.nome)add(p.nome,p.pts);
  const Z=(window.__ZD&&window.__ZD.zonas)||[];for(const z of Z)if(['A01','A07','A09','A14','A17','P03'].includes(z.id))add(z.nome,z.pts);
  LUG.sort((a,b)=>a.nome.localeCompare(b.nome,'pt'));
@@ -4607,6 +4607,8 @@ function assenta(x,y){try{const h=altura(x,y);if(h==null||h<WL||typeof wFeet==='
  if(hit&&hit.point.z>wFeet+.05){wFeet=hit.point.z;if(window.__walkCam)window.__walkCam()}}catch(e){}}
 function irLugar(l){pePara(l.x,l.y);window.__W.set(l.x,l.y,l.yaw,0);assenta(l.x,l.y);avTerra=[l.x,l.y];return true}
 window.__lugares=()=>lugares().map(l=>l.nome);window.__irLugar=n=>{const l=lugares().find(l=>l.nome===n);return l?irLugar(l):false};
+/* v34 (Jorge 21/12: "Zonas é o que me leva para os lugares"): no Caminhar, clicar no nome da zona leva o boneco até a entrada dela */
+window.__irZonaWalk=id=>{try{const z=((window.__ZD&&window.__ZD.zonas)||[]).find(z=>z.id===id);if(!z||!z.pts)return false;if(!window.__entradaP)lugares();const en=window.__entradaP&&window.__entradaP(z.pts);if(!en)return false;return irLugar({x:en.x,y:en.y,yaw:en.yaw})}catch(e){console.warn('irZonaWalk',e);return false}};
 /* v28 (Jorge 18/12: "o mapa ficou feio"): mapa de escolha em tela cheia — lista agrupada com busca, água/terra bem separadas,
    zonas coloridas, rótulos sem sobreposição, zoom/arrasto, destaque ao passar o mouse, boneco com seta de direção. */
 let BMC=null;
@@ -4913,6 +4915,7 @@ function orto(){
 /* ---------- seleção / enquadrar ---------- */
 function selecionar(id,ir){
  sel=id;const z=byId[id];pintar();if(!z)return cartao(null);cartao(z);
+ if(ir&&window.__walk&&window.__irZonaWalk){window.__irZonaWalk(id);return}
  if(ir&&!window.__walk){const b=new T.Box3().setFromObject(z.mesh);const sz=b.getSize(new T.Vector3());b.expandByVector(new T.Vector3(Math.max(12,sz.x*.6),Math.max(12,sz.y*.6),2));V.fit(b)}}
 
 /* ---------- interface ---------- */
