@@ -2599,11 +2599,14 @@ function vida(){const FE=AMB.ferrovia;const g=new T.Group();g.name='Via férrea,
   /* v35 R149 (Jorge 21/12 "da ponte o nível é um só, ela não tem esse desnível"): o trecho da ponte (água + mangue no meio, vãos de
      terra < 40 m) vira UM nível só, viga contínua; fora dela a via desce/sobe em rampa de 1,5 % até o chão */
   {const seg=[];let a0=-1,a1=-1;S_.forEach((q,i)=>{if(!q.w)return;if(a0>=0&&i-a1<=40)a1=i;else{if(a0>=0)seg.push([a0,a1]);a0=a1=i}});if(a0>=0)seg.push([a0,a1]);
-   if(seg.length){const[A,B]=seg.reduce((m,s)=>s[1]-s[0]>m[1]-m[0]?s:m);let ZB=WL+2.2;for(let i=A;i<=B;i++)ZB=Math.max(ZB,S_[i].h+.2,S_[i].z);/* v35 R159 (Jorge 21/12 "não era pra descer e sim nivelar pela parte mais alta") */
+   if(seg.length){let[A,B]=seg.reduce((m,s)=>s[1]-s[0]>m[1]-m[0]?s:m);let ZB=WL+2.2;for(let i=A;i<=B;i++)ZB=Math.max(ZB,S_[i].h+.2,S_[i].z);/* v35 R159 (Jorge 21/12 "não era pra descer e sim nivelar pela parte mais alta") */
+    /* v35 R163 (Jorge 21/12 print 1 "seguir esse nível"): a ponte e o baixio de mangue seguem num nível só, o do CHÃO da margem (cabeceira),
+       sem o degrau de 2,5 m que havia na chegada em terra */
+    {let j=B+1;while(j<n&&S_[j].h<.5)j++;if(j<n){let m=0,c=0;for(let k=j;k<Math.min(n,j+10);k++){m+=S_[k].h+.2;c++}ZB=Math.max(ZB,m/c);B=j-1}}
     for(let i=A;i<=B;i++){S_[i].w=true;S_[i].z=ZB}
     for(let i=B+1;i<n&&!S_[i].w;i++)S_[i].z=Math.max(S_[i].h+.2,Math.min(Math.max(S_[i].z,S_[i-1].z-.015),S_[i-1].z+.015));
     for(let i=A-1;i>=0&&!S_[i].w;i--)S_[i].z=Math.max(S_[i].h+.2,Math.min(Math.max(S_[i].z,S_[i+1].z-.015),S_[i+1].z+.015));
-    let dz=0;for(let i=1;i<n;i++)dz=Math.max(dz,Math.abs(S_[i].z-S_[i-1].z));window.__FERRO={ponte:[A,B],ZB:+ZB.toFixed(2),dzMax:+dz.toFixed(3)}}}
+    let dz=0;for(let i=1;i<n;i++)dz=Math.max(dz,Math.abs(S_[i].z-S_[i-1].z));window.__FERRO={ponte:[A,B],ZB:+ZB.toFixed(2),dzMax:+dz.toFixed(3),WL,S:S_.map(q=>[Math.round(q.x),Math.round(q.y),+q.h.toFixed(2),+q.z.toFixed(2),q.w?1:0])}}}
   const nl=S_.filter(q=>!q.w).length,nw=n-nl;
   const lastro=IM(new T.BoxGeometry(1.02,2.7,1),M({color:0xffffff,roughness:.97}),nl,'Via férrea · lastro baixo tomado de mato');const _cl=new T.Color(),_cB=new T.Color(0x77705f),_cG=new T.Color(0x5d6b3c);
   const dorm=IM(new T.BoxGeometry(.24,2.6,.16),M({color:0x4a3a2c,roughness:.9}),n*2,'Via férrea · dormentes');
@@ -3002,18 +3005,34 @@ function platoE42(){const g=new T.Group();g.name='Almoxarifado 300 m² · passei
  const grade=(L,s0,s1,t0,t1,st,rs,rt)=>{const ns=Math.max(1,Math.round((s1-s0)/st)),nt=Math.max(1,Math.round((t1-t0)/st));
   for(let i=0;i<ns;i++)for(let j=0;j<nt;j++){const sa=s0+(s1-s0)*i/ns,sb=s0+(s1-s0)*(i+1)/ns,ta=t0+(t1-t0)*j/nt,tb=t0+(t1-t0)*(j+1)/nt;
    quad4(L,[...P(sa,ta),Z(sa,ta)],[...P(sb,ta),Z(sb,ta)],[...P(sb,tb),Z(sb,tb)],[...P(sa,tb),Z(sa,tb)],[sa/rs,ta/rt],[sb/rs,ta/rt],[sb/rs,tb/rt],[sa/rs,tb/rt])}};
- grade(Lw,.05,LE,.05,1.55,.75,6,6);grade(Lg,-.5,LE,1.55,6.0,1.0,4,4);
- for(let s=1.5;s<LE-.5;s+=3){const q=P(s,.85);caixa(Ly,q,d,.08,.9,Z(s,.85)+.005,.006)}   // traços amarelos transversais
+ /* v35 R162 (Jorge 21/12 print 2 "corrimão a corrigir e colocar uma rampa"): o passeio desce em rampa (13 %) de RS até o piso do galpão naval (0,40),
+    corrimão azul nos dois lados da rampa e o guarda-corpo do platô faz canto na quina leste até a rampa */
+ const RS=8.9,RE=16.6,ZR=.40,ZRm=s=>ZN+(ZR-ZN)*Math.min(1,Math.max(0,(s-RS)/(RE-RS))),Lm=acc();
+ grade(Lw,.05,RS,.05,1.55,.75,6,6);grade(Lg,-.5,LE,1.55,6.0,1.0,4,4);
+ for(let i=0;i<10;i++){const sa=RS+(RE-RS)*i/10,sb=RS+(RE-RS)*(i+1)/10;
+  quad4(Lm,[...P(sa,.05),ZRm(sa)],[...P(sb,.05),ZRm(sb)],[...P(sb,1.55),ZRm(sb)],[...P(sa,1.55),ZRm(sa)],[sa/2,0],[sb/2,0],[sb/2,.75],[sa/2,.75]);
+  if(sa<LE)quad4(Lk,[...P(sa,1.55),ZN],[...P(sb,1.55),ZN],[...P(sb,1.55),ZRm(sb)-.02],[...P(sa,1.55),ZRm(sa)-.02],[0,0],[1,0],[1,1],[0,1]);
+  if(sb>LE)for(const t of[.05,1.55]){const a=Math.max(sa,LE),za=ZT(a,t),zb=ZT(sb,t);quad4(Lk,[...P(a,t),ZRm(a)],[...P(sb,t),ZRm(sb)],[...P(sb,t),Math.min(zb,ZRm(sb))-.05],[...P(a,t),Math.min(za,ZRm(a))-.05],[0,0],[1,0],[1,1],[0,1])}}
+ {const rail=(t,s0,s1)=>{const n=Math.max(1,Math.round((s1-s0)/1.5));for(let k=0;k<=n;k++){const ss=s0+(s1-s0)*k/n;caixa(Lr,P(ss,t),d,.05,.05,ZRm(ss)-.05,1.15)}
+   for(let k=0;k<n;k++){const sa=s0+(s1-s0)*k/n,sb=s0+(s1-s0)*(k+1)/n,a=[...P(sa,t)],b=[...P(sb,t)];for(const zz of[1.1,.55]){const za=ZRm(sa)+zz,zb=ZRm(sb)+zz,w=.025;
+    quad4(Lr,[a[0]-nn[0]*w,a[1]-nn[1]*w,za-w],[b[0]-nn[0]*w,b[1]-nn[1]*w,zb-w],[b[0]-nn[0]*w,b[1]-nn[1]*w,zb+w],[a[0]-nn[0]*w,a[1]-nn[1]*w,za+w],[0,0],[1,0],[1,1],[0,1]);
+    quad4(Lr,[a[0]+nn[0]*w,a[1]+nn[1]*w,za+w],[b[0]+nn[0]*w,b[1]+nn[1]*w,zb+w],[b[0]-nn[0]*w,b[1]-nn[1]*w,zb+w],[a[0]-nn[0]*w,a[1]-nn[1]*w,za+w],[0,0],[1,0],[1,1],[0,1]);
+    quad4(Lr,[a[0]+nn[0]*w,a[1]+nn[1]*w,za-w],[b[0]+nn[0]*w,b[1]+nn[1]*w,zb-w],[b[0]+nn[0]*w,b[1]+nn[1]*w,zb+w],[a[0]+nn[0]*w,a[1]+nn[1]*w,za+w],[0,0],[1,0],[1,1],[0,1])}}};
+  rail(1.55,RS,RE-.3);rail(.05,LE,RE-.3);
+  for(let k=0;k<=3;k++){const t=6-(6-1.55)*k/3;caixa(Lr,P(LE,t),nn,.05,.05,ZN-.05,1.15)}for(const zz of[1.1,.55])caixa(Lr,P(LE,(6+1.55)/2),nn,6-1.55+.05,.05,ZN+zz-.025,.05)}
+
+ for(let s=1.5;s<RS-.5;s+=3){const q=P(s,.85);caixa(Ly,q,d,.08,.9,Z(s,.85)+.005,.006)}   // traços amarelos transversais
  for(let k=0;k<=6;k++){const s=SG+(LE-SG)*k/6,q=P(s,6.0);caixa(Lr,q,d,.05,.05,ZN-.05,1.15)}
  {const sk=(a,b)=>{const za=ZT(...a),zb=ZT(...b);if(Math.max(ZN-za,ZN-zb)<.03)return;quad4(Lk,[...P(...a),ZN],[...P(...b),ZN],[...P(...b),Math.min(zb,ZN)-.05],[...P(...a),Math.min(za,ZN)-.05],[0,0],[1,0],[1,1],[0,1])};
-  for(let i=0;i<12;i++){const sa=-.5+(LE+.5)*i/12,sb=-.5+(LE+.5)*(i+1)/12;sk([sa,6.0],[sb,6.0])}for(let i=0;i<6;i++)sk([LE,6*i/6],[LE,6*(i+1)/6])}
+  for(let i=0;i<12;i++){const sa=-.5+(LE+.5)*i/12,sb=-.5+(LE+.5)*(i+1)/12;sk([sa,6.0],[sb,6.0])}for(let i=0;i<4;i++)sk([LE,1.55+4.45*i/4],[LE,1.55+4.45*(i+1)/4])}
  for(let k=0;k<6;k++){const sa=SG+(LE-SG)*k/6,sb=SG+(LE-SG)*(k+1)/6,q=P((sa+sb)/2,6.0),zm=(Z(sa,6)+Z(sb,6))/2;for(const zz of[1.1,.55])caixa(Lr,q,d,sb-sa+.05,.05,zm+zz-.025,.05)}
  const D2=o=>Object.assign(new T.MeshStandardMaterial(o),{side:T.DoubleSide});
  const w=malhaL(Lw,pisoConc(),'Almoxarifado 300 m² · passeio de concreto nordeste',g);if(w){w.receiveShadow=true;chaoF.push(w)}
  const gg=malhaL(Lg,D2({map:terraSecaTex(),roughness:.98}),'Platô de grama seca (nordeste do almoxarifado)',g);if(gg){gg.receiveShadow=true;chaoF.push(gg)}
  malhaL(Ly,D2({color:0xe7bf1c,roughness:.6}),'Passeio nordeste · traços amarelos',g);
  const r=malhaL(Lr,D2({color:0x1d4fb4,roughness:.45,metalness:.35}),'Guarda-corpo azul do platô (foto 01)',g);if(r)blocoF.push(r);
- const sk_=malhaL(Lk,pisoConc(),'Platô nordeste · saia de concreto',g);if(sk_)blocoF.push(sk_)}
+ const sk_=malhaL(Lk,pisoConc(),'Platô nordeste · saia de concreto',g);if(sk_)blocoF.push(sk_);
+ const rm=malhaL(Lm,pisoConc(),'Passeio nordeste · rampa até o galpão naval',g);if(rm){rm.receiveShadow=true;chaoF.push(rm)}}
 function platRefAntigo(p){const MN=matsNovo(),g=new T.Group();g.name='Refeitório antigo · plataforma, contêineres e escadas';gP.add(g);
  try{taludeNorte()}catch(e){console.warn('talude norte',e)}try{extrasV27()}catch(e){console.warn('extras v27',e)}try{britaPortaria()}catch(e){console.warn('brita portaria',e)};try{extrasV33()}catch(e){console.warn('extras v33',e)}try{galpaoDieselA15()}catch(e){console.warn('A15 diesel',e)}
  try{jardimOeste(p.base+.27)}catch(e){console.warn('jardim oeste',e)}
@@ -3541,7 +3560,9 @@ if(p.id===40){try{carpProjeto(p)}catch(e){console.warn('carpintaria',e)}try{biru
   for(let i=0;i<n;i++){if(Ls[i]>lim)continue;const q=pts[i],r=pts[(i+1)%n],d=((q[0]+r[0])/2-cx)*est.frente[0]+((q[1]+r[1])/2-cy)*est.frente[1];if(d>best){best=d;fi=i}}}
  const hq=q=>rid?eave+rid.rise*Math.max(0,1-Math.abs((q[0]-rid.c[0])*rid.w[0]+(q[1]-rid.c[1])*rid.w[1])/rid.hw):topo;
  const tw=gal?4:3,nf=Math.max(1,Math.round((eave-base)/3.1)),fh=(eave-base)/nf,th=gal?4:fh;
- const P=[],UV=[],gr=[[],[],[],[],[]];let per=0;
+ const P=[],UV=[],gr=[[],[],[],[],[],[]];let per=0;
+ /* v35 R164 (Jorge 21/12 "a maioria nao tem essas paredes … quero ver somente a estrutura metalica"): E19 e E21 sem fechamento — pilares e viga de beiral */
+ const SOE=gal&&(p.id===19||p.id===21);
  const quad=(g,a,b,za0,za1,zb0,zb1,u0,u1)=>{const i=P.length/3;P.push(a[0],a[1],za0,b[0],b[1],zb0,b[0],b[1],zb1,a[0],a[1],za1);
   UV.push(u0,(za0-base)/th,u1,(zb0-base)/th,u1,(zb1-base)/th,u0,(za1-base)/th);gr[g].push(i,i+1,i+2,i,i+2,i+3)};
  const quadU=(g,a,b,z0,z1)=>{const i=P.length/3;P.push(a[0],a[1],z0,b[0],b[1],z0,b[0],b[1],z1,a[0],a[1],z1);UV.push(0,0,1,0,1,1,0,1);gr[g].push(i,i+1,i+2,i,i+2,i+3)};
@@ -3559,7 +3580,8 @@ if(p.id===40){try{carpProjeto(p)}catch(e){console.warn('carpintaria',e)}try{biru
    const t=Math.max(0,Math.min(L,((x-a[0])*(b[0]-a[0])+(y-a[1])*(b[1]-a[1]))/L)),d=Math.hypot(a[0]+(b[0]-a[0])*t/L-x,a[1]+(b[1]-a[1])*t/L-y);if(d<bd){bd=d;bi=i;bt=t;bL=L}}
   if(bi<0||bd>3)continue;const h=Math.min(hd||2.1,hh0-.3),z0=Math.max(base,Math.min(zF-.02,eave-h-.25)),c=Math.max(wd/2+.1,Math.min(bL-wd/2-.1,bt));
   if(!PORTA[bi])PORTA[bi]={w:0,h:0,L:bL,z0,ops:[]};PORTA[bi].ops.push({d0:c-wd/2,d1:c+wd/2,z0,h})}
- for(let i=0;i<n;i++){if(i===fi||ABRE.has(i)||(MOV&&n===4&&fi>=0&&i===(fi+2)%4)){per+=Math.hypot(pts[(i+1)%n][0]-pts[i][0],pts[(i+1)%n][1]-pts[i][1]);continue}   // frente aberta (galpão móvel: Jorge 15/12 "esse fundo da laje é aberto" — as duas pontas abertas)
+ if(SOE)for(const k in PORTA)delete PORTA[k];
+ for(let i=0;i<n;i++){if(SOE){per+=Math.hypot(pts[(i+1)%n][0]-pts[i][0],pts[(i+1)%n][1]-pts[i][1]);continue}if(i===fi||ABRE.has(i)||(MOV&&n===4&&fi>=0&&i===(fi+2)%4)){per+=Math.hypot(pts[(i+1)%n][0]-pts[i][0],pts[(i+1)%n][1]-pts[i][1]);continue}   // frente aberta (galpão móvel: Jorge 15/12 "esse fundo da laje é aberto" — as duas pontas abertas)
   const a=pts[i],b=pts[(i+1)%n],seg=[a],D=PORTA[i];let pe=0;
   if(rid){const da=(a[0]-rid.c[0])*rid.w[0]+(a[1]-rid.c[1])*rid.w[1],db=(b[0]-rid.c[0])*rid.w[0]+(b[1]-rid.c[1])*rid.w[1];if(da*db<0){const t=da/(da-db);seg.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}
   seg.push(b);
@@ -3570,6 +3592,10 @@ if(p.id===40){try{carpProjeto(p)}catch(e){console.warn('carpintaria',e)}try{biru
      quad(0,Pq(o0),Pq(o1),o.z0+o.h,eave,o.z0+o.h,eave,Uq(o0),Uq(o1));if(o.z0>base+.01)quad(0,Pq(o0),Pq(o1),base,o.z0,base,o.z0,Uq(o0),Uq(o1));cur=o1}
     if(pt>cur)quad(0,Pq(cur),t,base,eave,base,eave,Uq(cur),u1)}
    else quad(0,s,t,base,eave,base,eave,u0,u1);pe+=L;if(gal&&p.id!==19&&L>.1){const ox=(t[1]-s[1])/L*.05,oy=-(t[0]-s[0])/L*.05;quadU(3,[s[0]+ox,s[1]+oy],[t[0]+ox,t[1]+oy],eave-.75,eave)}const hs=hq(s),ht=hq(t);if(hs>eave+.01||ht>eave+.01)quad(1,s,t,eave,hs,eave,ht,u0,u1)}}
+ if(SOE){const cx=pts.reduce((a,q)=>a+q[0],0)/n,cy=pts.reduce((a,q)=>a+q[1],0)/n;
+  const col=(x,y)=>{const d=Math.hypot(cx-x,cy-y)||1,X=x+(cx-x)/d*.2,Y=y+(cy-y)/d*.2,r=.15,c=[[X-r,Y-r],[X+r,Y-r],[X+r,Y+r],[X-r,Y+r]];for(let k=0;k<4;k++)quadU(5,c[k],c[(k+1)%4],base,eave)};
+  for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.5)continue;const m=Math.max(1,Math.ceil(L/6));
+   for(let k=0;k<m;k++)col(a[0]+(b[0]-a[0])*k/m,a[1]+(b[1]-a[1])*k/m);quadU(5,a,b,eave-.45,eave)}}
  // caixilho do vão: galpão = portão de enrolar recolhido no alto; prédio = batente escuro
  for(const k in PORTA){const D=PORTA[k],a=pts[+k],b=pts[(+k+1)%n],ux=(b[0]-a[0])/D.L,uy=(b[1]-a[1])/D.L,m0=[(a[0]+b[0])/2,(a[1]+b[1])/2],E=d=>[m0[0]+ux*d+uy*.06,m0[1]+uy*d-ux*.06];
   if(gal&&D.w>0)quadU(4,E(-D.w/2-.15),E(D.w/2+.15),D.z0+D.h,D.z0+D.h+.55);
@@ -3602,7 +3628,7 @@ if(p.id===40){try{carpProjeto(p)}catch(e){console.warn('carpintaria',e)}try{biru
   mats[0]=new T.MeshStandardMaterial({map:tb,roughness:.95,metalness:0,side:T.DoubleSide});mats[1]=new T.MeshStandardMaterial({map:tb,roughness:.95,metalness:0,side:T.DoubleSide})}
  if(p.id===12||p.id===28){const tg=new T.CanvasTexture(telhaSint());tg.colorSpace=T.SRGBColorSpace;   /* Jorge 16/12: telhado cinza (foto), não a ortofoto */
   mats[2]=new T.MeshStandardMaterial({map:tg,color:'#b9bec3',roughness:.5,metalness:.35,side:T.DoubleSide})}
- const MF=matsFixos();mats.push((p.id===42||p.id===12||p.id===28)?mats[0]:MF.faixa,gal?MF.portao:MF.porta);sujo(mats[0],base);sujo(mats[1],base);   /* 42: sem faixa azul de galpão metálico (foto) */
+ const MF=matsFixos();mats.push((p.id===42||p.id===12||p.id===28)?mats[0]:MF.faixa,gal?MF.portao:MF.porta);mats.push(new T.MeshStandardMaterial({color:'#7d868e',metalness:.45,roughness:.5,side:T.DoubleSide}));sujo(mats[0],base);sujo(mats[1],base);   /* 42: sem faixa azul de galpão metálico (foto) */
  const m=new T.Mesh(g,mats);m.castShadow=m.receiveShadow=true;m.name=p.nome||('Prédio existente '+p.id);m.userData.predio=p.id;gP.add(m);predios.push(m);if(p.id===41||p.id===42)try{telhadoSolar(p,hq)}catch(e){console.warn('solar',p.id,e)}if(p.id===12||p.id===28)try{almoxV18(p,hq)}catch(e){console.warn('almox v18',e)}if(est)try{estrutura(p,est,pts,rid,eave,base,fi)}catch(e){console.warn('estrutura',p.id,e)}
  for(const i of ABRE)try{const a=pts[i],b=pts[(i+1)%n],Lg=Math.hypot(b[0]-a[0],b[1]-a[1]),w=[(b[0]-a[0])/Lg,(b[1]-a[1])/Lg],K=loc(a,[w[1],-w[0]],w,0),Lt=acc();
   trelOitao(K,Lt,0,Lg,t=>hq([a[0]+w[0]*t,a[1]+w[1]*t]),eave);const mt=malhaL(Lt,matsGalp().aco,m.name+' · treliça do oitão aberto (sem portão)',gP);if(mt)mt.castShadow=!PHONE}catch(e){console.warn('oitão',p.id,e)}
