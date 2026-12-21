@@ -1388,22 +1388,6 @@
   "dataTexto": "18/12/2026, 16:36:09"
  },
  {
-  "slug": "mapele-canteiro-3d",
-  "projeto": "MAPELE",
-  "sub": "canteiro-3d",
-  "arquivo": "m/mapele-canteiro-3d.html",
-  "disciplinas": [
-   {
-    "label": "Canteiro",
-    "n": 1
-   }
-  ],
-  "pecas": 1,
-  "bytes": 22179397,
-  "data": "2026-12-19T17:23:35.369110-03:00",
-  "dataTexto": "19/12/2026, 17:23:35"
- },
- {
   "slug": "canteiro-mapele-3d",
   "projeto": "CANTEIRO MAPELE",
   "sub": "3D",
