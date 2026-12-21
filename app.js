@@ -48,19 +48,23 @@ async function carregarLista() {
   catch (e) { try { const r = await caches.match(new URL('models.json', SITE).href); modelos = r ? await r.json() : [] } catch (e2) { modelos = [] } }
   renderDestaque(); renderLista();
 }
-/* cartão de apresentação do navio completo (tela principal): o slug em destaque; sem ele na lista, o cartão fica com o link padrão */
-const DESTAQUE = 'arembepe-navio-completo-estrutura-acessorios';
-function renderDestaque() {
-  const m = modelos.find(x => x.slug === DESTAQUE), a = $('#heroabrir'), mt = $('#herometa'), ch = $('#herochips');
+/* capa (tela principal): canteiro de Mapele. Publicado no site = usa os dados da lista e mostra "Copiar link"; ainda não publicado = o app serve o HTML da pasta de trabalho deste PC (api/ola.canteiro) e o link público fica escondido */
+const DESTAQUE = 'canteiro-mapele-3d';   /* slug do modelo publicado no site (m/canteiro-mapele-3d.html); sem ele na lista, cai na rota local m/canteiro-mapele.html */
+async function renderDestaque() {
+  const m = modelos.find(x => x.slug === DESTAQUE), a = $('#heroabrir'), mt = $('#herometa'), ch = $('#herochips'), lk = $('#herolink');
   if (!a) return;
-  const rel = m ? m.arquivo : 'm/' + DESTAQUE + '.html';
-  a.href = new URL(rel, SEMCLONE ? PUBLICO : SITE).href; if (SEMCLONE) { a.target = '_blank'; a.rel = 'noopener' }
+  const rel = m ? m.arquivo : 'm/canteiro-mapele.html';
+  a.href = new URL(rel, SEMCLONE ? PUBLICO : SITE).href; a.target = '_blank'; a.rel = 'noopener'   /* sempre em outra aba, para o app continuar aberto */
   if (m) {
     const d = m.disciplinas || [];
     if (d.length) ch.innerHTML = d.map(x => `<span>${esc(String(x.label).replace(/^\d+\s*-\s*/, ''))} <b>${fmtN(x.n || 0)}</b></span>`).join('');
     mt.textContent = (m.pecas ? fmtN(m.pecas) + ' peças · ' : '') + MB(m.bytes || 0).trim() + (m.dataTexto ? ' · ' + m.dataTexto : '');
-  } else mt.textContent = '';
-  $('#herolink').onclick = async () => { const u = new URL(rel, PUBLICO).href; try { await navigator.clipboard.writeText(u); $('#herolink').textContent = 'Link copiado ✓' } catch (e) { prompt('Link do navio completo:', u) } setTimeout(() => $('#herolink').textContent = 'Copiar link', 2200) };
+    lk.hidden = false;
+    lk.onclick = async () => { const u = new URL(rel, PUBLICO).href; try { await navigator.clipboard.writeText(u); lk.textContent = 'Link copiado ✓' } catch (e) { prompt('Link do canteiro de Mapele:', u) } setTimeout(() => lk.textContent = 'Copiar link', 2200) };
+    return
+  }
+  lk.hidden = true; mt.textContent = ''
+  if (LOCAL) { try { const o = await api('api/ola'), c = o && o.canteiro; if (c) { const dt = new Date(c.mtime * 1000); mt.textContent = 'v' + c.v + ' · ' + MB(c.bytes).trim() + ' · ' + dt.toLocaleDateString('pt-BR') + ' ' + dt.toLocaleTimeString('pt-BR') + ' · ainda não publicado, só neste PC' } } catch (e) { } }
 }
 async function renderLista() {
   const box = $('#lista');
@@ -71,7 +75,7 @@ async function renderLista() {
     // no PC o modelo já está no disco (clone do site): sem botão de guardar
     c.innerHTML = `<b>${esc(m.projeto)} <span class="muted" style="font-weight:400">/ ${esc(m.sub)}</span></b>
       <div class="meta">${esc((m.disciplinas || []).map(d => d.label).join(' · '))}<br>${m.interface ? 'interface original' : fmtN(m.pecas || 0) + ' peças'} ·${MB(m.bytes || 0)} · ${esc(m.dataTexto || m.data || '')}${off ? '<br><span class="ok">✓ guardado neste aparelho (abre sem sinal)</span>' : LOCAL && !SEMCLONE ? '<br><span class="ok">✓ no disco deste PC (abre sem internet)</span>' : ''}</div>
-      <div class="row"><a class="btn" href="${esc(SEMCLONE ? url : m.arquivo)}"${SEMCLONE ? ' target="_blank" rel="noopener"' : ''}>Abrir</a><button data-a="qr">Link / QR</button>${LOCAL ? '' : `<button data-a="off">${off ? 'Tirar do aparelho' : 'Guardar offline'}</button>`}<button data-a="del" class="bad" title="Apagar do site">Apagar</button></div>`;
+      <div class="row"><a class="btn" href="${esc(SEMCLONE ? url : m.arquivo)}" target="_blank" rel="noopener">Abrir</a><button data-a="qr">Link / QR</button>${LOCAL ? '' : `<button data-a="off">${off ? 'Tirar do aparelho' : 'Guardar offline'}</button>`}<button data-a="del" class="bad" title="Apagar do site">Apagar</button></div>`;
     c.querySelector('[data-a=qr]').onclick = () => mostrarQr(m.projeto + ' / ' + m.sub, new URL(m.arquivo, PUBLICO).href);
     const bo = c.querySelector('[data-a=off]');
     if (bo) bo.onclick = async () => {
