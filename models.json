@@ -11,7 +11,11 @@
    },
    {
     "label": "02 Acessórios",
-    "n": 3105
+    "n": 2905
+   },
+   {
+    "label": "02 Escadas, estrados e portas (acessórios)",
+    "n": 200
    },
    {
     "label": "03 Acabamento",
@@ -31,9 +35,9 @@
    }
   ],
   "pecas": 11086,
-  "bytes": 11195711,
-  "data": "2026-12-18T15:44:18.649059-03:00",
-  "dataTexto": "18/12/2026, 15:44:18"
+  "bytes": 11213980,
+  "data": "2026-12-21T08:57:04.757572-03:00",
+  "dataTexto": "21/12/2026, 08:57:04"
  },
  {
   "slug": "berco-modelo-3d",
