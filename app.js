@@ -351,6 +351,7 @@ $('#go').onclick = async () => {
     let k = 0;
     for (const a of arquivos) {
       estado('Lendo ' + a.f.name + '…'); log('Lendo ' + a.f.name + ' (' + MB(a.f.size) + ')…'); await tick();
+      if (a.f.size > 120e6 && a.fmt !== 'html') log('  Arquivo muito grande (' + MB(a.f.size) + '): pode levar vários minutos e não gerar nada. Se der erro, reduza a montagem no SolidWorks e exporte de novo.', 'warn');
       let fontes;
       if (a.fmt === 'html') { fontes = lerHtml(await a.f.text(), a.f.name).map(x => ({ unit: 1, up: 'Z', ...x }));   /* metro, salvo se o leitor disser outra */ if (fontes.length === 1 && a.label) fontes[0].label = a.label }
       else { const src = await ler(a.f, a.fmt), p = padrao(a.fmt, src);
@@ -360,6 +361,8 @@ $('#go').onclick = async () => {
         if (fo.src.bloco) log(`  ${d.label}: ${fmtN(d.n)} peças (bloco reaproveitado como está)`);
         else { const [x, y, z] = d.tam, s = { x, y, z };
           log(`  ${d.label}: ${fmtN(d.n)} peças · ${fmtN(d.tri)} triângulos · ${MB(d.b64.length)} · caixa ${s.x.toFixed(2)} × ${s.y.toFixed(2)} × ${s.z.toFixed(2)} m (comprimento × largura × altura)`);
+          /* v1.4.1 (teste 21/12/2026, montagem do corrimão inox: STEP de 342 MB, 8.926 peças, 271 s e NENHUMA face): ler "pronto" com 0 triângulos enganava. */
+          if (!d.tri) throw Error(`a leitura de "${a.f.name}" (${MB(a.f.size)}) não gerou nenhuma face: o arquivo é grande demais para o navegador (limite prático ~100 MB de STEP). Abra no SolidWorks, deixe só as peças que precisa (subconjunto ou configuração leve, sem parafusos e ferragens) e exporte de novo.`);
           if (d.red.length) log(`  ${d.red.length} geometrias simplificadas por excesso de detalhe`, 'warn');
           if (Math.max(s.x, s.y, s.z) > 2000 || Math.max(s.x, s.y, s.z) < 0.01) log('  Tamanho estranho: confira a unidade do arquivo.', 'warn') }
         d.off = !!fo.off; discs.push(d); origens.push(fo.src.origem || a.f.name); await tick();
