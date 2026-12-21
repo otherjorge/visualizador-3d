@@ -1392,22 +1392,6 @@
   "dataTexto": "18/12/2026, 16:36:09"
  },
  {
-  "slug": "canteiro-mapele-3d",
-  "projeto": "CANTEIRO MAPELE",
-  "sub": "3d",
-  "arquivo": "m/canteiro-mapele-3d.html",
-  "disciplinas": [
-   {
-    "label": "Canteiro",
-    "n": 1
-   }
-  ],
-  "pecas": 1,
-  "bytes": 22189249,
-  "data": "2026-12-21T18:29:57.105047-03:00",
-  "dataTexto": "21/12/2026, 18:29:57"
- },
- {
   "slug": "arembepe-navio-canteiro",
   "projeto": "AREMBEPE",
   "sub": "navio-canteiro",
@@ -1419,8 +1403,24 @@
    }
   ],
   "pecas": 1,
-  "bytes": 11912954,
-  "data": "2026-12-21T18:30:04.458082-03:00",
-  "dataTexto": "21/12/2026, 18:30:04"
+  "bytes": 11911844,
+  "data": "2026-12-21T14:32:17.602088-03:00",
+  "dataTexto": "21/12/2026, 14:32:17"
+ },
+ {
+  "slug": "canteiro-mapele-3d",
+  "projeto": "CANTEIRO MAPELE",
+  "sub": "3d",
+  "arquivo": "m/canteiro-mapele-3d.html",
+  "disciplinas": [
+   {
+    "label": "Canteiro",
+    "n": 1
+   }
+  ],
+  "pecas": 1,
+  "bytes": 22187633,
+  "data": "2026-12-21T14:32:28.610153-03:00",
+  "dataTexto": "21/12/2026, 14:32:28"
  }
 ]
