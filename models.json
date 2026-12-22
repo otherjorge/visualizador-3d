@@ -1295,19 +1295,19 @@
    },
    {
     "label": "05 Tubulação · Exaustão (PM / AS / AC)",
-    "n": 138
+    "n": 68
    },
    {
     "label": "05 Tubulação · Esgoto de porão",
-    "n": 102
+    "n": 92
    },
    {
     "label": "05 Tubulação · Lastro e incêndio",
-    "n": 248
+    "n": 209
    },
    {
     "label": "05 Tubulação · Arrefecimento (waterjet / PM)",
-    "n": 269
+    "n": 215
    },
    {
     "label": "05 Tubulação · Suspiro, sondagem e enchimento",
@@ -1342,10 +1342,10 @@
     "n": 199
    }
   ],
-  "pecas": 4114,
-  "bytes": 17362554,
-  "data": "2026-12-22T10:49:52.308628-03:00",
-  "dataTexto": "22/12/2026, 10:49:52"
+  "pecas": 3941,
+  "bytes": 13370680,
+  "data": "2026-12-22T11:01:12.840762-03:00",
+  "dataTexto": "22/12/2026, 11:01:12"
  },
  {
   "slug": "arembepe-duplo-fundo-pm-tubulacao",
@@ -1359,19 +1359,19 @@
    },
    {
     "label": "05 Tubulação · Exaustão (PM / AS / AC)",
-    "n": 99
+    "n": 41
    },
    {
     "label": "05 Tubulação · Esgoto de porão",
-    "n": 102
+    "n": 92
    },
    {
     "label": "05 Tubulação · Lastro e incêndio",
-    "n": 153
+    "n": 124
    },
    {
     "label": "05 Tubulação · Arrefecimento (waterjet / PM)",
-    "n": 265
+    "n": 211
    },
    {
     "label": "05 Tubulação · Suspiro, sondagem e enchimento",
@@ -1398,10 +1398,10 @@
     "n": 181
    }
   ],
-  "pecas": 2672,
-  "bytes": 10721580,
-  "data": "2026-12-22T10:49:52.308628-03:00",
-  "dataTexto": "22/12/2026, 10:49:52"
+  "pecas": 2521,
+  "bytes": 7045395,
+  "data": "2026-12-22T11:01:12.840762-03:00",
+  "dataTexto": "22/12/2026, 11:01:12"
  },
  {
   "slug": "arembepe-conves-principal-tubulacao",
@@ -1415,15 +1415,15 @@
    },
    {
     "label": "05 Tubulação · Exaustão (PM / AS / AC)",
-    "n": 21
+    "n": 13
    },
    {
     "label": "05 Tubulação · Lastro e incêndio",
-    "n": 59
+    "n": 56
    },
    {
     "label": "05 Tubulação · Arrefecimento (waterjet / PM)",
-    "n": 11
+    "n": 10
    },
    {
     "label": "05 Tubulação · Suspiro, sondagem e enchimento",
@@ -1454,10 +1454,10 @@
     "n": 13
    }
   ],
-  "pecas": 861,
-  "bytes": 3350818,
-  "data": "2026-12-22T10:49:52.308628-03:00",
-  "dataTexto": "22/12/2026, 10:49:52"
+  "pecas": 849,
+  "bytes": 3135840,
+  "data": "2026-12-22T11:01:12.840762-03:00",
+  "dataTexto": "22/12/2026, 11:01:12"
  },
  {
   "slug": "arembepe-conves-castelo-tubulacao",
@@ -1471,11 +1471,11 @@
    },
    {
     "label": "05 Tubulação · Exaustão (PM / AS / AC)",
-    "n": 16
+    "n": 13
    },
    {
     "label": "05 Tubulação · Lastro e incêndio",
-    "n": 44
+    "n": 38
    },
    {
     "label": "05 Tubulação · Suspiro, sondagem e enchimento",
@@ -1502,10 +1502,10 @@
     "n": 28
    }
   ],
-  "pecas": 732,
-  "bytes": 2080043,
-  "data": "2026-12-22T10:49:52.308628-03:00",
-  "dataTexto": "22/12/2026, 10:49:52"
+  "pecas": 723,
+  "bytes": 1976953,
+  "data": "2026-12-22T11:01:12.840762-03:00",
+  "dataTexto": "22/12/2026, 11:01:12"
  },
  {
   "slug": "arembepe-passadico-tijupa-tubulacao",
@@ -1519,7 +1519,7 @@
    },
    {
     "label": "05 Tubulação · Exaustão (PM / AS / AC)",
-    "n": 15
+    "n": 11
    },
    {
     "label": "05 Tubulação · Suspiro, sondagem e enchimento",
@@ -1538,9 +1538,9 @@
     "n": 24
    }
   ],
-  "pecas": 132,
-  "bytes": 1375731,
-  "data": "2026-12-22T10:49:52.308628-03:00",
-  "dataTexto": "22/12/2026, 10:49:52"
+  "pecas": 128,
+  "bytes": 1366391,
+  "data": "2026-12-22T11:01:12.840762-03:00",
+  "dataTexto": "22/12/2026, 11:01:12"
  }
 ]
