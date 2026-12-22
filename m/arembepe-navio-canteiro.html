@@ -1022,7 +1022,7 @@ function wStep(mx,my){
 function wRuim(x,y,f){const ox=wX,oy=wY,of=wFeet;wX=x;wY=y;wFeet=f;const e=f+wEyeH();wX=ox;wY=oy;wFeet=of;wNear(x,y);let n=0;for(let k=0;k<8;k++){const a=k*Math.PI/4;wRay.set(new THREE.Vector3(x,y,e),new THREE.Vector3(Math.cos(a),Math.sin(a),0));wRay.near=0;wRay.far=.14;if(wRay.intersectObjects(wNB,false).length)n++}return n}
 /* v35b: afasta o corpo da parede (olho e cintura) para a cabeça não entrar na peça ao deslizar */
 function wEmpurra(){const naPorta=typeof wInDoor==='function'&&wInDoor(wX,wY,wFeet+.5);wNC=null;wNear(wX,wY);let px=0,py=0;
- for(const h of [.8,1.62])for(let j=0;j<8;j++){const a=j*Math.PI/4,dx=Math.cos(a),dy=Math.sin(a);wRay.set(new THREE.Vector3(wX,wY,wFeet+h),new THREE.Vector3(dx,dy,0));wRay.near=0;wRay.far=W_R;
+ for(const h of [.8,(typeof wEyeH==='function'?wEyeH():1.62)])for(let j=0;j<8;j++){const a=j*Math.PI/4,dx=Math.cos(a),dy=Math.sin(a);wRay.set(new THREE.Vector3(wX,wY,wFeet+h),new THREE.Vector3(dx,dy,0));wRay.near=0;wRay.far=W_R;
   const q=wRay.intersectObjects(wNB,false)[0];if(q){px-=dx*(W_R-q.distance)/2;py-=dy*(W_R-q.distance)/2}}
  if(naPorta){const fx=Math.cos(wYaw),fy=Math.sin(wYaw),d=px*fx+py*fy;px-=d*fx;py-=d*fy}const L=Math.hypot(px,py);if(L<.005)return;if(L>.08){px*=.08/L;py*=.08/L}
  if(wBlocked(wX,wY,wFeet,px,py,Math.hypot(px,py)))return;
@@ -1232,10 +1232,22 @@ function wInDoor(x,y,z){for(const d of W_DOOR)if(x>d[0]&&x<d[1]&&y>d[2]&&y<d[3]&
 let wLad=null;
 function wLadPrep(L){if(L.top!==undefined)return;const cx=(L.x0+L.x1)/2,cy=(L.y0+L.y1)/2;L.cx=cx;L.cy=cy;L.top=null;L.side=null;
  const hit=(x,y,z,far)=>{wNear(x,y);wRay.set(new THREE.Vector3(x,y,z),new THREE.Vector3(0,0,-1));wRay.near=0;wRay.far=far;const h=wRay.intersectObjects(wNG,false);return h.length?h[0].point.z:null};
- for(const r of [.3,.45,.6,.9])for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){
-  const f=hit(cx+ax*r,cy+ay*r,L.z1+1.0,2.2);if(L.top===null&&f!==null&&f>L.z1-.8&&f<L.z1+.3&&f>L.z0+1.2){L.top=f;L.ex=cx+ax*r;L.ey=cy+ay*r}
+ /* v35g: saida so onde ha pe-direito livre (sem tampa/brazola de escotilhao acima do pe) */
+ const livre=(x,y,f)=>{wNear(x,y);wRay.set(new THREE.Vector3(x,y,f+.03),new THREE.Vector3(0,0,1));wRay.near=0;wRay.far=1.75;return !wRay.intersectObjects(wNG,false).length};let f0=null;
+ for(const r of [.3,.45,.6,.75,.9,1.1])for(const [ax,ay] of [[1,0],[-1,0],[0,1],[0,-1]]){
+  const f=hit(cx+ax*r,cy+ay*r,L.z1+1.0,2.2);if(f!==null&&f>L.z1-.8&&f<L.z1+.3&&f>L.z0+1.2){if(f0===null)f0=[f,cx+ax*r,cy+ay*r];if(L.top===null&&livre(cx+ax*r,cy+ay*r,f)){L.top=f;L.ex=cx+ax*r;L.ey=cy+ay*r}}
   const g=hit(cx+ax*.6,cy+ay*.6,L.z0+1.0,1.6);if(L.side===null&&g!==null&&Math.abs(g-L.z0)<.6)L.side=[ax,ay]}
+ if(L.top===null&&f0){L.top=f0[0];L.ex=f0[1];L.ey=f0[2]}
  if(L.top===null)L.top=L.z1-.15;}
+/* v35g: ponto de descida da escada vertical: corpo livre da parede/batente na subida toda e sem tampa de escotilha no pe */
+function wLadPos(L){if(L.dp)return L.dp;const s=L.side||[0,0],dirs=[s];for(const d of [[1,0],[-1,0],[0,1],[0,-1]])if(d[0]!==s[0]||d[1]!==s[1])dirs.push(d);
+ const up=new THREE.Vector3(0,0,1);let best=null;
+ dirs.forEach((d,di)=>{for(const r of [.45,.38,.52,.32,.6]){const x=L.cx+d[0]*r,y=L.cy+d[1]*r;wNear(x,y);let bad=di?1:0;
+  for(const hh of [L.z0+.9,L.z0+1.5,(L.z0+L.top)/2+1.0,L.top+.7,L.top+1.3])for(let k=0;k<8;k++){const a=k*Math.PI/4;wRay.set(new THREE.Vector3(x,y,hh),new THREE.Vector3(Math.cos(a),Math.sin(a),0));wRay.near=0;wRay.far=.14;if(wRay.intersectObjects(wNB,false).length)bad+=2}
+  const g=wFloor(x,y,L.z0+.5);if(g===null||g===wVF||Math.abs(g-L.z0)>.6)bad+=50;
+  wNear(x,y);wRay.set(new THREE.Vector3(x,y,L.top+.02),up);wRay.near=0;wRay.far=.25;const ov=wRay.intersectObjects(wNG,false).length>0;
+  if(!best||bad<best[3])best=[x,y,ov,bad]}});
+ L.dp=best;return best}
 function wLadNear(x,y,z){for(const L of W_LAD){const dx=Math.max(L.x0-x,0,x-L.x1),dy=Math.max(L.y0-y,0,y-L.y1),d=Math.hypot(dx,dy);if(d<.6&&z>L.z0-.5&&z<L.z1+.6){wLadPrep(L);return {L,d}}}return null}
 const _wStep0=wStep;
 wStep=function(mx,my){
@@ -1247,7 +1259,7 @@ wStep=function(mx,my){
  const q=wLadNear(wX,wY,wFeet);
  if(q){const L=q.L,toward=(mx*(L.cx-wX)+my*(L.cy-wY))>0;
   if(toward&&wFeet<L.z0+1.0&&q.d<.45){wLad={L,inv:false};return true}
-  if(toward&&Math.abs(wFeet-L.top)<.4&&q.d<.58){const s=L.side||[0,0];wX=L.cx+s[0]*.45;wY=L.cy+s[1]*.45;wLad={L,inv:true};return true}}
+  if(toward&&Math.abs(wFeet-L.top)<.4&&q.d<.58){const p=wLadPos(L);wX=p[0];wY=p[1];if(p[2])wFeet=Math.min(wFeet,L.top)-.3;wLad={L,inv:true};return true}}
  if(_wStep0(mx,my))return true;
  /* soleira de porta: passo até W_SILL, colisão só do joelho para cima */
  if(!wInDoor(wX,wY,wFeet))return false;
