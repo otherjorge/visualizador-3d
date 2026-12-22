@@ -242,7 +242,7 @@ let discs=[],discOff=new Set(),discColor=false;
 DATA={source:'CN-038 Arembepe · montagens gerais',exportedAt:'',meshes:[],counts:{triangles:0,suppressed:0,hidden:0},omitted:[]};
 function loadDisc(d){if(d.loading)return d.loading;d.row.classList.add('wait');d.loading=(async()=>{
  setLoad(d.label+': lendo dados…');await tick();
- let bytes;if(d.el.dataset.src){const q=await fetch(d.el.dataset.src).catch(()=>0);if(!q||!q.ok)throw Error('Não consegui buscar '+d.label+' (sem internet?). Tente de novo.');bytes=new Uint8Array(await q.arrayBuffer())}else bytes=b64decode(d.el.textContent);d.el.textContent='';setLoad(d.label+': descompactando…');await tick();
+ let bytes;if(d.el.dataset.src){let q=null;for(let k=0;k<4&&!q;k++){if(k)await new Promise(f=>setTimeout(f,600*k));q=await fetch(d.el.dataset.src,k?{cache:'reload'}:{}).then(x=>x.ok?x.arrayBuffer():null).catch(()=>null)}if(!q)throw Error('Não consegui buscar '+d.label+' (sem internet?). Tente de novo.');bytes=new Uint8Array(q)}else bytes=b64decode(d.el.textContent);d.el.textContent='';setLoad(d.label+': descompactando…');await tick();
  const bin=await gunzipAny(bytes),dv=new DataView(bin.buffer,bin.byteOffset,bin.byteLength),hlen=dv.getUint32(0,true),start=bin.byteOffset+((4+hlen+3)&~3);
  const H=JSON.parse(new TextDecoder().decode(bin.subarray(4,4+hlen)));if(H.mo)await MeshoptDecoder.ready;setLoad(d.label+': montando '+H.meshes.length.toLocaleString('pt-BR')+' geometrias…');await tick();
  const geos=H.meshes.map(m=>{const q=H.mo?moQ(m,bin,start):new Uint16Array(bin.buffer,start+m.qo,m.vn*3),b=m.b,p=new Float32Array(m.vn*3);for(let i=0;i<p.length;i+=3){p[i]=b[0]+q[i]*b[3];p[i+1]=b[1]+q[i+1]*b[4];p[i+2]=b[2]+q[i+2]*b[5]}
