@@ -58,7 +58,13 @@ async function renderDestaque() {
   if (m) {
     const d = m.disciplinas || [];
     if (d.length) ch.innerHTML = d.map(x => `<span>${esc(String(x.label).replace(/^\d+\s*-\s*/, ''))} <b>${fmtN(x.n || 0)}</b></span>`).join('');
-    mt.textContent = (m.pecas ? fmtN(m.pecas) + ' peças · ' : '') + MB(m.bytes || 0).trim() + (m.dataTexto ? ' · ' + m.dataTexto : '');
+    mt.textContent = (m.pecas > 1 ? fmtN(m.pecas) + ' peças · ' : '') + MB(m.bytes || 0).trim() + (m.dataTexto ? ' · ' + m.dataTexto : '');
+    /* versão e data REAIS do que está no site (a lista guarda data e tamanho do 1º envio e fica velha quando a sala do canteiro troca o HTML) */
+    if (LOCAL) { api('api/ola').then(o => { const cs = o && o.canteiro_site; if (!cs) return
+      const dt = cs.quando ? new Date(cs.quando) : null, vs = cs.v ? parseInt(cs.v, 10) : 0, loc = o.canteiro
+      let t = (cs.v ? 'v' + cs.v + ' · ' : '') + (m.pecas > 1 ? fmtN(m.pecas) + ' peças · ' : '') + MB(cs.bytes || m.bytes || 0).trim() + (dt ? ' · publicado em ' + dt.toLocaleDateString('pt-BR') + ' ' + dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '')
+      if (loc && vs && loc.v > vs) t += ' · neste PC já há a v' + loc.v + ', ainda não publicada'
+      mt.textContent = t }).catch(() => { }) }
     lk.hidden = false;
     lk.onclick = async () => { const u = new URL(rel, PUBLICO).href; try { await navigator.clipboard.writeText(u); lk.textContent = 'Link copiado ✓' } catch (e) { prompt('Link do canteiro de Mapele:', u) } setTimeout(() => lk.textContent = 'Copiar link', 2200) };
     return
@@ -272,16 +278,25 @@ async function converterNoPc(pc) {
     for (const x of alvos) {
       const l = log(x.f.name + (x.fmt === 'edw' ? ': o eDrawings não guarda malha que se exporte; procurando o original para converter no SolidWorks deste PC…' : ': convertendo no ' + NOME_PROG[x.fmt] + ' deste PC — o primeiro leva cerca de 1 minuto…'));
       await api('api/conv/iniciar', { method: 'POST', body: JSON.stringify({ id, arquivo: x.f.name }) });
-      let d; for (;;) { await new Promise(r => setTimeout(r, 1500)); d = await api('api/conv/estado?id=' + id);
+      /* 21/12/2026: o estado vai por POST. O service worker de versões antigas refazia todo GET de api/ SEM o cabeçalho X-Vis3d, o app
+         recusava (403) e a página dizia "Conversão parou: sem essa conversão" com a conversão pronta. POST nunca passa pelo service worker.
+         Falha passageira (rede, app ocupado) não derruba mais a conversão: tenta de novo até 40 vezes seguidas (~1 min). */
+      let d, falhas = 0;
+      for (;;) {
+        await new Promise(r => setTimeout(r, 1500));
+        try { d = await api('api/conv/estado?id=' + id, { method: 'POST' }); falhas = 0 }
+        catch (e) { if (++falhas > 40) throw Error('perdi contato com o app (' + e.message + ')'); l.textContent = x.f.name + ': reconectando ao app… (' + falhas + ')'; continue }
         l.textContent = x.f.name + ': ' + (d.passos[d.passos.length - 1] || 'convertendo…') + ' (' + d.segundos + ' s)';
         if (d.estado !== 'rodando') break }
       if (d.estado !== 'ok') { l.textContent = x.f.name + ': não converteu — ' + (d.erro || 'erro sem detalhe'); l.className = 'err'; for (const av of (d.avisos || [])) log(x.f.name + ': ' + av, 'warn'); continue }
-      const r = await fetch('api/conv/saida?id=' + id, { headers: { 'X-Vis3d': '1' } });
+      const r = await fetch('api/conv/saida?id=' + id, { method: 'POST', headers: { 'X-Vis3d': '1' } });
       if (!r.ok) { l.textContent = x.f.name + ': converteu, mas o resultado não veio (HTTP ' + r.status + ')'; l.className = 'err'; continue }
-      const buf = await r.arrayBuffer(), nome = x.f.name.replace(/\.[^.]+$/, '') + '.step';
+      /* STEP gigante (montagem com centenas de peças) o app devolve já como malha leve .glb; o resto segue STEP/STL */
+      const fm = d.formato === 'glb' ? 'glb' : d.formato || 'step', fmt = fm === 'glb' ? 'gltf' : fm;
+      const buf = await r.arrayBuffer(), nome = x.f.name.replace(/\.[^.]+$/, '') + '.' + fm;
       l.textContent = x.f.name + ': convertido em ' + d.segundos + ' s → ' + nome + ' (' + MB(buf.byteLength) + ').'; l.className = 'ok';
       for (const av of (d.avisos || [])) log(x.f.name + ': ' + av, 'warn');
-      arquivos.push({ f: new File([buf], nome), fmt: 'step', label: x.f.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ') });
+      arquivos.push({ f: new File([buf], nome), fmt, label: x.f.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ') });
       renderArquivos();
     }
   } finally {

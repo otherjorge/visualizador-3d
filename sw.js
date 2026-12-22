@@ -1,6 +1,6 @@
 // Service worker do HTML 3D: guarda o app e os modelos no aparelho para abrir sem sinal.
 // Rede primeiro (com tempo limite) para páginas e lista, que mudam; cache primeiro para as bibliotecas, que não mudam.
-const APP = 'vis3d-app-v13', LIB = 'vis3d-lib-v1', MOD = 'vis3d-modelos';
+const APP = 'vis3d-app-v14', LIB = 'vis3d-lib-v1', MOD = 'vis3d-modelos';
 const SHELL = ['./', 'index.html', 'app.js', 'conversor.js', 'molde.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'capa-canteiro.jpg', 'apple-touch-icon.png', 'lib/qrcode/qrcode.js'];
 const ESCOPO = new URL('./', self.location).href;
 
@@ -19,6 +19,9 @@ async function redePrimeiro(req, cacheNome, ms) {
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET' || !req.url.startsWith(ESCOPO)) return;
   const rel = req.url.slice(ESCOPO.length);
+  // api/ é o servidor do app no PC: nunca passa pelo service worker. Ele refazia o pedido SEM o cabeçalho X-Vis3d e o servidor
+  // recusava (403 "sem essa conversão"), então a conversão parecia perdida mesmo terminada (21/12/2026).
+  if (rel.startsWith('api/')) return;
   if (rel.startsWith('lib/')) {
     // pedido NOVO pelo endereço: repassar o pedido original da página (fetch(req)) falhou no app do PC em 22/10
     const k = chave(req.url);
