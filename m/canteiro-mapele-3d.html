@@ -4732,7 +4732,7 @@ function botao(){
   for(const ev of['pointerdown','wheel','touchstart'])pn.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
   so.onclick=()=>{const on=pn.style.display==='none';pn.style.display=on?'block':'none';so.classList.toggle('on',on);if(on){if(!real)b.click();aplica()}}}}
 // só agora (todas as variáveis já existem)
-pronto(()=>{try{iniciar()}catch(e){console.error('realismo do canteiro',e);window.__amb=window.__amb||{falhou:true}}});
+setTimeout(()=>pronto(()=>{try{iniciar()}catch(e){console.error('realismo do canteiro',e);window.__amb=window.__amb||{falhou:true}}}),0);   // v36 R179: nunca na hora; pelo link o visual pode ja estar pronto e o resto deste script ainda nao foi lido
 
 /* -------- Jorge 14/12: "quero umas escadas de acesso do convés do dique Itapoan para o convés do Arembepe; do convés principal saio andando" --------
    Medido no modelo leve: convés do pontão do dique z 0,88; convés principal de ré do navio z 6,12 com borda falsa até 7,3 (lado BB, s -9..-18).
@@ -5191,7 +5191,7 @@ let V,T,A=null,zG,zonas=[],byId={},mats=[],sel=null,busca='',nomesOn=true,esc3=f
 
 const t0=Date.now();   // espera o visual realista (canteiro_realismo.js) por até 8 s; sem ele, zonas em bloco como antes
 function pronto(cb){if(window.VIEWER_READY&&window.__V&&window.__V.meshList&&window.__V.meshList.length&&(window.__amb||Date.now()-t0>8000))cb();else setTimeout(()=>pronto(cb),250)}
-pronto(()=>{try{iniciar()}catch(e){console.error('camada do canteiro',e)}});
+setTimeout(()=>pronto(()=>{try{iniciar()}catch(e){console.error('camada do canteiro',e)}}),0);   // v36 R179: nunca na hora; pelo link o visual pode ja estar pronto e o resto deste script ainda nao foi lido
 
 function iniciar(){
  V=window.__V;T=V.THREE;A=window.__amb&&!window.__amb.falhou?window.__amb:null;
