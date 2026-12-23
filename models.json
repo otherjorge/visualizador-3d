@@ -1160,266 +1160,6 @@
   "dataTexto": "21/12/2026, 14:32:28"
  },
  {
-  "slug": "arembepe-navio-completo-tubulacao",
-  "projeto": "AREMBEPE",
-  "sub": "navio completo tubulacao",
-  "arquivo": "m/arembepe-navio-completo-tubulacao.html",
-  "disciplinas": [
-   {
-    "label": "01 Estrutura",
-    "n": 1567
-   },
-   {
-    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
-    "n": 68
-   },
-   {
-    "label": "05 Tubulação · Esgoto de porão",
-    "n": 92
-   },
-   {
-    "label": "05 Tubulação · Lastro e incêndio",
-    "n": 209
-   },
-   {
-    "label": "05 Tubulação · Arrefecimento (waterjet / PM)",
-    "n": 215
-   },
-   {
-    "label": "05 Tubulação · Suspiro, sondagem e enchimento",
-    "n": 334
-   },
-   {
-    "label": "05 Tubulação · Ar comprimido",
-    "n": 235
-   },
-   {
-    "label": "05 Tubulação · Borra e águas oleosas",
-    "n": 144
-   },
-   {
-    "label": "05 Tubulação · Água doce",
-    "n": 470
-   },
-   {
-    "label": "05 Tubulação · Águas sépticas",
-    "n": 178
-   },
-   {
-    "label": "05 Tubulação · Águas servidas",
-    "n": 213
-   },
-   {
-    "label": "05 Tubulação · Drenos e embornais",
-    "n": 55
-   },
-   {
-    "label": "02 Escadas, estrados e portas (acessórios, só para caminhar)",
-    "n": 199
-   }
-  ],
-  "pecas": 3979,
-  "bytes": 18787550,
-  "data": "2026-12-22T12:08:26.510843-03:00",
-  "dataTexto": "22/12/2026, 12:08:26"
- },
- {
-  "slug": "arembepe-duplo-fundo-pm-tubulacao",
-  "projeto": "AREMBEPE",
-  "sub": "duplo fundo pm tubulacao",
-  "arquivo": "m/arembepe-duplo-fundo-pm-tubulacao.html",
-  "disciplinas": [
-   {
-    "label": "01 Estrutura",
-    "n": 937
-   },
-   {
-    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
-    "n": 41
-   },
-   {
-    "label": "05 Tubulação · Esgoto de porão",
-    "n": 92
-   },
-   {
-    "label": "05 Tubulação · Lastro e incêndio",
-    "n": 124
-   },
-   {
-    "label": "05 Tubulação · Arrefecimento (waterjet / PM)",
-    "n": 211
-   },
-   {
-    "label": "05 Tubulação · Suspiro, sondagem e enchimento",
-    "n": 214
-   },
-   {
-    "label": "05 Tubulação · Ar comprimido",
-    "n": 215
-   },
-   {
-    "label": "05 Tubulação · Borra e águas oleosas",
-    "n": 136
-   },
-   {
-    "label": "05 Tubulação · Água doce",
-    "n": 251
-   },
-   {
-    "label": "05 Tubulação · Águas sépticas",
-    "n": 146
-   },
-   {
-    "label": "05 Tubulação · Águas servidas",
-    "n": 183
-   }
-  ],
-  "pecas": 2550,
-  "bytes": 11183593,
-  "data": "2026-12-22T12:08:26.510843-03:00",
-  "dataTexto": "22/12/2026, 12:08:26"
- },
- {
-  "slug": "arembepe-conves-principal-tubulacao",
-  "projeto": "AREMBEPE",
-  "sub": "conves principal tubulacao",
-  "arquivo": "m/arembepe-conves-principal-tubulacao.html",
-  "disciplinas": [
-   {
-    "label": "01 Estrutura",
-    "n": 391
-   },
-   {
-    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
-    "n": 13
-   },
-   {
-    "label": "05 Tubulação · Lastro e incêndio",
-    "n": 56
-   },
-   {
-    "label": "05 Tubulação · Arrefecimento (waterjet / PM)",
-    "n": 10
-   },
-   {
-    "label": "05 Tubulação · Suspiro, sondagem e enchimento",
-    "n": 100
-   },
-   {
-    "label": "05 Tubulação · Ar comprimido",
-    "n": 31
-   },
-   {
-    "label": "05 Tubulação · Borra e águas oleosas",
-    "n": 14
-   },
-   {
-    "label": "05 Tubulação · Água doce",
-    "n": 137
-   },
-   {
-    "label": "05 Tubulação · Águas sépticas",
-    "n": 41
-   },
-   {
-    "label": "05 Tubulação · Águas servidas",
-    "n": 51
-   },
-   {
-    "label": "05 Tubulação · Drenos e embornais",
-    "n": 13
-   }
-  ],
-  "pecas": 857,
-  "bytes": 4003111,
-  "data": "2026-12-22T12:08:26.510843-03:00",
-  "dataTexto": "22/12/2026, 12:08:26"
- },
- {
-  "slug": "arembepe-conves-castelo-tubulacao",
-  "projeto": "AREMBEPE",
-  "sub": "conves castelo tubulacao",
-  "arquivo": "m/arembepe-conves-castelo-tubulacao.html",
-  "disciplinas": [
-   {
-    "label": "01 Estrutura",
-    "n": 537
-   },
-   {
-    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
-    "n": 13
-   },
-   {
-    "label": "05 Tubulação · Lastro e incêndio",
-    "n": 38
-   },
-   {
-    "label": "05 Tubulação · Suspiro, sondagem e enchimento",
-    "n": 30
-   },
-   {
-    "label": "05 Tubulação · Ar comprimido",
-    "n": 2
-   },
-   {
-    "label": "05 Tubulação · Água doce",
-    "n": 72
-   },
-   {
-    "label": "05 Tubulação · Águas sépticas",
-    "n": 3
-   },
-   {
-    "label": "05 Tubulação · Águas servidas",
-    "n": 4
-   },
-   {
-    "label": "05 Tubulação · Drenos e embornais",
-    "n": 28
-   }
-  ],
-  "pecas": 727,
-  "bytes": 2303073,
-  "data": "2026-12-22T12:08:26.510843-03:00",
-  "dataTexto": "22/12/2026, 12:08:26"
- },
- {
-  "slug": "arembepe-passadico-tijupa-tubulacao",
-  "projeto": "AREMBEPE",
-  "sub": "passadico tijupa tubulacao",
-  "arquivo": "m/arembepe-passadico-tijupa-tubulacao.html",
-  "disciplinas": [
-   {
-    "label": "01 Estrutura",
-    "n": 36
-   },
-   {
-    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
-    "n": 11
-   },
-   {
-    "label": "05 Tubulação · Suspiro, sondagem e enchimento",
-    "n": 28
-   },
-   {
-    "label": "05 Tubulação · Ar comprimido",
-    "n": 3
-   },
-   {
-    "label": "05 Tubulação · Água doce",
-    "n": 26
-   },
-   {
-    "label": "05 Tubulação · Drenos e embornais",
-    "n": 24
-   }
-  ],
-  "pecas": 128,
-  "bytes": 1467664,
-  "data": "2026-12-22T12:08:26.510843-03:00",
-  "dataTexto": "22/12/2026, 12:08:26"
- },
- {
   "slug": "cn038-forracao-principal",
   "projeto": "CN038",
   "sub": "forracao-principal",
@@ -1542,5 +1282,285 @@
   "bytes": 1034505,
   "data": "2026-12-23T15:05:13.090538-03:00",
   "dataTexto": "23/12/2026, 15:05:13"
+ },
+ {
+  "slug": "arembepe-navio-completo-tubulacao",
+  "projeto": "AREMBEPE",
+  "sub": "navio completo tubulacao",
+  "arquivo": "m/arembepe-navio-completo-tubulacao.html",
+  "disciplinas": [
+   {
+    "label": "01 Estrutura",
+    "n": 1567
+   },
+   {
+    "label": "02 Acessórios",
+    "n": 2879
+   },
+   {
+    "label": "02 Escadas, estrados e portas (acessórios)",
+    "n": 199
+   },
+   {
+    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
+    "n": 138
+   },
+   {
+    "label": "05 Tubulação · Esgoto de porão",
+    "n": 102
+   },
+   {
+    "label": "05 Tubulação · Lastro e incêndio",
+    "n": 255
+   },
+   {
+    "label": "05 Tubulação · Arrefecimento (waterjet / PM)",
+    "n": 317
+   },
+   {
+    "label": "05 Tubulação · Suspiro, sondagem e enchimento",
+    "n": 334
+   },
+   {
+    "label": "05 Tubulação · Ar comprimido",
+    "n": 235
+   },
+   {
+    "label": "05 Tubulação · Borra e águas oleosas",
+    "n": 144
+   },
+   {
+    "label": "05 Tubulação · Água doce",
+    "n": 470
+   },
+   {
+    "label": "05 Tubulação · Águas sépticas",
+    "n": 178
+   },
+   {
+    "label": "05 Tubulação · Águas servidas",
+    "n": 213
+   },
+   {
+    "label": "05 Tubulação · Drenos e embornais",
+    "n": 55
+   }
+  ],
+  "pecas": 7086,
+  "bytes": 27201942,
+  "data": "2026-12-23T15:57:47.259707-03:00",
+  "dataTexto": "23/12/2026, 15:57:47"
+ },
+ {
+  "slug": "arembepe-duplo-fundo-pm-tubulacao",
+  "projeto": "AREMBEPE",
+  "sub": "duplo fundo pm tubulacao",
+  "arquivo": "m/arembepe-duplo-fundo-pm-tubulacao.html",
+  "disciplinas": [
+   {
+    "label": "01 Estrutura",
+    "n": 937
+   },
+   {
+    "label": "02 Acessórios",
+    "n": 847
+   },
+   {
+    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
+    "n": 99
+   },
+   {
+    "label": "05 Tubulação · Esgoto de porão",
+    "n": 102
+   },
+   {
+    "label": "05 Tubulação · Lastro e incêndio",
+    "n": 160
+   },
+   {
+    "label": "05 Tubulação · Arrefecimento (waterjet / PM)",
+    "n": 313
+   },
+   {
+    "label": "05 Tubulação · Suspiro, sondagem e enchimento",
+    "n": 214
+   },
+   {
+    "label": "05 Tubulação · Ar comprimido",
+    "n": 215
+   },
+   {
+    "label": "05 Tubulação · Borra e águas oleosas",
+    "n": 136
+   },
+   {
+    "label": "05 Tubulação · Água doce",
+    "n": 251
+   },
+   {
+    "label": "05 Tubulação · Águas sépticas",
+    "n": 146
+   },
+   {
+    "label": "05 Tubulação · Águas servidas",
+    "n": 183
+   }
+  ],
+  "pecas": 3603,
+  "bytes": 19042588,
+  "data": "2026-12-23T15:57:47.259707-03:00",
+  "dataTexto": "23/12/2026, 15:57:47"
+ },
+ {
+  "slug": "arembepe-conves-principal-tubulacao",
+  "projeto": "AREMBEPE",
+  "sub": "conves principal tubulacao",
+  "arquivo": "m/arembepe-conves-principal-tubulacao.html",
+  "disciplinas": [
+   {
+    "label": "01 Estrutura",
+    "n": 391
+   },
+   {
+    "label": "02 Acessórios",
+    "n": 1083
+   },
+   {
+    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
+    "n": 21
+   },
+   {
+    "label": "05 Tubulação · Lastro e incêndio",
+    "n": 59
+   },
+   {
+    "label": "05 Tubulação · Arrefecimento (waterjet / PM)",
+    "n": 11
+   },
+   {
+    "label": "05 Tubulação · Suspiro, sondagem e enchimento",
+    "n": 100
+   },
+   {
+    "label": "05 Tubulação · Ar comprimido",
+    "n": 31
+   },
+   {
+    "label": "05 Tubulação · Borra e águas oleosas",
+    "n": 14
+   },
+   {
+    "label": "05 Tubulação · Água doce",
+    "n": 137
+   },
+   {
+    "label": "05 Tubulação · Águas sépticas",
+    "n": 41
+   },
+   {
+    "label": "05 Tubulação · Águas servidas",
+    "n": 51
+   },
+   {
+    "label": "05 Tubulação · Drenos e embornais",
+    "n": 13
+   }
+  ],
+  "pecas": 1952,
+  "bytes": 6117208,
+  "data": "2026-12-23T15:57:47.259707-03:00",
+  "dataTexto": "23/12/2026, 15:57:47"
+ },
+ {
+  "slug": "arembepe-conves-castelo-tubulacao",
+  "projeto": "AREMBEPE",
+  "sub": "conves castelo tubulacao",
+  "arquivo": "m/arembepe-conves-castelo-tubulacao.html",
+  "disciplinas": [
+   {
+    "label": "01 Estrutura",
+    "n": 537
+   },
+   {
+    "label": "02 Acessórios",
+    "n": 774
+   },
+   {
+    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
+    "n": 16
+   },
+   {
+    "label": "05 Tubulação · Lastro e incêndio",
+    "n": 44
+   },
+   {
+    "label": "05 Tubulação · Suspiro, sondagem e enchimento",
+    "n": 30
+   },
+   {
+    "label": "05 Tubulação · Ar comprimido",
+    "n": 2
+   },
+   {
+    "label": "05 Tubulação · Água doce",
+    "n": 72
+   },
+   {
+    "label": "05 Tubulação · Águas sépticas",
+    "n": 3
+   },
+   {
+    "label": "05 Tubulação · Águas servidas",
+    "n": 4
+   },
+   {
+    "label": "05 Tubulação · Drenos e embornais",
+    "n": 28
+   }
+  ],
+  "pecas": 1510,
+  "bytes": 3155500,
+  "data": "2026-12-23T15:57:47.259707-03:00",
+  "dataTexto": "23/12/2026, 15:57:47"
+ },
+ {
+  "slug": "arembepe-passadico-tijupa-tubulacao",
+  "projeto": "AREMBEPE",
+  "sub": "passadico tijupa tubulacao",
+  "arquivo": "m/arembepe-passadico-tijupa-tubulacao.html",
+  "disciplinas": [
+   {
+    "label": "01 Estrutura",
+    "n": 36
+   },
+   {
+    "label": "02 Acessórios",
+    "n": 374
+   },
+   {
+    "label": "05 Tubulação · Exaustão (PM / AS / AC)",
+    "n": 15
+   },
+   {
+    "label": "05 Tubulação · Suspiro, sondagem e enchimento",
+    "n": 28
+   },
+   {
+    "label": "05 Tubulação · Ar comprimido",
+    "n": 3
+   },
+   {
+    "label": "05 Tubulação · Água doce",
+    "n": 26
+   },
+   {
+    "label": "05 Tubulação · Drenos e embornais",
+    "n": 24
+   }
+  ],
+  "pecas": 506,
+  "bytes": 2044977,
+  "data": "2026-12-23T15:57:47.259707-03:00",
+  "dataTexto": "23/12/2026, 15:57:47"
  }
 ]
