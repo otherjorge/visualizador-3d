@@ -236,7 +236,7 @@ function gunzipJS(u){if(u[0]!==31||u[1]!==139)throw Error('Dados do modelo corro
  return out}
 async function gunzipAny(bytes){if(window.DecompressionStream&&window.Response){try{return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}catch(e){}}return gunzipJS(bytes)}
 // carregador por disciplina (montar_navio.py): cada disciplina é um bloco gzip próprio, lido na abertura ou ao ligar
-const DISC_COLOR={estrutura:0x9aa3a9,acessorios:0x2fa84f,escada:0x2fa84f,tub_exaustao:0xd9cc59,tub_esgoto_porao:0x996640,tub_lastro_incendio:0xd94040,tub_arrefecimento:0x338cd9,tub_suspiro:0xa64dff,tub_ar_comprimido:0x40bfbf,tub_borra:0xe0802a,tub_agua_doce:0x7fd3ff,tub_septicas:0x8a9a2b,tub_servidas:0xd98cb3,tub_drenos:0x6b6bd9};
+const DISC_COLOR={estrutura:0x9aa3a9,acessorios:0x2fa84f,escada:0x2fa84f,tub_exaustao:0xd9cc59,tub_sup_exaustao:0xf2ead0,tub_esgoto_porao:0x996640,tub_lastro_incendio:0xd94040,tub_arrefecimento:0x338cd9,tub_suspiro:0xa64dff,tub_ar_comprimido:0x40bfbf,tub_borra:0xe0802a,tub_agua_doce:0x7fd3ff,tub_septicas:0x8a9a2b,tub_servidas:0xd98cb3,tub_drenos:0x6b6bd9};
 const PHONE=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;
 let discs=[],discOff=new Set(),discColor=false;
 DATA={source:'CN-038 Arembepe · montagens gerais',exportedAt:'',meshes:[],counts:{triangles:0,suppressed:0,hidden:0},omitted:[]};
