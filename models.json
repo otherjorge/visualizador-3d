@@ -1148,38 +1148,6 @@
   "dataTexto": "18/12/2026, 15:52:07"
  },
  {
-  "slug": "cn038-forracao-principal",
-  "projeto": "CN038",
-  "sub": "forracao-principal",
-  "arquivo": "m/cn038-forracao-principal.html",
-  "disciplinas": [
-   {
-    "label": "Estrutura",
-    "n": 391
-   },
-   {
-    "label": "Estrado",
-    "n": 3
-   },
-   {
-    "label": "Forração 25 mm",
-    "n": 25
-   },
-   {
-    "label": "Forração 50 mm",
-    "n": 9
-   },
-   {
-    "label": "Bottom profile",
-    "n": 32
-   }
-  ],
-  "pecas": 460,
-  "bytes": 1861262,
-  "data": "2026-12-18T15:52:07.134310-03:00",
-  "dataTexto": "18/12/2026, 15:52:07"
- },
- {
   "slug": "arembepe-isolamento-vistas",
   "projeto": "AREMBEPE",
   "sub": "isolamento-vistas",
@@ -1542,5 +1510,37 @@
   "bytes": 1467664,
   "data": "2026-12-22T12:08:26.510843-03:00",
   "dataTexto": "22/12/2026, 12:08:26"
+ },
+ {
+  "slug": "cn038-forracao-principal",
+  "projeto": "CN038",
+  "sub": "forracao-principal",
+  "arquivo": "m/cn038-forracao-principal.html",
+  "disciplinas": [
+   {
+    "label": "Estrutura",
+    "n": 391
+   },
+   {
+    "label": "Estrado",
+    "n": 3
+   },
+   {
+    "label": "Forração 25 mm",
+    "n": 25
+   },
+   {
+    "label": "Forração 50 mm",
+    "n": 9
+   },
+   {
+    "label": "Bottom profile",
+    "n": 32
+   }
+  ],
+  "pecas": 460,
+  "bytes": 1861486,
+  "data": "2026-12-23T09:27:17.420100-03:00",
+  "dataTexto": "23/12/2026, 09:27:17"
  }
 ]
