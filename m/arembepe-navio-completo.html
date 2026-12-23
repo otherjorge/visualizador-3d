@@ -1279,7 +1279,7 @@ if(!(navigator.maxTouchPoints>0))setTimeout(function esp(){if(typeof meshList===
  if(!edgeFila){edgeMontaFila();edgeAnd=true;edgeBomba(6,true)}},4000);
 window.__edgeFila=()=>edgeFila?edgeFila.length:-1;
 /* fim CONTORNOS RÁPIDOS */
-/* abre ja no Caminhar: uma vez, assim que VIEWER_READY; sai pelo botao ou Esc como sempre */
-(function(){let t0=Date.now();const iv=setInterval(()=>{if(window.VIEWER_READY===true&&wBtn&&!walk){clearInterval(iv);wBtn.onclick&&wBtn.onclick()}else if(Date.now()-t0>180000||walk)clearInterval(iv)},250)})();
+/* 23/12 so abre no Caminhar com ?caminhar no link: uma vez, assim que VIEWER_READY; sai pelo botao ou Esc como sempre */
+if(/[?&#]caminhar/i.test(location.href))(function(){let t0=Date.now();const iv=setInterval(()=>{if(window.VIEWER_READY===true&&wBtn&&!walk){clearInterval(iv);wBtn.onclick&&wBtn.onclick()}else if(Date.now()-t0>180000||walk)clearInterval(iv)},250)})();
 init().catch(showError);
 </script><script>(function(){if(!/\/m\/[^/]+$/.test(location.pathname)||!/^https?:$/.test(location.protocol))return;const b=document.querySelector('.badge'),a=document.createElement('a');a.href='../';a.textContent='← Modelos';a.style.cssText='text-decoration:none;margin-left:auto;margin-right:8px;border:1px solid #355248;border-radius:30px;padding:6px 12px;color:var(--accent);font-size:11px;white-space:nowrap';const hd=document.querySelector('header');if(b)b.before(a);else if(hd)hd.append(a);if(!('serviceWorker' in navigator))return;navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.guardado&&b)b.textContent='DISPONÍVEL OFFLINE'});navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage({guardar:location.href.split('#')[0].split('?')[0]})).catch(()=>{})})()</script></body></html>

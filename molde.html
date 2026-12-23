@@ -1280,7 +1280,7 @@ if(!(navigator.maxTouchPoints>0))setTimeout(function esp(){if(typeof meshList===
 window.__edgeFila=()=>edgeFila?edgeFila.length:-1;
 /* fim CONTORNOS RÁPIDOS */
 /* 16/12/2026 ABRE NO CAMINHAR (Jorge: "já tem que tá no modo caminhar assim quando entrar"); ?orbita no link abre como antes */
-if(!/[?&#]orbita/i.test(location.href))setTimeout(function wAuto(){
+if(/[?&#]caminhar/i.test(location.href))setTimeout(function wAuto(){
  if(window.VIEWER_READY!==true||!wBtn)return setTimeout(wAuto,400);
  if(!walk&&!wAuto.feito&&wBtn.offsetParent!==null){wAuto.feito=true;wBtn.click()}},300);
 /* fim ABRE NO CAMINHAR */
