@@ -1295,11 +1295,11 @@
    },
    {
     "label": "02 Acessórios",
-    "n": 2879
+    "n": 3160
    },
    {
     "label": "02 Escadas, estrados e portas (acessórios)",
-    "n": 199
+    "n": 1841
    },
    {
     "label": "05 Tubulação · Exaustão (PM / AS / AC)",
@@ -1358,10 +1358,10 @@
     "n": 11
    }
   ],
-  "pecas": 7983,
-  "bytes": 30485465,
-  "data": "2026-12-28T18:38:51.890913-03:00",
-  "dataTexto": "28/12/2026, 18:38:51"
+  "pecas": 9906,
+  "bytes": 23464294,
+  "data": "2026-12-28T19:09:55.279979-03:00",
+  "dataTexto": "28/12/2026, 19:09:55"
  },
  {
   "slug": "arembepe-duplo-fundo-pm-tubulacao",
@@ -1375,7 +1375,11 @@
    },
    {
     "label": "02 Acessórios",
-    "n": 847
+    "n": 666
+   },
+   {
+    "label": "02 Escadas, estrados e portas (acessórios)",
+    "n": 1716
    },
    {
     "label": "05 Tubulação · Exaustão (PM / AS / AC)",
@@ -1426,10 +1430,10 @@
     "n": 423
    }
   ],
-  "pecas": 4038,
-  "bytes": 21091282,
-  "data": "2026-12-28T18:38:51.890913-03:00",
-  "dataTexto": "28/12/2026, 18:38:51"
+  "pecas": 5573,
+  "bytes": 15743774,
+  "data": "2026-12-28T19:09:55.279979-03:00",
+  "dataTexto": "28/12/2026, 19:09:55"
  },
  {
   "slug": "arembepe-conves-principal-tubulacao",
@@ -1443,7 +1447,11 @@
    },
    {
     "label": "02 Acessórios",
-    "n": 1083
+    "n": 1116
+   },
+   {
+    "label": "02 Escadas, estrados e portas (acessórios)",
+    "n": 73
    },
    {
     "label": "05 Tubulação · Exaustão (PM / AS / AC)",
@@ -1494,10 +1502,10 @@
     "n": 179
    }
   ],
-  "pecas": 2142,
-  "bytes": 6920398,
-  "data": "2026-12-28T18:38:51.890913-03:00",
-  "dataTexto": "28/12/2026, 18:38:51"
+  "pecas": 2248,
+  "bytes": 5261043,
+  "data": "2026-12-28T19:09:55.279979-03:00",
+  "dataTexto": "28/12/2026, 19:09:55"
  },
  {
   "slug": "arembepe-conves-castelo-tubulacao",
@@ -1511,7 +1519,11 @@
    },
    {
     "label": "02 Acessórios",
-    "n": 774
+    "n": 697
+   },
+   {
+    "label": "02 Escadas, estrados e portas (acessórios)",
+    "n": 26
    },
    {
     "label": "05 Tubulação · Exaustão (PM / AS / AC)",
@@ -1554,10 +1566,10 @@
     "n": 119
    }
   ],
-  "pecas": 1634,
-  "bytes": 3525668,
-  "data": "2026-12-28T18:38:51.890913-03:00",
-  "dataTexto": "28/12/2026, 18:38:51"
+  "pecas": 1583,
+  "bytes": 2892118,
+  "data": "2026-12-28T19:09:55.279979-03:00",
+  "dataTexto": "28/12/2026, 19:09:55"
  },
  {
   "slug": "arembepe-passadico-tijupa-tubulacao",
@@ -1571,7 +1583,11 @@
    },
    {
     "label": "02 Acessórios",
-    "n": 374
+    "n": 681
+   },
+   {
+    "label": "02 Escadas, estrados e portas (acessórios)",
+    "n": 26
    },
    {
     "label": "05 Tubulação · Exaustão (PM / AS / AC)",
@@ -1602,9 +1618,9 @@
     "n": 11
    }
   ],
-  "pecas": 704,
-  "bytes": 2562401,
-  "data": "2026-12-28T18:38:51.890913-03:00",
-  "dataTexto": "28/12/2026, 18:38:51"
+  "pecas": 1037,
+  "bytes": 2824226,
+  "data": "2026-12-28T19:09:55.279979-03:00",
+  "dataTexto": "28/12/2026, 19:09:55"
  }
 ]
