@@ -1348,12 +1348,20 @@
    {
     "label": "05 Tubulação · Drenos e embornais",
     "n": 55
+   },
+   {
+    "label": "06 Elétrica (leitos, painéis, luminárias, sensores)",
+    "n": 867
+   },
+   {
+    "label": "06 Elétrica · Painéis do passadiço (fora da montagem geral desde 21/12)",
+    "n": 11
    }
   ],
-  "pecas": 7105,
-  "bytes": 27658350,
-  "data": "2026-12-23T16:21:22.084663-03:00",
-  "dataTexto": "23/12/2026, 16:21:22"
+  "pecas": 7983,
+  "bytes": 30485465,
+  "data": "2026-12-28T18:38:51.890913-03:00",
+  "dataTexto": "28/12/2026, 18:38:51"
  },
  {
   "slug": "arembepe-duplo-fundo-pm-tubulacao",
@@ -1412,12 +1420,16 @@
    {
     "label": "05 Tubulação · Águas servidas",
     "n": 183
+   },
+   {
+    "label": "06 Elétrica (leitos, painéis, luminárias, sensores)",
+    "n": 423
    }
   ],
-  "pecas": 3615,
-  "bytes": 19344855,
-  "data": "2026-12-23T16:21:22.084663-03:00",
-  "dataTexto": "23/12/2026, 16:21:22"
+  "pecas": 4038,
+  "bytes": 21091282,
+  "data": "2026-12-28T18:38:51.890913-03:00",
+  "dataTexto": "28/12/2026, 18:38:51"
  },
  {
   "slug": "arembepe-conves-principal-tubulacao",
@@ -1476,12 +1488,16 @@
    {
     "label": "05 Tubulação · Drenos e embornais",
     "n": 13
+   },
+   {
+    "label": "06 Elétrica (leitos, painéis, luminárias, sensores)",
+    "n": 179
    }
   ],
-  "pecas": 1963,
-  "bytes": 6184703,
-  "data": "2026-12-23T16:21:22.084663-03:00",
-  "dataTexto": "23/12/2026, 16:21:22"
+  "pecas": 2142,
+  "bytes": 6920398,
+  "data": "2026-12-28T18:38:51.890913-03:00",
+  "dataTexto": "28/12/2026, 18:38:51"
  },
  {
   "slug": "arembepe-conves-castelo-tubulacao",
@@ -1532,12 +1548,16 @@
    {
     "label": "05 Tubulação · Drenos e embornais",
     "n": 28
+   },
+   {
+    "label": "06 Elétrica (leitos, painéis, luminárias, sensores)",
+    "n": 119
    }
   ],
-  "pecas": 1515,
-  "bytes": 3261422,
-  "data": "2026-12-23T16:21:22.084663-03:00",
-  "dataTexto": "23/12/2026, 16:21:22"
+  "pecas": 1634,
+  "bytes": 3525668,
+  "data": "2026-12-28T18:38:51.890913-03:00",
+  "dataTexto": "28/12/2026, 18:38:51"
  },
  {
   "slug": "arembepe-passadico-tijupa-tubulacao",
@@ -1572,11 +1592,19 @@
    {
     "label": "05 Tubulação · Drenos e embornais",
     "n": 24
+   },
+   {
+    "label": "06 Elétrica (leitos, painéis, luminárias, sensores)",
+    "n": 187
+   },
+   {
+    "label": "06 Elétrica · Painéis do passadiço (fora da montagem geral desde 21/12)",
+    "n": 11
    }
   ],
-  "pecas": 506,
-  "bytes": 2045003,
-  "data": "2026-12-23T16:21:22.084663-03:00",
-  "dataTexto": "23/12/2026, 16:21:22"
+  "pecas": 704,
+  "bytes": 2562401,
+  "data": "2026-12-28T18:38:51.890913-03:00",
+  "dataTexto": "28/12/2026, 18:38:51"
  }
 ]
