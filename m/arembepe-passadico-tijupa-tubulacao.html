@@ -244,14 +244,14 @@ DATA={source:'CN-038 Arembepe · montagens gerais',exportedAt:'',meshes:[],count
 const ORDEM=k=>k==='estrutura'?0:k.startsWith('tub_')?1:k.startsWith('ele')?2:3;
 function ordem(){return discs.map((d,i)=>[ORDEM(d.key),i,d]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
 function busca(d){return d.busca||(d.busca=(async()=>{const u=new URL(d.el.dataset.src,location.href).href;let cx=null;try{cx=await caches.open('arembepe-tubulacao');const r=await cx.match(u);if(r)return new Uint8Array(await r.arrayBuffer())}catch(e){}
- for(let k=0;k<4;k++){if(k)await new Promise(f=>setTimeout(f,700*k));try{const r=await fetch(u,k?{cache:'reload'}:{});if(!r.ok)continue;const b=await r.arrayBuffer();
+ for(let k=0;k<4;k++){if(k)await new Promise(f=>setTimeout(f,700*k));try{const ac=new AbortController(),tm=k<3?setTimeout(()=>ac.abort(),10000):0;let r;try{r=await fetch(u,k?{cache:'reload',signal:ac.signal}:{signal:ac.signal})}finally{clearTimeout(tm)}if(!r.ok)continue;const b=await r.arrayBuffer();
   if(cx)try{const base=x=>x.replace(/\.[0-9a-f]{10}\.bin$/,'');for(const q of await cx.keys())if(base(q.url)===base(u))await cx.delete(q);await cx.put(u,new Response(b.slice(0)))}catch(e){}
   return new Uint8Array(b)}catch(e){}}
  d.busca=null;throw Error('Não consegui buscar '+d.label+' (sem internet?).')})())}
 function chegou(n0){for(const m of meshList.slice(n0)){m.userData.nc=false;const mt=m.material;mt.envMapIntensity=REAL?RP.env:0;m.castShadow=REAL;m.receiveShadow=REAL}try{setupGhost(n0)}catch(e){console.warn('portas:',e)}edgeNovas(n0);if(window.TUDO_CARREGADO){applyFilters();return}for(const m of meshList.slice(n0))m.visible=!discOff.has(m.userData.disc)&&groupMatches(m.userData)&&textMatches(m.userData)&&!hidden.has(m.userData.id)&&!isolated;dirty=true;window.__wl=true;window.__sd=true;capsDirty=true;$('#ntotal').textContent=meshList.length.toLocaleString('pt-BR')}
 async function restante(){const L=ordem().slice(1).filter(d=>!discOff.has(d.key)),p=document.createElement('div');p.id='carga';p.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#111f28e6;border:1px solid #38505e;border-radius:16px;padding:6px 14px;font-size:12px;z-index:30;pointer-events:none;white-space:nowrap';document.body.append(p);
- let q=0;const puxa=async()=>{while(q<L.length)await prepara(L[q++]).catch(()=>{})};for(let i=0;i<4;i++)puxa();
- const falhou=[];for(let i=0;i<L.length;i++){const d=L[i];p.textContent='Carregando '+(i+1)+' de '+L.length+': '+d.label.replace(/^\d+ (Tubulação · )?/,'');await cede();
+ let q=0;for(const d of L)prepara(d).catch(()=>{});const resta=L.slice();
+ const falhou=[];for(let i=0;i<L.length;i++){p.textContent='Carregando '+(i+1)+' de '+L.length+'…';const d=await Promise.race(resta.map(x=>prepara(x).then(()=>x,()=>x)));resta.splice(resta.indexOf(d),1);await cede();
   try{await loadDisc(d)}catch(e){console.warn(e);falhou.push(d);d.loading=null;d.row.classList.remove('wait');d.cb.checked=false;discOff.add(d.key);d.row.querySelector('em').textContent='falhou · ligar'}}
  if(falhou.length){p.textContent=falhou.length+' parte(s) não baixaram: ligue de novo na lista';setTimeout(()=>p.remove(),9000)}else p.remove();
  window.TUDO_CARREGADO=true;updateMeta();applyFilters()}
