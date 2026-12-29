@@ -7,35 +7,35 @@
   "disciplinas": [
    {
     "label": "01 Estrutura",
-    "n": 1125
+    "n": 1809
    },
    {
     "label": "02 Acessórios",
-    "n": 2905
+    "n": 3173
    },
    {
     "label": "02 Escadas, estrados e portas (acessórios)",
-    "n": 200
+    "n": 465
    },
    {
     "label": "03 Acabamento",
-    "n": 1767
+    "n": 1980
    },
    {
     "label": "04 Mecânica",
-    "n": 2564
+    "n": 2748
    },
    {
     "label": "06 Elétrica",
-    "n": 1543
+    "n": 875
    },
    {
     "label": "09 HVAC",
-    "n": 982
+    "n": 1389
    }
   ],
-  "pecas": 11086,
-  "bytes": 11211638,
+  "pecas": 12439,
+  "bytes": 17523728,
   "data": "2026-12-29T11:16:26-03:00",
   "dataTexto": "29/12/2026, 11:16:26"
  },
