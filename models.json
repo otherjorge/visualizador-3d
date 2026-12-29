@@ -1352,16 +1352,12 @@
    {
     "label": "06 Elétrica (leitos, painéis, luminárias, sensores)",
     "n": 867
-   },
-   {
-    "label": "06 Elétrica · Painéis do passadiço (fora da montagem geral desde 21/12)",
-    "n": 11
    }
   ],
-  "pecas": 8543,
-  "bytes": 23565242,
-  "data": "2026-12-29T11:34:18.741794-03:00",
-  "dataTexto": "29/12/2026, 11:34:18"
+  "pecas": 8532,
+  "bytes": 23502233,
+  "data": "2026-12-29T11:41:44.474385-03:00",
+  "dataTexto": "29/12/2026, 11:41:44"
  },
  {
   "slug": "arembepe-duplo-fundo-pm-tubulacao",
@@ -1431,9 +1427,9 @@
    }
   ],
   "pecas": 4199,
-  "bytes": 15806225,
-  "data": "2026-12-29T11:34:18.741794-03:00",
-  "dataTexto": "29/12/2026, 11:34:18"
+  "bytes": 15806202,
+  "data": "2026-12-29T11:41:44.474385-03:00",
+  "dataTexto": "29/12/2026, 11:41:44"
  },
  {
   "slug": "arembepe-conves-principal-tubulacao",
@@ -1503,9 +1499,9 @@
    }
   ],
   "pecas": 2257,
-  "bytes": 5287551,
-  "data": "2026-12-29T11:34:18.741794-03:00",
-  "dataTexto": "29/12/2026, 11:34:18"
+  "bytes": 5287528,
+  "data": "2026-12-29T11:41:44.474385-03:00",
+  "dataTexto": "29/12/2026, 11:41:44"
  },
  {
   "slug": "arembepe-conves-castelo-tubulacao",
@@ -1567,9 +1563,9 @@
    }
   ],
   "pecas": 1583,
-  "bytes": 2905539,
-  "data": "2026-12-29T11:34:18.741794-03:00",
-  "dataTexto": "29/12/2026, 11:34:18"
+  "bytes": 2905516,
+  "data": "2026-12-29T11:41:44.474385-03:00",
+  "dataTexto": "29/12/2026, 11:41:44"
  },
  {
   "slug": "arembepe-passadico-tijupa-tubulacao",
@@ -1612,15 +1608,11 @@
    {
     "label": "06 Elétrica (leitos, painéis, luminárias, sensores)",
     "n": 187
-   },
-   {
-    "label": "06 Elétrica · Painéis do passadiço (fora da montagem geral desde 21/12)",
-    "n": 11
    }
   ],
-  "pecas": 1039,
-  "bytes": 2845111,
-  "data": "2026-12-29T11:34:18.741794-03:00",
-  "dataTexto": "29/12/2026, 11:34:18"
+  "pecas": 1028,
+  "bytes": 2782100,
+  "data": "2026-12-29T11:41:44.474385-03:00",
+  "dataTexto": "29/12/2026, 11:41:44"
  }
 ]
