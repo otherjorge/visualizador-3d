@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Entrada do paciente na enfermaria</title>
+<meta property="og:title" content="Entrada do paciente na enfermaria">
+<meta property="og:description" content="Quatro tripulantes, simulação em 3D, 26 segundos, sem som.">
+<meta property="og:image" content="https://otherjorge.github.io/visualizador-3d/m/arembepe-enfermaria-entrada-paciente-v5.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#0b1f3a;color:#fff;font:16px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+ padding:max(16px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+h1{font-size:20px;margin:0;text-align:center}
+video{width:100%;max-width:960px;aspect-ratio:16/9;max-height:78vh;background:#000;border-radius:10px;display:block}
+p{margin:0;color:#c4d3e8;font-size:14px;text-align:center}
+</style></head><body>
+<h1>Entrada do paciente na enfermaria</h1>
+<video id="v" controls playsinline preload="metadata" poster="arembepe-enfermaria-entrada-paciente-v5.jpg"></video>
+<p id="s">Quatro tripulantes, simulação em 3D, 26 segundos, sem som.</p>
+<script>
+// Quem já abriu o app HTML 3D tem um service worker que responde o arquivo inteiro (200) e o Safari do iPhone
+// só toca vídeo com resposta parcial (206). Nesse caso, ou se o arquivo direto falhar, baixa e toca da memória.
+(function(){
+  var v=document.getElementById('v'),s=document.getElementById('s'),txt=s.textContent,src='arembepe-enfermaria-entrada-paciente-v5.mp4',mem=false;
+  function memoria(){ if(mem)return; mem=true; s.textContent='Carregando o vídeo…';
+    fetch(src).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
+      .then(function(b){v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));s.textContent=txt})
+      .catch(function(){s.textContent='O vídeo não carregou. Confira a internet e abra o link de novo.'}); }
+  v.addEventListener('error',memoria);
+  if(navigator.serviceWorker&&navigator.serviceWorker.controller) memoria(); else v.src=src;
+})();
+</script></body></html>
