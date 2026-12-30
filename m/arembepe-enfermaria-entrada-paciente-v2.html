@@ -4,8 +4,8 @@
 <meta name="robots" content="noindex">
 <title>Entrada do paciente na enfermaria</title>
 <meta property="og:title" content="Entrada do paciente na enfermaria">
-<meta property="og:description" content="Simulação em 3D, 24 segundos, com narração.">
-<meta property="og:image" content="https://otherjorge.github.io/visualizador-3d/m/arembepe-enfermaria-entrada-paciente-v1.jpg">
+<meta property="og:description" content="Simulação em 3D, 24 segundos, sem som.">
+<meta property="og:image" content="https://otherjorge.github.io/visualizador-3d/m/arembepe-enfermaria-entrada-paciente-v2.jpg">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100dvh;background:#0b1f3a;color:#fff;font:16px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;
@@ -16,13 +16,13 @@ video{width:100%;max-width:960px;aspect-ratio:16/9;max-height:78vh;background:#0
 p{margin:0;color:#c4d3e8;font-size:14px;text-align:center}
 </style></head><body>
 <h1>Entrada do paciente na enfermaria</h1>
-<video id="v" controls playsinline preload="metadata" poster="arembepe-enfermaria-entrada-paciente-v1.jpg"></video>
-<p id="s">Simulação em 3D, 24 segundos, com narração.</p>
+<video id="v" controls playsinline preload="metadata" poster="arembepe-enfermaria-entrada-paciente-v2.jpg"></video>
+<p id="s">Simulação em 3D, 24 segundos, sem som.</p>
 <script>
 // Quem já abriu o app HTML 3D tem um service worker que responde o arquivo inteiro (200) e o Safari do iPhone
 // só toca vídeo com resposta parcial (206). Nesse caso, ou se o arquivo direto falhar, baixa e toca da memória.
 (function(){
-  var v=document.getElementById('v'),s=document.getElementById('s'),txt=s.textContent,src='arembepe-enfermaria-entrada-paciente-v1.mp4',mem=false;
+  var v=document.getElementById('v'),s=document.getElementById('s'),txt=s.textContent,src='arembepe-enfermaria-entrada-paciente-v2.mp4',mem=false;
   function memoria(){ if(mem)return; mem=true; s.textContent='Carregando o vídeo…';
     fetch(src).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
       .then(function(b){v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));s.textContent=txt})
